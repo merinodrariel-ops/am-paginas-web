@@ -274,7 +274,7 @@ export const treatmentPages: Record<string, TreatmentPage> = {
       {
         heading: "Innovación 3D: Carillas aditivas ultrafinas (0.1 a 0.2 mm)",
         body: [
-          "La incorporación de resinas de impresión 3D con más del 60% de carga cerámica y diseño CAD/CAM representa el estándar aditivo más conservador de la región: láminas ultrafinas tipo lente de contacto que se cementan directamente sin desgastar esmalte sano.",
+          "La incorporación de resinas de impresión 3D con más del 60% de carga cerámica y diseño CAD/CAM representa el estándar aditivo más conservador de la región: láminas ultrafinas tipo lente de contacto que requieren mínima preparación del esmalte.",
           "El Dr. Ariel Merino expone en su análisis clínico cómo la tecnología aditiva y el post-curado térmico de laboratorio permiten piezas ultrarresistentes con terminación estética natural para los pacientes de Carrasco y Montevideo.",
         ],
       },

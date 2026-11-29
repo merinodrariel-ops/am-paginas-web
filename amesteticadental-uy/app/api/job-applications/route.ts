@@ -26,8 +26,31 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 const UPSTREAM = `${ARGENTINA_URL}/api/job-applications`;
+const VENTANA_MS = 15 * 60 * 1000;
+const MAX_POR_VENTANA = 3;
+const intentos = new Map<string, number[]>();
+
+function superaRateLimit(ip: string): boolean {
+  const ahora = Date.now();
+  const recientes = (intentos.get(ip) ?? []).filter((t) => ahora - t < VENTANA_MS);
+  recientes.push(ahora);
+  intentos.set(ip, recientes);
+  if (intentos.size > 5000) intentos.clear();
+  return recientes.length > MAX_POR_VENTANA;
+}
 
 export async function POST(request: Request) {
+  const clientIp =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip")?.trim() ||
+    "desconocida";
+  if (superaRateLimit(clientIp)) {
+    return NextResponse.json(
+      { error: "Recibimos demasiados envíos recientes. Probá más tarde." },
+      { status: 429 },
+    );
+  }
+
   let formData: FormData;
   try {
     formData = await request.formData();
@@ -36,12 +59,17 @@ export async function POST(request: Request) {
   }
 
   try {
+    const bridgeSecret = process.env.NETWORK_BRIDGE_SECRET;
     const upstream = await fetch(UPSTREAM, {
       method: "POST",
       // El endpoint argentino identifica la sede por el Origin, y así etiqueta la
       // fila como `web_uruguay`. Al viajar servidor a servidor hay que declararlo
       // explícitamente: no hay navegador que lo agregue solo.
-      headers: { Origin: SITE_URL },
+      headers: {
+        Origin: SITE_URL,
+        ...(clientIp !== "desconocida" ? { "x-forwarded-client-ip": clientIp } : {}),
+        ...(bridgeSecret ? { "x-bridge-secret": bridgeSecret } : {}),
+      },
       body: formData,
     });
 

@@ -131,12 +131,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/financiacion-estetica-dental-buenos-aires",
-        destination: "/#financiacion",
+        destination: "/financiacion",
         permanent: true,
       },
       {
         source: "/contacto-clinica-dental-buenos-aires",
-        destination: "/#contacto",
+        destination: "/contacto",
         permanent: true,
       },
       {

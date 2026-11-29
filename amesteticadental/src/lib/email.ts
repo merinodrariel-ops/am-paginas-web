@@ -25,6 +25,8 @@ const SITIO = "https://www.amesteticadental.com";
  */
 const WHATSAPP = "https://api.whatsapp.com/send?phone=5491170219298&text=Hola%2C%20recib%C3%AD%20un%20mail%20de%20AM%20Est%C3%A9tica%20Dental%20y%20quer%C3%ADa%20hacer%20una%20consulta.";
 
+import { escaparHtml } from "./aviso-consulta";
+
 export type BotonEmail = { texto: string; href: string };
 
 /**
@@ -52,14 +54,14 @@ export function layoutEmail({
   const cuerpo = parrafos
     .map(
       (p, i) =>
-        `<p style="line-height:1.75;color:${TEXTO};margin:0 0 ${i === parrafos.length - 1 ? 26 : 18}px">${p}</p>`,
+        `<p style="line-height:1.75;color:${TEXTO};margin:0 0 ${i === parrafos.length - 1 ? 26 : 18}px">${escaparHtml(p)}</p>`,
     )
     .join("");
 
   const bloqueBoton = boton
     ? `<div style="border-top:1px solid ${LINEA};padding-top:26px">
-         ${notaFinal ? `<p style="line-height:1.7;color:#7a7d78;font-size:14px;margin:0 0 14px">${notaFinal}</p>` : ""}
-         <a href="${boton.href}" style="display:inline-block;background:${ORO};color:${CARBON};padding:13px 28px;text-decoration:none;font-weight:600;font-size:13px">${boton.texto}</a>
+         ${notaFinal ? `<p style="line-height:1.7;color:#7a7d78;font-size:14px;margin:0 0 14px">${escaparHtml(notaFinal)}</p>` : ""}
+         <a href="${escaparHtml(boton.href)}" style="display:inline-block;background:${ORO};color:${CARBON};padding:13px 28px;text-decoration:none;font-weight:600;font-size:13px">${escaparHtml(boton.texto)}</a>
        </div>`
     : "";
 
@@ -71,7 +73,7 @@ export function layoutEmail({
       </div>
 
       <div style="padding:40px 32px">
-        <h2 style="font-weight:300;font-size:24px;margin:0 0 20px">${saludo}</h2>
+        <h2 style="font-weight:300;font-size:24px;margin:0 0 20px">${escaparHtml(saludo)}</h2>
         ${cuerpo}
         ${bloqueBoton}
       </div>

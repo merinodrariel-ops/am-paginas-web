@@ -67,9 +67,15 @@ export async function POST(req: NextRequest) {
   //    El endpoint argentino además avisa al equipo por Resend
   //    (NEW_LEAD_NOTIFY_TO, default drarielmerino@gmail.com).
   try {
+    const bridgeSecret = process.env.NETWORK_BRIDGE_SECRET;
     const guardado = await fetch(LEADS_ENDPOINT, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Origin: SITE_URL },
+      headers: {
+        "Content-Type": "application/json",
+        Origin: SITE_URL,
+        ...(ip !== "desconocida" ? { "x-forwarded-client-ip": ip } : {}),
+        ...(bridgeSecret ? { "x-bridge-secret": bridgeSecret } : {}),
+      },
       body: JSON.stringify({
         fullName: `${nombreLimpio} ${apellidoLimpio}`,
         email: emailLimpio,

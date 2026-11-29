@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { secretoCoincide } from "@/lib/api-guard";
 import { avisarNuevaConsulta, guardarLead, ipDelPedido, superaRateLimit, validarLead } from "@/lib/leads-server";
 
 /**
@@ -45,7 +46,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Origen no permitido." }, { status: 403 });
   }
 
-  if (superaRateLimit(ipDelPedido(request))) {
+  const bridgeSecret = process.env.NETWORK_BRIDGE_SECRET;
+  const bridgeAuthed = bridgeSecret
+    ? secretoCoincide(request.headers.get("x-bridge-secret"), bridgeSecret)
+    : false;
+  if (bridgeSecret && !bridgeAuthed) {
+    return NextResponse.json({ error: "No autorizado." }, { status: 401, headers });
+  }
+
+  const rateLimitIp =
+    (bridgeAuthed && request.headers.get("x-forwarded-client-ip")?.trim()) || ipDelPedido(request);
+  if (superaRateLimit(rateLimitIp)) {
     return NextResponse.json({ error: "Demasiados envíos seguidos. Probá en unos minutos." }, { status: 429, headers });
   }
 

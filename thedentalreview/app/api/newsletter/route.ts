@@ -36,8 +36,17 @@ function headers(key: string) {
   return { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "User-Agent": "TheDentalReview/1.0" };
 }
 
+function escaparHtml(valor: string): string {
+  return valor
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function bienvenida(nombre: string) {
-  const hola = nombre ? `Hola ${nombre},` : "Hola,";
+  const hola = nombre ? `Hola ${escaparHtml(nombre)},` : "Hola,";
   return `<!doctype html><html><body style="margin:0;background:#f7f4ee;font-family:Georgia,serif;color:#0e0e0e">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:40px 16px">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e8e4da">

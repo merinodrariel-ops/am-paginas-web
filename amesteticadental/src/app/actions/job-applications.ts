@@ -45,12 +45,12 @@ function genericSubmitError() {
   return "No pudimos recibir la postulación. Revisá los datos e intentá de nuevo.";
 }
 
-async function getRequestHashes() {
+async function getRequestHashes(clientIpOverride?: string | null) {
   const headerStore = await headers();
   const forwardedFor = headerStore.get("x-forwarded-for") || "";
   const realIp = headerStore.get("x-real-ip") || "";
   const userAgent = headerStore.get("user-agent") || "";
-  const ip = forwardedFor.split(",")[0]?.trim() || realIp || "unknown";
+  const ip = clientIpOverride?.trim() || forwardedFor.split(",")[0]?.trim() || realIp || "unknown";
 
   return {
     ipHash: hashPrivacyValue(ip),
@@ -106,7 +106,7 @@ function validateTextPayload(payload: {
  */
 export async function processJobApplication(
   formData: FormData,
-  { source }: { source: string },
+  { source, clientIp }: { source: string; clientIp?: string | null },
 ): Promise<SubmitJobApplicationResult> {
   const startedAt = Number(formData.get("form_started_at") || 0);
   const company = sanitizeText(formData.get("company"), 120);
@@ -153,7 +153,7 @@ export async function processJobApplication(
     return { error: genericSubmitError() };
   }
 
-  const { ipHash, userAgentHash } = await getRequestHashes();
+  const { ipHash, userAgentHash } = await getRequestHashes(clientIp);
   const windowStart = new Date(Date.now() - RATE_LIMIT_WINDOW_MINUTES * 60 * 1000).toISOString();
 
   const { count, error: rateError } = await admin
@@ -219,11 +219,11 @@ export async function processJobApplication(
     return { error: genericSubmitError() };
   }
 
-  // Acuse de recibo al postulante. Va después del insert y a propósito NO se deja
-  // que un fallo del mail rompa la postulación: el CV ya está guardado y la fila
-  // creada. Hasta hoy nadie recibía nada —más de 50 postulaciones sin una sola
-  // confirmación— porque este sitio no tenía proveedor de mail configurado.
-  await enviarAcuseDePostulacion(payload.email, payload.fullName.split(" ")[0] || "");
+  // Acuse de recibo al postulante del sitio argentino. Cuando `source` viene de otra
+  // sede (ej. `web_uruguay`), ese sitio envía su propio acuse con su marca.
+  if (source === "web_public") {
+    await enviarAcuseDePostulacion(payload.email, payload.fullName.split(" ")[0] || "");
+  }
 
   return { success: true };
 }

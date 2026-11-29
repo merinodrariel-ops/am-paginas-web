@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { processJobApplication } from "@/app/actions/job-applications";
+import { secretoCoincide } from "@/lib/api-guard";
 
 /**
  * Recibe postulaciones de las otras sedes de la red AM.
@@ -46,6 +47,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Origen no permitido." }, { status: 403 });
   }
 
+  const bridgeSecret = process.env.NETWORK_BRIDGE_SECRET;
+  const bridgeAuthed = bridgeSecret
+    ? secretoCoincide(request.headers.get("x-bridge-secret"), bridgeSecret)
+    : false;
+  if (bridgeSecret && !bridgeAuthed) {
+    return NextResponse.json({ error: "No autorizado." }, { status: 401, headers });
+  }
+
   let formData: FormData;
   try {
     formData = await request.formData();
@@ -53,7 +62,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "No pudimos leer el formulario." }, { status: 400, headers });
   }
 
-  const result = await processJobApplication(formData, { source: ALLOWED_ORIGINS[origin] });
+  const forwardedClientIp = bridgeAuthed ? request.headers.get("x-forwarded-client-ip") : null;
+  const result = await processJobApplication(formData, {
+    source: ALLOWED_ORIGINS[origin],
+    clientIp: forwardedClientIp,
+  });
 
   if (result.error) {
     return NextResponse.json({ error: result.error }, { status: 400, headers });
