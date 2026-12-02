@@ -69,7 +69,15 @@ export default function ImplantesPage() {
                             </div>
                         ))}
                     </div>
-                    <p className="text-crema/30 text-xs">La inversión final se define después de la evaluación clínica y de los estudios que estén indicados para el caso. Los estudios de diagnóstico se realizan por separado.</p>
+                    <p className="text-crema/30 text-xs mb-6">La inversión final se define después de la evaluación clínica y de los estudios que estén indicados para el caso. Los estudios de diagnóstico se realizan por separado.</p>
+                    <div className="flex flex-wrap gap-4 text-xs font-manrope">
+                        <Link href="/precio-implantes-dentales-buenos-aires" className="text-oro hover:text-oro-light underline underline-offset-4">
+                            Ver tabla detallada y simulador de financiación →
+                        </Link>
+                        <Link href="/blog/implante-dental-sector-anterior-estetica-y-perfil-de-emergencia" className="text-crema/60 hover:text-oro underline underline-offset-4">
+                            Implante en diente frontal (estética rosa y provisorio inmediato) →
+                        </Link>
+                    </div>
                 </section>
 
                 <section className="px-6 py-16 border-t border-oro/8 max-w-6xl mx-auto">

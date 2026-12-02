@@ -136,6 +136,11 @@ const STATIC_ROUTES: SitemapEntry[] = [
   { path: "/blog/carillas-resina-3d-sin-desgaste-puerto-madero", changeFrequency: "weekly", priority: 0.85 },
   { path: "/blog/alineadores-con-memoria-de-forma", changeFrequency: "weekly", priority: 0.85 },
   { path: "/blog/20-carillas-en-5-dias-caso-mendoza-turismo-dental", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/blog/mock-up-dental-prueba-sonrisa-antes-de-carillas", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/blog/carillas-de-porcelana-con-bruxismo-mitos-y-cuidados", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/blog/se-manchan-las-carillas-de-porcelana-con-cafe-o-mate", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/blog/implante-dental-sector-anterior-estetica-y-perfil-de-emergencia", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/blog/gingivectomia-estetica-sonrisa-gingival-carillas", changeFrequency: "monthly", priority: 0.8 },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

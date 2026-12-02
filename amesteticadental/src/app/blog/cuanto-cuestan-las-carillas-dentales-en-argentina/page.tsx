@@ -190,6 +190,25 @@ export default function ArticuloPreciosCarillasArgentina() {
                             </p>
                         </div>
 
+                        {/* Derivación directa a la landing comercial */}
+                        <div className="border border-oro/25 rounded-2xl p-6 bg-carbon-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span className="text-oro font-manrope uppercase tracking-[0.25em] text-[10px] block mb-1.5">Valores AM Estética Dental {ANIO}</span>
+                                <p className="text-crema font-manrope text-sm leading-relaxed">
+                                    Si querés revisar los valores vigentes de porcelana y resina o simular cuotas, entrá a nuestra{" "}
+                                    <Link href="/precio-carillas-dentales-buenos-aires" className="text-oro hover:text-oro-light underline underline-offset-2 font-medium">
+                                        página oficial de precios de carillas dentales en Buenos Aires
+                                    </Link>.
+                                </p>
+                            </div>
+                            <Link
+                                href="/precio-carillas-dentales-buenos-aires"
+                                className="inline-flex items-center gap-2 border border-oro/40 text-oro px-5 py-2.5 rounded-full font-manrope text-xs font-medium hover:bg-oro hover:text-carbon transition-colors flex-none"
+                            >
+                                Simular inversión →
+                            </Link>
+                        </div>
+
                         {/* Tabla de rangos */}
                         <section>
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-6">
@@ -298,6 +317,8 @@ export default function ArticuloPreciosCarillasArgentina() {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {[
                                     { titulo: "Precio de carillas dentales en Buenos Aires", href: "/precio-carillas-dentales-buenos-aires", desc: `Tabla de precios AM ${ANIO} con simulador de financiación.` },
+                                    { titulo: "Mock-up dental: prueba en boca antes de carillas", href: "/blog/mock-up-dental-prueba-sonrisa-antes-de-carillas", desc: "Cómo validás tu sonrisa antes de iniciar cualquier preparación." },
+                                    { titulo: "Carillas de porcelana con bruxismo", href: "/blog/carillas-de-porcelana-con-bruxismo-mitos-y-cuidados", desc: "Cómo resisten el apretamiento y el rol de la placa rígida nocturna." },
                                     { titulo: "Carillas de porcelana vs resina", href: "/carillas-de-porcelana-vs-resina", desc: "Diferencias reales de material, estética y duración." },
                                     { titulo: "Caso real: carillas de resina y diseño de sonrisa", href: "/casos/carillas-resina-diseno-sonrisa-gingivectomia-laser", desc: "10 carillas de resina + gingivectomía láser en paciente joven." },
                                     { titulo: "¿Cuánto duran las carillas de porcelana?", href: "/blog/cuanto-duran-las-carillas-de-porcelana", desc: "10 a 20 años con el cuidado correcto." },
