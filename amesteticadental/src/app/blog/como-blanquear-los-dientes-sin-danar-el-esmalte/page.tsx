@@ -19,6 +19,8 @@ export const metadata: Metadata = {
         url: CANONICAL,
         locale: "es_AR",
         type: "article",
+        publishedTime: "2026-05-02T00:00:00-03:00",
+        modifiedTime: "2026-05-02T00:00:00-03:00",
     },
 };
 
@@ -94,6 +96,8 @@ export default function BlogBlanqueamientoEsmalte() {
                             <span>Dr. Ariel Merino</span>
                             <span>·</span>
                             <span>AM Estética Dental, Puerto Madero</span>
+                            <span>·</span>
+                            <time dateTime="2026-05-02">2 may 2026</time>
                             <span>·</span>
                             <span>7 min de lectura</span>
                         </div>

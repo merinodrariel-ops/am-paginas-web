@@ -10,7 +10,7 @@ const IMG_PORTADA = "https://res.cloudinary.com/drctvgyqd/image/upload/v17961904
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://www.amesteticadental.com"),
-    title: "Implante Dental en Sector Anterior: Estética Rosa y Perfil de Emergencia | AM",
+    title: "Implante Dental Sector Anterior: Estética | AM",
     description: "Perder un diente frontal exige mucho más que un tornillo: conocé cómo el manejo biológico de la encía y los pilares de zirconio logran naturalidad absoluta.",
     alternates: {
         canonical: CANONICAL,
@@ -22,6 +22,8 @@ export const metadata: Metadata = {
         url: CANONICAL,
         locale: "es_AR",
         type: "article",
+        publishedTime: "2026-12-02T00:00:00-03:00",
+        modifiedTime: "2026-12-04T00:00:00-03:00",
         images: [{ url: IMG_PORTADA, width: 1200, height: 675 }],
     },
 };
@@ -45,7 +47,7 @@ const articleSchema = {
         url: "https://www.amesteticadental.com",
     },
     datePublished: "2026-12-02",
-    dateModified: "2026-12-02",
+    dateModified: "2026-12-04",
     mainEntityOfPage: CANONICAL,
 };
 
@@ -137,6 +139,8 @@ export default function ArticuloImplanteSectorAnterior() {
                             <span>Dr. Ariel Merino</span>
                             <span>·</span>
                             <span>AM Estética Dental, Puerto Madero</span>
+                            <span>·</span>
+                            <time dateTime="2026-12-02">2 dic 2026</time>
                             <span>·</span>
                             <span>7 min de lectura</span>
                         </div>

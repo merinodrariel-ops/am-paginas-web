@@ -30,6 +30,8 @@ export const metadata: Metadata = {
         url: CANONICAL,
         locale: "en_US",
         type: "article",
+        publishedTime: "2026-09-21T00:00:00-03:00",
+        modifiedTime: "2026-09-21T00:00:00-03:00",
     },
 };
 
@@ -136,7 +138,7 @@ export default function DentalImplantsCostArgentinaPage() {
                             The honest answer is a range, and the range only means something once you know what it covers. Here is what a finished tooth costs in {ANIO}, and what to check in any quote.
                         </p>
                         <p className="text-crema/30 font-manrope text-xs mt-8">
-                            By Dr. Ariel Merino · AM Estética Dental, Puerto Madero, Buenos Aires
+                            By Dr. Ariel Merino · AM Estética Dental, Puerto Madero, Buenos Aires · <time dateTime="2026-09-21">Sep 21, 2026</time>
                         </p>
                     </div>
                 </section>

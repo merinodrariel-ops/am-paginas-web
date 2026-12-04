@@ -23,6 +23,8 @@ export const metadata: Metadata = {
         url: CANONICAL,
         locale: "es_AR",
         type: "article",
+        publishedTime: "2026-09-15T00:00:00-03:00",
+        modifiedTime: "2026-09-15T00:00:00-03:00",
         images: [`${CDN}/paciente-muestra-sonrisa-generada-con-ia.jpg`],
     },
 };
@@ -121,6 +123,8 @@ export default function ArticuloChatGptSonrisa() {
                             <span>Dr. Ariel Merino</span>
                             <span>·</span>
                             <span>Puerto Madero, Buenos Aires</span>
+                            <span>·</span>
+                            <time dateTime="2026-09-15">15 sep 2026</time>
                             <span>·</span>
                             <span>6 min de lectura</span>
                         </div>

@@ -121,6 +121,7 @@ const RELACIONADOS = [
     { href: "/lentes-de-contacto-dental", label: "Lentes de contacto dental" },
     { href: "/diseno-de-sonrisa", label: "Diseño de sonrisa digital" },
     { href: "/precio-carillas-dentales-buenos-aires", label: "Inversión en carillas" },
+    { href: "/blog/carillas-resina-3d-sin-desgaste-puerto-madero", label: "Cómo funcionan las carillas 3D" },
 ];
 
 export default function CarillasResinaImpresas3DPage() {

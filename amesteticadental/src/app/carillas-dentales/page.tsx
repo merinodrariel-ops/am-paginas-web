@@ -385,6 +385,10 @@ export default function CarillasDentalesPage() {
                                 { titulo: "Sonrisa natural vs estética Hollywood", desc: "Cómo evitar el efecto plano y blanco artificial en cerámicas.", href: "/blog/sonrisa-natural-vs-hollywood" },
                                 { titulo: "¿Puede la Inteligencia Artificial diseñar tu sonrisa?", desc: "El rol del software 3D y por qué el criterio clínico sigue siendo insustituible.", href: "/blog/chatgpt-puede-disenar-tu-sonrisa" },
                                 { titulo: "20 carillas en 5 días: turismo dental", desc: "Caso real de rehabilitación intensiva con laboratorio propio en Puerto Madero.", href: "/blog/20-carillas-en-5-dias-caso-mendoza-turismo-dental" },
+                                { titulo: "Mock-up dental: probá tu sonrisa antes", desc: "Ensayo estético en boca sin tocar el esmalte para validar forma y fonética.", href: "/blog/mock-up-dental-prueba-sonrisa-antes-de-carillas" },
+                                { titulo: "Carillas de porcelana con bruxismo", desc: "Cómo resisten el apretamiento y el rol obligatorio de la placa rígida.", href: "/blog/carillas-de-porcelana-con-bruxismo-mitos-y-cuidados" },
+                                { titulo: "¿Se manchan con mate, café o vino?", desc: "Por qué la porcelana vitrificada no se tiñe y qué pastas evitar.", href: "/blog/se-manchan-las-carillas-de-porcelana-con-cafe-o-mate" },
+                                { titulo: "Gingivectomía estética y sonrisa gingival", desc: "Por qué nivelar la encía suele ser el primer paso y sus tiempos reales.", href: "/blog/gingivectomia-estetica-sonrisa-gingival-carillas" },
                             ].map((a) => (
                                 <Link
                                     key={a.titulo}

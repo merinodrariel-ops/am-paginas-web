@@ -378,6 +378,7 @@ export default function AlineadoresInvisiblesPage() {
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             {[
                                 { nombre: "AM Aligners", desc: "Nuestro sistema de alineadores invisibles con enfoque clínico y seguimiento local.", href: "/alineadores-invisibles" },
+                                { nombre: "Alineadores con memoria de forma 3D", desc: "Cómo la impresión 3D directa logra fuerza continua y reduce ataches.", href: "/blog/alineadores-con-memoria-de-forma" },
                                 { nombre: "Diseño de Sonrisa Digital", desc: "Planificación 3D completa. Ves el resultado antes de empezar.", href: "/diseno-de-sonrisa" },
                                 { nombre: "Carillas Dentales", desc: "Porcelana y lentes de contacto dental para el refinamiento final.", href: "/carillas-dentales" },
                             ].map((t) => (

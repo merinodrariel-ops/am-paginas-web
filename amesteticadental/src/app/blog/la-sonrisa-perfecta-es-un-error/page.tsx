@@ -16,6 +16,8 @@ export const metadata: Metadata = {
         url: "https://www.amesteticadental.com/blog/la-sonrisa-perfecta-es-un-error",
         locale: "es_AR",
         type: "article",
+        publishedTime: "2026-10-24T00:00:00-03:00",
+        modifiedTime: "2026-10-24T00:00:00-03:00",
         images: [{ url: "https://res.cloudinary.com/drctvgyqd/image/upload/w_1200,h_630,c_fill,q_auto,f_auto/casos/carillas-sin-ortodoncia/diseno-sonrisa-carillas-labios-frontal-antes-despues-am-estetica-dental", width: 1200, height: 630 }],
     },
 };
@@ -68,6 +70,8 @@ export default function PaginaSonrisaErrorAM() {
                 </p>
                 <div className="flex items-center gap-4 text-sm text-[#777]">
                     <span>Por <strong className="text-white font-medium">Dr. Ariel Merino</strong></span>
+                    <span>·</span>
+                    <time dateTime="2026-10-24">24 oct 2026</time>
                     <span>·</span>
                     <span>Lectura de 3 min</span>
                 </div>

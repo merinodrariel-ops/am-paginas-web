@@ -10,7 +10,7 @@ const IMG_PORTADA = "https://res.cloudinary.com/drctvgyqd/image/upload/v17961904
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://www.amesteticadental.com"),
-    title: "Carillas de Porcelana con Bruxismo: ¿Es Posible? Mitos y Cuidados | AM",
+    title: "Carillas de Porcelana con Bruxismo: Guía Real | AM",
     description: "Si sufrís de bruxismo y querés mejorar tu sonrisa, conocé cómo las carillas de porcelana devuelven la anatomía perdida y la protección nocturna obligatoria.",
     alternates: {
         canonical: CANONICAL,
@@ -22,6 +22,8 @@ export const metadata: Metadata = {
         url: CANONICAL,
         locale: "es_AR",
         type: "article",
+        publishedTime: "2026-12-02T00:00:00-03:00",
+        modifiedTime: "2026-12-04T00:00:00-03:00",
         images: [{ url: IMG_PORTADA, width: 1200, height: 675 }],
     },
 };
@@ -45,7 +47,7 @@ const articleSchema = {
         url: "https://www.amesteticadental.com",
     },
     datePublished: "2026-12-02",
-    dateModified: "2026-12-02",
+    dateModified: "2026-12-04",
     mainEntityOfPage: CANONICAL,
 };
 
@@ -137,6 +139,8 @@ export default function ArticuloCarillasBruxismo() {
                             <span>Dr. Ariel Merino</span>
                             <span>·</span>
                             <span>AM Estética Dental, Puerto Madero</span>
+                            <span>·</span>
+                            <time dateTime="2026-12-02">2 dic 2026</time>
                             <span>·</span>
                             <span>7 min de lectura</span>
                         </div>

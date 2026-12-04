@@ -24,6 +24,8 @@ export const metadata: Metadata = {
         images: [{ url: FOTO_PORTADA }],
         locale: "es_AR",
         type: "article",
+        publishedTime: "2026-11-26T00:00:00-03:00",
+        modifiedTime: "2026-12-04T00:00:00-03:00",
     },
 };
 
@@ -35,6 +37,8 @@ export default function CasoMendozaBlogPage() {
         description: "Caso clínico real de paciente de Mendoza rehabilitado en 5 días con 20 carillas de disilicato de litio IPS e.max de 0.3 mm.",
         url: CANONICAL,
         image: [FOTO_PORTADA, FOTO_FLUJO],
+        datePublished: "2026-11-26",
+        dateModified: "2026-12-04",
         author: {
             "@type": "Person",
             name: "Dr. Ariel Merino",
@@ -80,6 +84,7 @@ export default function CasoMendozaBlogPage() {
                             <span className="inline-flex border border-crema/10 rounded-full px-3 py-1 font-manrope text-[10px] uppercase tracking-[0.28em] text-crema/60">
                                 Turismo Dental
                             </span>
+                            <time dateTime="2026-11-26" className="text-crema/40 font-manrope text-xs">26 nov 2026</time>
                             <span className="text-crema/40 font-manrope text-xs">5 min de lectura</span>
                         </div>
                         <h1 className="text-3xl sm:text-4xl md:text-5xl font-manrope font-light leading-tight mb-6">

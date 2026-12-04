@@ -10,7 +10,7 @@ const IMG_PORTADA = "https://res.cloudinary.com/drctvgyqd/image/upload/v17961904
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://www.amesteticadental.com"),
-    title: "Mock-up Dental: Qué Es y Cómo Probarte la Sonrisa Antes de Carillas | AM",
+    title: "Mock-up Dental: Probá Tu Sonrisa Antes de Carillas | AM",
     description: "Descubrí qué es el mock-up dental, cómo funciona el ensayo estético en boca sin tocar el esmalte y por qué es clave para evaluar fonética y armonía facial.",
     alternates: {
         canonical: CANONICAL,
@@ -22,6 +22,8 @@ export const metadata: Metadata = {
         url: CANONICAL,
         locale: "es_AR",
         type: "article",
+        publishedTime: "2026-12-02T00:00:00-03:00",
+        modifiedTime: "2026-12-04T00:00:00-03:00",
         images: [{ url: IMG_PORTADA, width: 1200, height: 675 }],
     },
 };
@@ -45,7 +47,7 @@ const articleSchema = {
         url: "https://www.amesteticadental.com",
     },
     datePublished: "2026-12-02",
-    dateModified: "2026-12-02",
+    dateModified: "2026-12-04",
     mainEntityOfPage: CANONICAL,
 };
 
@@ -133,6 +135,8 @@ export default function ArticuloMockUpDental() {
                             <span>Dr. Ariel Merino</span>
                             <span>·</span>
                             <span>AM Estética Dental, Puerto Madero</span>
+                            <span>·</span>
+                            <time dateTime="2026-12-02">2 dic 2026</time>
                             <span>·</span>
                             <span>6 min de lectura</span>
                         </div>

@@ -21,6 +21,8 @@ export const metadata: Metadata = {
         url: CANONICAL,
         locale: "es_AR",
         type: "article",
+        publishedTime: "2026-09-14T00:00:00-03:00",
+        modifiedTime: "2026-09-14T00:00:00-03:00",
     },
 };
 
@@ -107,6 +109,8 @@ export default function ArticuloPennFullVeneers() {
                             <span>AM Estética Dental</span>
                             <span>·</span>
                             <span>Puerto Madero, Buenos Aires</span>
+                            <span>·</span>
+                            <time dateTime="2026-09-14">14 sep 2026</time>
                             <span>·</span>
                             <span>4 min de lectura</span>
                         </div>

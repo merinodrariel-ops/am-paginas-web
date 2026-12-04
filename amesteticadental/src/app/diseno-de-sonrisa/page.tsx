@@ -293,6 +293,9 @@ export default function DisenoSonrisaPage() {
                             {[
                                 { label: "Carillas Dentales", href: "/carillas-dentales", desc: "Porcelana, resina y lentes de contacto dental." },
                                 { label: "Alineadores Invisibles", href: "/alineadores-invisibles", desc: "Ortodoncia sin brackets visible." },
+                                { label: "Mock-up Dental en Boca", href: "/blog/mock-up-dental-prueba-sonrisa-antes-de-carillas", desc: "Cómo probás tu diseño antes de tocar un diente." },
+                                { label: "Gingivectomía Estética", href: "/blog/gingivectomia-estetica-sonrisa-gingival-carillas", desc: "Nivelación de encías y tiempos reales de cicatrización." },
+                                { label: "Por qué la sonrisa perfecta es un error", href: "/blog/la-sonrisa-perfecta-es-un-error", desc: "Criterio clínico sobre naturalidad y asimetría controlada." },
                             ].map((t) => (
                                 <a
                                     key={t.href}

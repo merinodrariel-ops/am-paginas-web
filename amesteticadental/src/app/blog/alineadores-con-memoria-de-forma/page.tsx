@@ -22,6 +22,8 @@ export const metadata: Metadata = {
         url: CANONICAL,
         locale: "es_AR",
         type: "article",
+        publishedTime: "2026-11-23T00:00:00-03:00",
+        modifiedTime: "2026-11-23T00:00:00-03:00",
         images: [{ url: FOTO_MEMORIA, width: 1200, height: 630 }],
     },
 };
@@ -73,6 +75,8 @@ export default function PaginaAlineadoresMemoriaForma() {
                 </p>
                 <div className="flex items-center gap-4 text-xs text-[#777] font-mono tracking-wider">
                     <span>POR DR. ARIEL MERINO</span>
+                    <span>•</span>
+                    <time dateTime="2026-11-23">23 nov 2026</time>
                     <span>•</span>
                     <span>LECTURA: 7 MIN</span>
                     <span>•</span>
@@ -151,7 +155,7 @@ export default function PaginaAlineadoresMemoriaForma() {
                     3. Prácticamente sin ataches: estética de verdad
                 </h2>
                 <p>
-                    Uno de los mayores motivos de decepción en pacientes que buscaban ortodoncia "invisible" tradicional era descubrir que les tenían que colocar diez o doce <em>ataches</em> (botones de resina pegados sobre el frente de los dientes). Esos botones acumulan placa, se manchan con café o vino tinto y hacen que el alineador se note a simple vista.
+                    Uno de los mayores motivos de decepción en pacientes que buscaban ortodoncia &ldquo;invisible&rdquo; tradicional era descubrir que les tenían que colocar diez o doce <em>ataches</em> (botones de resina pegados sobre el frente de los dientes). Esos botones acumulan placa, se manchan con café o vino tinto y hacen que el alineador se note a simple vista.
                 </p>
                 <p>
                     Gracias a la precisión de la impresión directa en 3D, el alineador abraza la anatomía del diente con una retención micrométrica tan exacta que <strong>en la gran mayoría de los casos no requiere ataches</strong>. Tu sonrisa luce limpia, sin agregados rugosos sobre el esmalte.
@@ -171,7 +175,7 @@ export default function PaginaAlineadoresMemoriaForma() {
                 <div className="my-12 p-8 rounded-2xl bg-gradient-to-br from-[#181818] to-[#101010] border border-[#F2B90D]/40 text-center space-y-4">
                     <h3 className="text-2xl font-light text-white">¿Querés evaluar tu caso con alineadores 3D?</h3>
                     <p className="text-sm text-[#999] max-w-lg mx-auto">
-                        Evaluamos tu mordida y diseñamos tu planificación digital en nuestra clínica de Puerto Madero (Camila O'Gorman 412).
+                        Evaluamos tu mordida y diseñamos tu planificación digital en nuestra clínica de Puerto Madero (Camila O&apos;Gorman 412).
                     </p>
                     <div className="pt-2 flex flex-wrap justify-center gap-4">
                         <a

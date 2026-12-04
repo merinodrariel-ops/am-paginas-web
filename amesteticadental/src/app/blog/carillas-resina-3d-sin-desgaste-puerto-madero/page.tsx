@@ -16,6 +16,8 @@ export const metadata: Metadata = {
         url: "https://www.amesteticadental.com/blog/carillas-resina-3d-sin-desgaste-puerto-madero",
         locale: "es_AR",
         type: "article",
+        publishedTime: "2026-11-01T00:00:00-03:00",
+        modifiedTime: "2026-11-01T00:00:00-03:00",
         images: [{ url: "https://res.cloudinary.com/drctvgyqd/image/upload/w_1200,h_630,c_fill,q_auto,f_auto/casos/diseno-sonrisa-diastemas/fragmentos-ceramicos-lentes-contacto-dental-dedo-escala-carillas-am-dr-ariel-merino-am-estetica-dental", width: 1200, height: 630 }],
     },
 };
@@ -85,6 +87,8 @@ export default function PaginaCarillasResina3DAM() {
                     <span>·</span>
                     <span>Puerto Madero, Buenos Aires</span>
                     <span>·</span>
+                    <time dateTime="2026-11-01">1 nov 2026</time>
+                    <span>·</span>
                     <span>Lectura de 4 min</span>
                 </div>
             </header>
@@ -150,7 +154,7 @@ export default function PaginaCarillasResina3DAM() {
                 <div className="my-12 p-8 rounded-2xl bg-gradient-to-br from-[#181818] to-[#101010] border border-[#F2B90D]/40 text-center space-y-4">
                     <h3 className="text-2xl font-light text-white">¿Querés evaluar tu sonrisa en Puerto Madero?</h3>
                     <p className="text-sm text-[#999] max-w-lg mx-auto">
-                        Coordiná una consulta privada de diagnóstico digital con el Dr. Ariel Merino en nuestras oficinas de Camila O'Gorman 412.
+                        Coordiná una consulta privada de diagnóstico digital con el Dr. Ariel Merino en nuestras oficinas de Camila O&apos;Gorman 412.
                     </p>
                     <div className="pt-2">
                         <a

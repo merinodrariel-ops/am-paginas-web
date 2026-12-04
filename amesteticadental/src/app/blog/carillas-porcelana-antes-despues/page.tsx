@@ -16,6 +16,8 @@ export const metadata: Metadata = {
         url: "https://www.amesteticadental.com/blog/carillas-porcelana-antes-despues",
         locale: "es_AR",
         type: "article",
+        publishedTime: "2026-03-30T00:00:00-03:00",
+        modifiedTime: "2026-03-30T00:00:00-03:00",
     },
 };
 
@@ -129,6 +131,8 @@ export default function ArticuloCarillasAntesDespues() {
                             <span>Dr. Ariel Merino</span>
                             <span>·</span>
                             <span>AM Estética Dental, Puerto Madero</span>
+                            <span>·</span>
+                            <time dateTime="2026-03-30">30 mar 2026</time>
                             <span>·</span>
                             <span>7 min de lectura</span>
                         </div>

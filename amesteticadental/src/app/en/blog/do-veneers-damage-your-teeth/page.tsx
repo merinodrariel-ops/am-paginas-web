@@ -19,6 +19,8 @@ export const metadata: Metadata = {
         url: CANONICAL,
         locale: "en_US",
         type: "article",
+        publishedTime: "2026-07-29T00:00:00-03:00",
+        modifiedTime: "2026-07-29T00:00:00-03:00",
     },
 };
 
@@ -69,7 +71,7 @@ export default function DoVeneersDamageTeethPage() {
                             The honest answer is more nuanced than either side of the internet will tell you — and it starts with admitting that some preparation is usually needed.
                         </p>
                         <p className="text-crema/30 font-manrope text-xs mt-8">
-                            By Dr. Ariel Merino · AM Estética Dental, Puerto Madero, Buenos Aires
+                            By Dr. Ariel Merino · AM Estética Dental, Puerto Madero, Buenos Aires · <time dateTime="2026-07-29">Jul 29, 2026</time>
                         </p>
                     </div>
                 </section>

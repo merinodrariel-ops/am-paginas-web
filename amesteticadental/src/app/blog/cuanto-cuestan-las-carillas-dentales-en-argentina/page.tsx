@@ -23,6 +23,8 @@ export const metadata: Metadata = {
         url: CANONICAL,
         locale: "es_AR",
         type: "article",
+        publishedTime: "2026-07-08T00:00:00-03:00",
+        modifiedTime: "2026-12-04T00:00:00-03:00",
     },
 };
 
@@ -48,7 +50,7 @@ const articleSchema = {
         "url": "https://www.amesteticadental.com",
     },
     "datePublished": "2026-07-08",
-    "dateModified": "2026-07-08",
+    "dateModified": "2026-12-04",
     "mainEntityOfPage": CANONICAL,
 };
 
@@ -173,6 +175,8 @@ export default function ArticuloPreciosCarillasArgentina() {
                             <span>Dr. Ariel Merino</span>
                             <span>·</span>
                             <span>AM Estética Dental, Puerto Madero</span>
+                            <span>·</span>
+                            <time dateTime="2026-07-08">8 jul 2026</time>
                             <span>·</span>
                             <span>7 min de lectura</span>
                         </div>

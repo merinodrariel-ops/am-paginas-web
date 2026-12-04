@@ -16,6 +16,8 @@ export const metadata: Metadata = {
         url: "https://www.amesteticadental.com/blog/sonrisa-natural-vs-hollywood",
         locale: "es_AR",
         type: "article",
+        publishedTime: "2026-04-01T00:00:00-03:00",
+        modifiedTime: "2026-04-01T00:00:00-03:00",
     },
 };
 
@@ -106,6 +108,8 @@ export default function ArticuloSonrisaNatural() {
                             <span>Dr. Ariel Merino</span>
                             <span>·</span>
                             <span>AM Estética Dental, Puerto Madero</span>
+                            <span>·</span>
+                            <time dateTime="2026-04-01">1 abr 2026</time>
                             <span>·</span>
                             <span>5 min de lectura</span>
                         </div>

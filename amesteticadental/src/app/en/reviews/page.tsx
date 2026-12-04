@@ -43,7 +43,9 @@ const reviewsSchema = {
     },
     aggregateRating: {
         "@type": "AggregateRating",
-        ...GOOGLE_REVIEWS,
+        ratingValue: GOOGLE_REVIEWS.ratingValue,
+        reviewCount: GOOGLE_REVIEWS.reviewCount,
+        bestRating: GOOGLE_REVIEWS.bestRating,
         worstRating: "1",
     },
 };

@@ -19,6 +19,8 @@ export const metadata: Metadata = {
         url: "https://www.amesteticadental.com/donde-hacerse-carillas-buenos-aires",
         locale: "es_AR",
         type: "article",
+        publishedTime: "2026-09-14T00:00:00-03:00",
+        modifiedTime: "2026-12-04T00:00:00-03:00",
     },
 };
 
@@ -82,6 +84,8 @@ const articleSchema = {
             "addressCountry": "AR",
         },
     },
+    "datePublished": "2026-09-14",
+    "dateModified": "2026-12-04",
     "mainEntityOfPage": "https://www.amesteticadental.com/donde-hacerse-carillas-buenos-aires",
     "inLanguage": "es-AR",
 };

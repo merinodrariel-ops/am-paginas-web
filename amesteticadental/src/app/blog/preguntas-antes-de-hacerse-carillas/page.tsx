@@ -16,6 +16,8 @@ export const metadata: Metadata = {
         url: "https://www.amesteticadental.com/blog/preguntas-antes-de-hacerse-carillas",
         locale: "es_AR",
         type: "article",
+        publishedTime: "2026-03-31T00:00:00-03:00",
+        modifiedTime: "2026-03-31T00:00:00-03:00",
     },
 };
 
@@ -165,6 +167,8 @@ export default function ArticuloPreguntas() {
                             <span>Dr. Ariel Merino</span>
                             <span>·</span>
                             <span>AM Estética Dental, Puerto Madero</span>
+                            <span>·</span>
+                            <time dateTime="2026-03-31">31 mar 2026</time>
                             <span>·</span>
                             <span>6 min de lectura</span>
                         </div>

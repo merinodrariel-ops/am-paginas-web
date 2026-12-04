@@ -37,6 +37,8 @@ export const metadata: Metadata = {
         url: CANONICAL,
         locale: "es_AR",
         type: "article",
+        publishedTime: "2026-09-20T00:00:00-03:00",
+        modifiedTime: "2026-09-20T00:00:00-03:00",
         images: [IMG.header],
     },
 };
@@ -204,6 +206,8 @@ export default function BlogBruxismo() {
                         </div>
                         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-crema/35 font-manrope text-xs mt-2">
                             <span>AM Estética Dental, Puerto Madero</span>
+                            <span>·</span>
+                            <time dateTime="2026-09-20">20 sep 2026</time>
                             <span>·</span>
                             <span>10 min de lectura</span>
                         </div>
