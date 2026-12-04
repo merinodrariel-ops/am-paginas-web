@@ -952,6 +952,58 @@ export const treatmentPages: Record<string, TreatmentPage> = {
     whatsappContext: "la apertura de la sede de Carrasco",
   },
 
+  "recambio-coronas-metalceramicas-montevideo": {
+    title: "Recambio de coronas metalocerámicas en Montevideo",
+    metaTitle: "Recambio de coronas metalocerámicas en Montevideo | AM Uruguay",
+    metaDescription:
+      "Cómo se recambian coronas metalocerámicas que muestran una línea gris en la encía, con diseño digital y laboratorio propio. AM Estética Dental, Carrasco.",
+    eyebrow: "Diseño digital · Laboratorio propio",
+    lead: "Cuando una corona metalocerámica vieja deja ver el metal en la encía, el problema no es solo estético: hay que igualar color, translucidez y contorno gingival en varias piezas a la vez.",
+    intro:
+      "Recambio de coronas metalocerámicas con borde metálico visible: diseño digital, zirconio y disilicato de litio.",
+    sections: [
+      {
+        heading: "Por qué se nota el metal con los años",
+        body: [
+          "Con el tiempo, la encía se retrae y el borde metálico de una corona antigua queda a la vista como una línea oscura. Es una de las quejas más frecuentes de quien ya tuvo una rehabilitación anterior: el diente parece correcto, pero se nota el metal.",
+          "Por eso el recambio es uno de los trabajos más exigentes de la estética dental. No alcanza con reemplazar una pieza: hay que resolver el color, la forma y el contorno de la encía para que el conjunto se vea natural.",
+        ],
+      },
+      {
+        heading: "Qué se planifica antes de tallar",
+        body: [
+          "El proceso empieza con un escaneo 3D y el diseño digital de la sonrisa completa. Así se define cómo debe verse el resultado antes de tocar un diente, y se prueba en boca con una impresión de prueba.",
+          "Las restauraciones se fabrican en laboratorio propio con fresado CAD/CAM. En un caso de 10 dientes superiores, se combinan coronas de zirconio con carillas de disilicato de litio para lograr un equilibrio de color que integre todas las piezas.",
+        ],
+      },
+      {
+        heading: "Qué cambia en el resultado",
+        body: [
+          "El resultado recupera la línea media, disimula el borde metálico y armoniza la sonrisa con el rostro. La diferencia se nota en la expresión completa, no solo en los dientes.",
+          "Cada caso requiere diagnóstico individual. Un recambio de este tipo se evalúa primero en consulta, con fotos, escaneo y una planificación por escrito.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "¿Se puede recambiar una corona metalocerámica sin que se note el cambio?",
+        answer:
+          "Sí, cuando el diseño digital y el color se planifican antes de tallar. El objetivo es que el resultado se vea natural y que la encía quede integrada.",
+      },
+      {
+        question: "¿Qué pasa con el diente de debajo de la corona vieja?",
+        answer:
+          "Se evalúa en el diagnóstico. Si la pieza tiene la estructura necesaria, se trabaja sobre ella. Si no, se planifica el tratamiento que corresponda antes del recambio.",
+      },
+      {
+        question: "¿Dónde se fabrican las restauraciones?",
+        answer:
+          "En el laboratorio propio de AM Estética Dental en Buenos Aires, con fresado CAD/CAM, y el seguimiento de la sede uruguaya en coordinación con la clínica.",
+      },
+    ],
+    related: ["carillas-dentales-montevideo", "clinica-dental-carrasco"],
+    whatsappContext: "Consulta sobre recambio de coronas metalocerámicas con línea metálica en la encía",
+  },
 };
 
 export type TreatmentSlug = keyof typeof treatmentPages;

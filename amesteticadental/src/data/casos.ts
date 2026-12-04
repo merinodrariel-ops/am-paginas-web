@@ -1354,6 +1354,68 @@ Results correspond to this particular clinical case. Every treatment requires in
             ],
         },
     },
+    {
+        slug: "recambio-coronas-metalceramicas-linea-metalica-encia",
+        titulo: "Recambio de coronas metalocerámicas: adiós a la línea metálica en la encía",
+        subtitulo: "Rehabilitación anterior completa de 10 dientes superiores con zirconio y disilicato de litio, diseñada digitalmente antes de tallar",
+        descripcion: "Caso de recambio de coronas metalocerámicas con borde metálico visible en la encía. Diseño digital de sonrisa de los 10 dientes superiores, con zirconio y carillas de disilicato de litio para igualar color y translucidez. Dr. Ariel Merino, AM Estética Dental, Puerto Madero, Buenos Aires.",
+        seoTitle: "Recambio de Coronas Metalocerámicas con Línea Metálica",
+        seoDescription: "Cómo se recambian coronas metalocerámicas que muestran una línea gris en la encía: diseño digital, zirconio y disilicato de litio en 10 dientes superiores. Dr. Ariel Merino.",
+        categorias: ["Diseño de sonrisa"],
+        duracion: "Tratamiento personalizado",
+        piezas: "Rehabilitación de los 10 dientes superiores: coronas de zirconio y carillas de disilicato de litio",
+        tecnica: "Escaneo 3D, diseño digital de sonrisa, impresión 3D de prueba y fresado CAD/CAM en laboratorio propio",
+        fotoPortada: {
+            src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/v1796393918/casos/recambio-coronas-metal-ceramica/aazcjywqjykxky4tbvvu.jpg",
+            alt: "Antes y después de recambio de coronas metalocerámicas: rostro completo y sonrisa — Dr. Ariel Merino, AM Estética Dental Puerto Madero, Buenos Aires",
+        },
+        fotos: [
+            { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/v1796393918/casos/recambio-coronas-metal-ceramica/aazcjywqjykxky4tbvvu.jpg", alt: "Rostro completo antes y después del recambio de coronas — Dr. Ariel Merino, AM Estética Dental Buenos Aires", caption: "Antes y después — rostro y sonrisa" },
+            { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/v1796393920/casos/recambio-coronas-metal-ceramica/mtuma639uxqx6ozepgqs.jpg", alt: "Vista intraoral frontal antes y después: borde metálico de la corona anterior frente a la encía integrada — AM Estética Dental Buenos Aires", caption: "Antes y después — borde metálico y encía" },
+            { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/v1796393921/casos/recambio-coronas-metal-ceramica/vduzhu2qjn8dvao8dcwo.jpg", alt: "Secuencia inicial, diseño digital 3D y final de los 10 dientes superiores — AM Estética Dental Puerto Madero", caption: "Inicial, diseño 3D y final" },
+            { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/v1796393923/casos/recambio-coronas-metal-ceramica/jrvqr1r3fdzgz1mlue0t.jpg", alt: "Sonrisa frontal antes y después del recambio de coronas — AM Estética Dental Buenos Aires", caption: "Antes y después — sonrisa frontal" },
+            { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/v1796393925/casos/recambio-coronas-metal-ceramica/uvtuasmwhkoqo1mn7nnt.jpg", alt: "Vista lateral antes y frente intraoral después del recambio de coronas — AM Estética Dental Puerto Madero", caption: "Antes y después — vista lateral" },
+            { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/v1796393927/casos/recambio-coronas-metal-ceramica/wj1em3ju53xkkeomjnqk.jpg", alt: "Rostro completo sonriendo de frente y en tres cuartos después del diseño de sonrisa — Dr. Ariel Merino, AM Estética Dental Buenos Aires", caption: "Después — rostro completo" },
+        ],
+        copy: `Recambiar coronas metalocerámicas es uno de los trabajos más exigentes de la estética dental. Con los años, el metal de la corona puede verse como una línea oscura en el borde de la encía. Es la queja más frecuente de quien ya tiene una rehabilitación antigua: el diente parece correcto, pero se nota el metal.
+
+En este caso, un paciente tenía una corona anterior con ese borde metálico visible y un desequilibrio de color frente al resto de la sonrisa. El desafío no era solo reemplazar una pieza, sino igualar color, translucidez y el contorno de la encía en los 10 dientes superiores, para que el conjunto se viera natural.
+
+El proceso comenzó con un escaneo 3D y el diseño digital de la sonrisa completa. Antes de tallar, se planificó cómo debía verse el resultado, y se fabricaron las restauraciones en laboratorio propio con fresado CAD/CAM. Se combinaron coronas de zirconio con carillas de disilicato de litio para lograr un equilibrio de color que integra todas las piezas.
+
+El resultado recupera la línea media, disimula el borde metálico y armoniza la sonrisa con el rostro. El cambio se percibe en la expresión completa, no solo en los dientes.
+
+Cada tratamiento requiere diagnóstico individual y planificación. Los resultados corresponden a este caso clínico en particular.`,
+        en: {
+            titulo: "Replacing metal-ceramic crowns: goodbye to the metal line at the gum",
+            subtitulo: "Full rehabilitation of 10 upper teeth with zirconia and lithium disilicate, digitally designed before any preparation",
+            descripcion: "Metal-ceramic crown replacement where a metal edge showed at the gum line. Digital smile design of the 10 upper teeth, with zirconia crowns and lithium disilicate veneers to match colour and translucency. Dr. Ariel Merino, AM Estética Dental, Puerto Madero, Buenos Aires.",
+            seoTitle: "Metal-Ceramic Crown Replacement: Removing the Metal Line",
+            seoDescription: "How metal-ceramic crowns with a grey line at the gum are replaced: digital design, zirconia and lithium disilicate across 10 upper teeth. Dr. Ariel Merino.",
+            categorias: ["Smile design"],
+            duracion: "Personalized treatment",
+            piezas: "Rehabilitation of the 10 upper teeth: zirconia crowns and lithium disilicate veneers",
+            tecnica: "3D scanning, digital smile design, 3D-printed trial and CAD/CAM milling in our own laboratory",
+            copy: `Replacing metal-ceramic crowns is one of the most demanding jobs in aesthetic dentistry. Over the years, the metal inside a crown can show as a dark line at the edge of the gum. It is the most common complaint from people who already had earlier dental work: the tooth looks fine, but the metal gives it away.
+
+In this case, a patient had an anterior crown with a visible metal edge and a colour mismatch with the rest of the smile. The challenge was not only to replace one tooth, but to match colour, translucency and gum contour across all 10 upper teeth, so the whole smile looked natural.
+
+The process started with a 3D scan and a digital design of the complete smile. Before any preparation, we planned how the result should look, and the restorations were made in our own laboratory with CAD/CAM milling. Zirconia crowns were combined with lithium disilicate veneers to achieve a colour balance across all the teeth.
+
+The result restores the midline, hides the metal edge and brings the smile into harmony with the face. The change shows in the full expression, not only in the teeth.
+
+Each treatment requires individual diagnosis and planning. Results correspond to this particular clinical case.`,
+            fotos: [
+                { alt: "Full face before and after the crown replacement — Dr. Ariel Merino, AM Estética Dental Buenos Aires", caption: "Before and after — face and smile" },
+                { alt: "Intraoral front view before and after: metal edge of the anterior crown versus integrated gum — AM Estética Dental Buenos Aires", caption: "Before and after — metal edge and gum" },
+                { alt: "Initial stage, 3D digital design and final result of the 10 upper teeth — AM Estética Dental Puerto Madero", caption: "Initial, 3D design and final" },
+                { alt: "Front smile before and after the crown replacement — AM Estética Dental Buenos Aires", caption: "Before and after — front smile" },
+                { alt: "Side view before and intraoral view after the crown replacement — AM Estética Dental Puerto Madero", caption: "Before and after — side view" },
+                { alt: "Full face smiling from the front and three-quarter view after the smile design — Dr. Ariel Merino, AM Estética Dental Buenos Aires", caption: "After — full face" },
+            ],
+        },
+        publicado: true,
+    },
 ];
 
 export function getCasoBySlug(slug: string): Caso | undefined {
