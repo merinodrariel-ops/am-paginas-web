@@ -5,35 +5,6 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ANIOS_TRAYECTORIA } from "@/lib/trayectoria";
-import { RESENAS } from "@/lib/reviews";
-
-const REVIEWS_EN = [
-    { name: "Maria L.", text: "The result exceeded all my expectations and gave me back the confidence to smile." },
-    { name: "Santiago R.", text: "Absolute professionalism. Every step was clear, careful and never improvised." },
-    { name: "Valentina C.", text: "I came from Córdoba and it was worth every kilometre. The change showed from day one." },
-    { name: "Juliana M.", text: "The veneers came out natural, elegant and exactly as I had pictured them." },
-    { name: "Rodrigo P.", text: "The consultation was honest, with no pressure, and I left with a plan made for my case." },
-];
-
-const REVIEWS = [
-    { name: "Maria L.", text: "El resultado supero todas mis expectativas y me devolvio seguridad al sonreir." },
-    { name: "Santiago R.", text: "Profesionalismo absoluto. Cada paso fue claro, cuidado y sin improvisaciones." },
-    { name: "Valentina C.", text: "Vine de Cordoba y valio cada kilometro. El cambio se noto desde el primer dia." },
-    { name: "Juliana M.", text: "Las carillas quedaron naturales, elegantes y exactamente como las imagine." },
-    { name: "Rodrigo P.", text: "La consulta fue honesta, sin presion, y sali con un plan hecho para mi caso." },
-];
-
-function Stars() {
-    return (
-        <div className="flex gap-1.5">
-            {[...Array(5)].map((_, i) => (
-                <svg key={i} className="h-4 w-4 text-oro" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                </svg>
-            ))}
-        </div>
-    );
-}
 
 function LaurelBranch({ flip = false }: { flip?: boolean }) {
     return (
@@ -61,8 +32,6 @@ function LaurelBranch({ flip = false }: { flip?: boolean }) {
 
 const UI = {
     es: {
-        googleReviews: "Google Reviews",
-        reviewsCount: RESENAS.esVerificadas,
         forbesA: "La única clínica odontológica de Argentina",
         forbesB: "reconocida por Forbes.",
         forbesLead: "No es un premio de industria. Es reconocimiento editorial en el medio de negocios más exigente del mundo por el impacto real que generamos en la vida de nuestros pacientes.",
@@ -74,8 +43,6 @@ const UI = {
         ],
     },
     en: {
-        googleReviews: "Google Reviews",
-        reviewsCount: RESENAS.enVerified,
         forbesA: "The only dental clinic in Argentina",
         forbesB: "featured by Forbes.",
         forbesLead: "This is not an industry award. It is editorial recognition from the most demanding business publication in the world, for the real impact we create in our patients' lives.",
@@ -90,9 +57,6 @@ const UI = {
 
 export default function Autoridad({ lang = "es" }: { lang?: "es" | "en" }) {
     const ui = UI[lang];
-    const reviews = lang === "en" ? REVIEWS_EN : REVIEWS;
-    const [reviewIdx, setReviewIdx] = useState(0);
-    const [visible, setVisible] = useState(true);
     const statsRef = useRef<HTMLDivElement>(null);
     const cardsRef = useRef<HTMLDivElement>(null);
 
@@ -139,18 +103,6 @@ export default function Autoridad({ lang = "es" }: { lang?: "es" | "en" }) {
         return () => ctx.revert();
     }, []);
 
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setVisible(false);
-            setTimeout(() => {
-                setReviewIdx((prev) => (prev + 1) % reviews.length);
-                setVisible(true);
-            }, 280);
-        }, 4200);
-
-        return () => clearInterval(interval);
-    }, []);
-
     return (
         <section className="relative overflow-hidden border-y border-oro/10 bg-carbon px-4 py-24">
             <div className="absolute top-0 left-1/2 h-16 w-px -translate-x-1/2 bg-gradient-to-b from-oro/0 to-oro/60" />
@@ -162,69 +114,7 @@ export default function Autoridad({ lang = "es" }: { lang?: "es" | "en" }) {
                     </span>
                 </div>
 
-                <div ref={cardsRef} className="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-                    <a
-                        href="https://g.page/r/CQ3df5Xn-J6oEBM/review"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group/google relative overflow-hidden rounded-2xl border border-oro/18 bg-[radial-gradient(circle_at_top,rgba(242,185,13,0.12),transparent_48%),linear-gradient(180deg,rgba(22,22,22,1),rgba(13,13,13,1))] p-8 block transition-[color,background-color,border-color,opacity,box-shadow,transform,filter] hover:border-oro/35"
-                    >
-                        <div
-                            className="pointer-events-none absolute inset-0 rounded-2xl p-px"
-                            style={{
-                                background:
-                                    "conic-gradient(from 0deg, transparent 0deg, transparent 316deg, rgba(242,185,13,0.1) 332deg, rgba(255,244,189,0.92) 348deg, transparent 360deg)",
-                                animation: "comet-orbit 6.8s linear infinite",
-                                WebkitMask:
-                                    "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-                                WebkitMaskComposite: "xor",
-                                maskComposite: "exclude",
-                            }}
-                        />
-                        <div className="relative flex h-full flex-col justify-between gap-8 rounded-[calc(1rem-1px)] border border-white/4 bg-carbon/82 p-6 backdrop-blur-sm">
-                            <div className="flex items-center justify-between gap-4">
-                                <div>
-                                    <span className="mb-3 inline-flex rounded-full border border-oro/20 bg-oro/8 px-3 py-1 font-manrope text-[10px] uppercase tracking-[0.3em] text-oro-light">
-                                        {ui.googleReviews}
-                                    </span>
-                                    <div className="flex items-end gap-4">
-                                        <span className="font-manrope text-6xl font-light leading-none text-crema md:text-7xl">4.9</span>
-                                        <div className="space-y-2 pb-2">
-                                            <Stars />
-                                            <p className="font-manrope text-[11px] uppercase tracking-[0.28em] text-crema/45">
-                                                {ui.reviewsCount}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="hidden h-14 w-14 items-center justify-center rounded-full border border-oro/18 bg-oro/8 md:flex">
-                                    <span className="font-cormorant text-3xl italic text-oro">G</span>
-                                </div>
-                            </div>
-
-                            <div
-                                className="rounded-[1.25rem] border border-oro/10 bg-carbon-soft/75 p-5"
-                                style={{
-                                    opacity: visible ? 1 : 0,
-                                    transform: visible ? "translateY(0)" : "translateY(8px)",
-                                    transition: "opacity 0.28s ease, transform 0.28s ease",
-                                }}
-                            >
-                                <p className="mb-3 font-manrope text-sm leading-relaxed text-crema/82 md:text-[15px]">
-                                    &ldquo;{reviews[reviewIdx].text}&rdquo;
-                                </p>
-                                <div className="flex items-center justify-between gap-3">
-                                    <span className="font-manrope text-[11px] uppercase tracking-[0.24em] text-oro/60">
-                                        {reviews[reviewIdx].name}
-                                    </span>
-                                    <span className="font-manrope text-[10px] uppercase tracking-[0.24em] text-crema/35">
-                                        confianza inmediata
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-
+                <div ref={cardsRef} className="mb-6 grid grid-cols-1 gap-6">
                     <a
                         href="https://www.forbesargentina.com/innovacion/del-1-10-que-tan-linda-tu-sonrisa-ia-te-lo-dira-segundos-n51306"
                         target="_blank"

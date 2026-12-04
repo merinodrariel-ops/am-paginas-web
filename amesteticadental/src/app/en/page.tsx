@@ -105,42 +105,42 @@ export default function EnglishHome() {
       {/* 1. HERO */}
       <Hero lang="en" />
 
-      {/* 2. CASES — real results first */}
+      {/* 2. CASES — real patients first */}
       <Casos lang="en" />
 
       {/* 3. DR. MERINO — who is behind the cases (E-E-A-T) */}
       <DrMerino lang="en" />
 
-      {/* 3b. TESTIMONIALS */}
+      {/* 4. TESTIMONIALS — videos and Google Reviews */}
       <Testimonios lang="en" />
 
-      {/* 3c. AUTHORITY — Google 4.9 + Forbes */}
-      <Autoridad lang="en" />
+      {/* 5. THE CLINIC — Puerto Madero, real photos and location */}
+      <Clinica lang="en" />
 
-      {/* 4. TREATMENTS */}
+      {/* 6. TECHNOLOGY & IN-HOUSE LAB */}
+      <Features lang="en" />
+
+      {/* 7. TREATMENTS — compact, after the clinic */}
       <div id="treatments">
         <Tratamientos lang="en" />
       </div>
 
-      {/* 5. TECHNOLOGY & IN-HOUSE LAB */}
-      <Features lang="en" />
+      {/* 8. AUTHORITY — Forbes (Google is already in Testimonials) */}
+      <Autoridad lang="en" />
 
-      {/* 6. THE CLINIC */}
-      <Clinica lang="en" />
-
-      {/* 7. WHY AM — explicit differentiation */}
+      {/* 9. WHY AM — explicit differentiation */}
       <PorQueAM lang="en" />
 
-      {/* 7b. PRESS */}
+      {/* 10. PRESS */}
       <Prensa lang="en" />
 
-      {/* 8. NOTABLE PATIENTS */}
+      {/* 11. NOTABLE PATIENTS */}
       <ClientesVIP lang="en" />
 
-      {/* 9. FAQ */}
+      {/* 12. FAQ */}
       <FAQ lang="en" />
 
-      {/* 10. CONTACT */}
+      {/* 13. CONTACT */}
       <Contacto lang="en" />
     </main>
   );

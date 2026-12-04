@@ -323,110 +323,58 @@ export default function Tratamientos({ lang = "es" }: { lang?: "es" | "en" }) {
                 {/* Pestañas de acceso rápido — ver todos los tratamientos de un vistazo y saltar a cualquiera */}
                 <TratamientosChips items={items.map((item) => ({ id: item.id, nombre: item.nombre }))} />
 
-                {/* Tratamientos - Acordeones expandibles (todo visible en HTML para Google) */}
-                <div className="space-y-2">
-                    {items.map((item, i) => (
-                        <details
+                {/* Tratamientos — tarjetas compactas. La descripción queda en el DOM (recortada a 2 líneas) para SEO. */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {items.map((item) => (
+                        <article
                             key={item.id}
                             id={`trat-${item.id}`}
-                            open={i === 0}
-                            className="group border border-oro/10 rounded-2xl overflow-hidden bg-carbon hover:border-oro/20 transition-colors scroll-mt-28"
+                            className="group flex flex-col overflow-hidden rounded-2xl border border-oro/10 bg-carbon scroll-mt-28 transition-colors hover:border-oro/25"
                         >
-                            <summary className="cursor-pointer px-6 py-5 flex items-center justify-between gap-4 select-none hover:bg-carbon-soft transition-colors">
-                                <div className="flex items-center gap-4 min-w-0">
-                                    <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border border-oro/15 flex-shrink-0">
-                                        <Image
-                                            src={item.imagen.src}
-                                            alt=""
-                                            fill
-                                            sizes="56px"
-                                            className="object-cover"
-                                        />
-                                    </div>
-                                    <div className="min-w-0">
-                                        <span className="font-manrope text-xs font-medium uppercase tracking-widest block mb-1 text-oro group-open:text-oro text-crema-muted">
-                                            {item.id}
-                                        </span>
-                                        <span className="font-manrope font-medium text-sm text-crema">
-                                            {item.nombre}
-                                        </span>
-                                    </div>
-                                </div>
-                                <span className="text-lg transition-transform text-oro group-open:translate-x-1 flex-shrink-0">
-                                    →
+                            <div className="relative aspect-[16/10] overflow-hidden">
+                                <Image
+                                    src={item.imagen.src}
+                                    alt={item.imagen.alt}
+                                    fill
+                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-carbon/70 via-transparent to-transparent" />
+                                <span className="absolute left-4 top-3 font-manrope text-xs font-medium uppercase tracking-widest text-oro">
+                                    {item.id}
                                 </span>
-                            </summary>
+                            </div>
 
-                            {/* Contenido expandible - TODO visible en DOM para Google */}
-                            <div className="px-6 pb-6 border-t border-oro/10 pt-6 bg-carbon/40">
-                                <div className={`grid md:grid-cols-2 gap-8 items-center ${i % 2 === 1 ? "md:[&>div:first-child]:order-2" : ""}`}>
-                                    <div className="relative aspect-[4/5] md:aspect-[3/4] overflow-hidden rounded-2xl border border-oro/10 group/img">
-                                        {"video" in item && typeof item.video === "string" ? (
-                                            <video
-                                                src={item.video}
-                                                poster={item.imagen.src}
-                                                autoPlay
-                                                muted
-                                                loop
-                                                playsInline
-                                                preload="none"
-                                                aria-label={item.imagen.alt}
-                                                className="absolute inset-0 h-full w-full object-cover"
-                                            />
-                                        ) : (
-                                            <Image
-                                                src={item.imagen.src}
-                                                alt={item.imagen.alt}
-                                                fill
-                                                sizes="(max-width: 768px) 100vw, 50vw"
-                                                className="object-cover transition-transform duration-700 group-hover/img:scale-105"
-                                            />
-                                        )}
-                                        <div className="absolute inset-0 bg-gradient-to-t from-carbon/50 via-transparent to-transparent" />
-                                    </div>
-
-                                    <div>
-                                        <span className="text-oro/60 font-manrope uppercase tracking-[0.3em] text-xs block mb-4">
-                                            {item.tagline}
-                                        </span>
-                                        <h3 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-4 leading-tight">
-                                            {item.nombre}
-                                        </h3>
-                                        <p className="text-crema/70 font-manrope text-base leading-relaxed mb-6">
-                                            {item.descripcion}
-                                        </p>
-
-                                        {/* Impact line */}
-                                        <div className="border-l-2 border-oro pl-4 mb-6">
-                                            <p className="text-crema font-manrope text-sm italic leading-relaxed">
-                                                {item.impacto}
-                                            </p>
-                                        </div>
-
-                                        {/* CTA */}
-                                        <div className="flex flex-wrap gap-3">
-                                            <a
-                                                href={`${t.waPrefix}${encodeURIComponent(item.nombre)}`}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-3 bg-oro text-carbon px-6 py-3 rounded-full font-manrope font-semibold text-sm hover:bg-oro/90 transition-colors"
-                                            >
-                                                {t.consult}
-                                                <span>→</span>
-                                            </a>
-                                            {item.href && (
-                                                <Link
-                                                    href={item.href}
-                                                    className="inline-flex items-center gap-2 border border-oro/25 text-crema/70 px-6 py-3 rounded-full font-manrope text-sm hover:border-oro/50 hover:text-crema transition-colors"
-                                                >
-                                                    {t.more}
-                                                </Link>
-                                            )}
-                                        </div>
-                                    </div>
+                            <div className="flex flex-1 flex-col gap-3 p-5">
+                                <span className="font-manrope text-[11px] uppercase tracking-[0.25em] text-oro/60">
+                                    {item.tagline}
+                                </span>
+                                <h3 className="font-manrope text-lg font-light leading-snug text-crema">
+                                    {item.nombre}
+                                </h3>
+                                <p className="line-clamp-2 font-manrope text-sm leading-relaxed text-crema/65">
+                                    {item.descripcion}
+                                </p>
+                                <div className="mt-auto flex flex-wrap items-center gap-4 pt-2">
+                                    {item.href && (
+                                        <Link
+                                            href={item.href}
+                                            className="font-manrope text-sm text-crema/80 transition-colors hover:text-oro"
+                                        >
+                                            {t.more} →
+                                        </Link>
+                                    )}
+                                    <a
+                                        href={`${t.waPrefix}${encodeURIComponent(item.nombre)}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="font-manrope text-sm font-semibold text-oro transition-colors hover:text-oro/80"
+                                    >
+                                        {t.consult} →
+                                    </a>
                                 </div>
                             </div>
-                        </details>
+                        </article>
                     ))}
                 </div>
 

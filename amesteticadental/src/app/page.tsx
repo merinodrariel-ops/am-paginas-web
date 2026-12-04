@@ -40,49 +40,49 @@ export default function Home() {
       <BreadcrumbsSchema items={[{ name: "Inicio", item: "/" }]} />
       <Navbar />
 
-      {/* 1. HERO — impacto visual. El primer segundo decide todo. */}
+      {/* 1. HERO — impacto visual. */}
       <Hero />
 
-      {/* 2. CASOS — resultados reales inmediatos. La gente entra a ver esto. */}
+      {/* 2. CASOS — pacientes reales primero. */}
       <Casos />
 
       {/* 3. DR. MERINO — quién está detrás de los casos. */}
       <DrMerino />
 
-      {/* 4. TESTIMONIOS — validación social mientras los casos están frescos. */}
+      {/* 4. TESTIMONIOS — videos y Google Reviews. */}
       <Testimonios />
 
-      {/* 5. AUTORIDAD — Google 4.9 + Forbes refuerzan lo que ya vieron. */}
-      <Autoridad />
-
-      {/* 6. TRATAMIENTOS — ahora que vieron resultados, quieren saber cómo. */}
-      <Tratamientos />
-
-      {/* 7. PROCESO — la tecnología que sostiene resultados naturales. */}
-      <Features />
-
-      {/* 8. CLÍNICA — el espacio físico refuerza el estándar premium. */}
+      {/* 5. CLÍNICA — Puerto Madero, fotos reales del consultorio y ubicación. */}
       <Clinica />
 
-      {/* 9. POR QUÉ AM — diferenciación explícita frente a ofertas genéricas. */}
+      {/* 6. FEATURES — laboratorio propio y tecnología. */}
+      <Features />
+
+      {/* 7. TRATAMIENTOS — compactos, después de ver la clínica. */}
+      <Tratamientos />
+
+      {/* 8. AUTORIDAD — Forbes (Google ya está en Testimonios). */}
+      <Autoridad />
+
+      {/* 9. POR QUÉ AM — diferenciación explícita. */}
       <PorQueAM />
 
-      {/* 10. INTERNACIONAL — el diferencial que ningún competidor local puede copiar. */}
+      {/* 10. INTERNACIONAL — diferencial de proyección internacional. */}
       <Internacional />
 
-      {/* 11. PRENSA — autoridad editorial como refuerzo. */}
+      {/* 11. PRENSA — autoridad editorial. */}
       <Prensa />
 
-      {/* 11. CLIENTES VIP — prueba aspiracional. */}
+      {/* 12. CLIENTES VIP — prueba aspiracional. */}
       <ClientesVIP />
 
-      {/* 12. FINANCIACIÓN — eslogan + invitación; la calculadora vive en /financiacion. */}
+      {/* 13. FINANCIACIÓN — eslogan + invitación. */}
       <FinanciacionTeaser />
 
-      {/* 13. FAQ — objeciones y búsquedas de alta intención. */}
+      {/* 14. FAQ — objeciones y búsquedas de alta intención. */}
       <FAQ />
 
-      {/* 14. CONTACTO — cierre limpio con CTA final. */}
+      {/* 15. CONTACTO — cierre con CTA final. */}
       <Contacto />
     </main>
   );
