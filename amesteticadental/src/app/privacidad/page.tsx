@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.amesteticadental.com"),
   title: "Política de Privacidad · AM Estética Dental Buenos Aires",
   description:
-    "Política de Privacidad y Tratamiento de Datos Personales de AM Estética Dental (Puerto Madero, Buenos Aires). Cumplimiento con la Ley 25.326 de Protección de Datos Personales.",
+    "Política de Privacidad y Tratamiento de Datos Personales de AM Estética Dental (Puerto Madero, Buenos Aires). Cumplimiento con la Ley 25.326.",
   alternates: {
     canonical: CANONICAL,
     languages: hreflangFor("/privacidad"),

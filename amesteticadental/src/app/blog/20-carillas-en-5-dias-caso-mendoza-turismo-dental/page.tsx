@@ -13,7 +13,7 @@ const FOTO_MACRO = "/images/casos/mendoza/caso-mendoza-antes-despues-macro-sonri
 export const metadata: Metadata = {
     metadataBase: new URL("https://www.amesteticadental.com"),
     title: "20 Carillas en 5 Días: Caso Mendoza y Flujo Digital 3D | AM",
-    description: "Caso real de turismo dental: paciente de Mendoza renovó su sonrisa completa con 20 carillas de disilicato de litio de 0.3 mm en 5 días gracias a encerado 3D y fresado VHF.",
+    description: "Caso real de turismo dental: paciente de Mendoza renovó su sonrisa con 20 carillas de disilicato de litio de 0.3 mm en 5 días, con encerado 3D y fresado VHF.",
     alternates: {
         canonical: CANONICAL,
     },

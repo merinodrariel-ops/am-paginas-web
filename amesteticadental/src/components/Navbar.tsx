@@ -59,6 +59,48 @@ const FEATURED_LINKS_EN = [
     { label: "Before & After", href: "/en/before-after" },
 ];
 
+// Menú en portugués (pt-BR) para las páginas /pt.
+const NAV_LINKS_PT = [
+    { label: "Início",              href: "/pt" },
+    { label: "Lentes de Contato",   href: "/pt/lentes-de-contato-dental-buenos-aires" },
+    { label: "Facetas de Porcelana", href: "/pt/facetas-de-porcelana-buenos-aires" },
+    { label: "Preço",               href: "/pt/preco-facetas-dentarias-buenos-aires" },
+    { label: "Design de Sorriso",   href: "/pt/design-de-sorriso-buenos-aires" },
+    { label: "Implantes",           href: "/pt/implantes-dentarios-buenos-aires" },
+    { label: "Turismo Odontológico", href: "/pt/turismo-odontologico-buenos-aires" },
+    { label: "Clareamento",         href: "/pt/clareamento-dental-buenos-aires" },
+];
+
+const FEATURED_LINKS_PT = [
+    { label: "Lentes de Contato",   href: "/pt/lentes-de-contato-dental-buenos-aires" },
+    { label: "Facetas de Porcelana", href: "/pt/facetas-de-porcelana-buenos-aires" },
+    { label: "Design de Sorriso",   href: "/pt/design-de-sorriso-buenos-aires" },
+    { label: "Implantes",           href: "/pt/implantes-dentarios-buenos-aires" },
+    { label: "Turismo Odontológico", href: "/pt/turismo-odontologico-buenos-aires" },
+    { label: "Preço",               href: "/pt/preco-facetas-dentarias-buenos-aires" },
+];
+
+// Menú en ruso (ru) para las páginas /ru. URL en inglés, texto en cirílico.
+const NAV_LINKS_RU = [
+    { label: "Главная",              href: "/ru" },
+    { label: "Виниры",               href: "/ru/porcelain-veneers-buenos-aires" },
+    { label: "Стоимость виниров",    href: "/ru/veneers-cost-buenos-aires" },
+    { label: "Имплантация зубов",    href: "/ru/dental-implants-buenos-aires" },
+    { label: "Стоимость имплантации", href: "/ru/dental-implants-cost-buenos-aires" },
+    { label: "Дизайн улыбки",        href: "/ru/smile-design-buenos-aires" },
+    { label: "Отбеливание зубов",    href: "/ru/teeth-whitening-buenos-aires" },
+    { label: "Элайнеры",             href: "/ru/invisible-aligners-buenos-aires" },
+];
+
+const FEATURED_LINKS_RU = [
+    { label: "Виниры",               href: "/ru/porcelain-veneers-buenos-aires" },
+    { label: "Стоимость виниров",    href: "/ru/veneers-cost-buenos-aires" },
+    { label: "Имплантация зубов",    href: "/ru/dental-implants-buenos-aires" },
+    { label: "Дизайн улыбки",        href: "/ru/smile-design-buenos-aires" },
+    { label: "Отбеливание зубов",    href: "/ru/teeth-whitening-buenos-aires" },
+    { label: "Элайнеры",             href: "/ru/invisible-aligners-buenos-aires" },
+];
+
 const COPY = {
     es: {
         cta: "Agendar Evaluación",
@@ -74,14 +116,40 @@ const COPY = {
         menu: "Menu",
         wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Hi!%20I'd%20like%20to%20request%20an%20initial%20assessment.",
     },
+    pt: {
+        cta: "Agendar Avaliação",
+        explore: "Explorar",
+        keyPages: "Páginas principais",
+        menu: "Menu",
+        wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20inicial.",
+    },
+    ru: {
+        cta: "Записаться на консультацию",
+        explore: "Смотреть",
+        keyPages: "Основные страницы",
+        menu: "Меню",
+        wa: "https://api.whatsapp.com/send?phone=5491170219298&text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%82%D0%B5%D0%BB%D0%B0%20%D0%B1%D1%8B%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E.",
+    },
 } as const;
 
 export default function Navbar() {
     const pathname = usePathname() || "/";
-    const isEn = pathname === "/en" || pathname.startsWith("/en/");
-    const navLinks = isEn ? NAV_LINKS_EN : NAV_LINKS;
-    const featuredLinks = isEn ? FEATURED_LINKS_EN : FEATURED_LINKS;
-    const t = isEn ? COPY.en : COPY.es;
+    const locale =
+        pathname === "/en" || pathname.startsWith("/en/") ? "en"
+        : pathname === "/pt" || pathname.startsWith("/pt/") ? "pt"
+        : pathname === "/ru" || pathname.startsWith("/ru/") ? "ru"
+        : "es";
+    const navLinks =
+        locale === "en" ? NAV_LINKS_EN
+        : locale === "pt" ? NAV_LINKS_PT
+        : locale === "ru" ? NAV_LINKS_RU
+        : NAV_LINKS;
+    const featuredLinks =
+        locale === "en" ? FEATURED_LINKS_EN
+        : locale === "pt" ? FEATURED_LINKS_PT
+        : locale === "ru" ? FEATURED_LINKS_RU
+        : FEATURED_LINKS;
+    const t = COPY[locale];
 
     const containerRef = useRef<HTMLDivElement>(null);
     const navRef = useRef<HTMLDivElement>(null);

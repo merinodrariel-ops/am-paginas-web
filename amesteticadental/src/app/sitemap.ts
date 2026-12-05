@@ -1,16 +1,20 @@
 import type { MetadataRoute } from "next";
 import { getCasosPublicadosMerged } from "@/lib/public-cases";
-import { ES_BY_EN, hreflangFor } from "@/lib/i18n-routes";
+import { ES_BY_EN, ES_BY_PT, ES_BY_RU, hreflangFor } from "@/lib/i18n-routes";
 import lastmod from "./lastmod.json";
 
 // Fecha real del último commit que tocó cada ruta (scripts/generar-lastmod.mjs,
 // corre en `prebuild`). Las rutas sin fecha se publican sin `lastmod`.
 const FECHAS: Record<string, string> = lastmod;
 
-// Una página /en pertenece al mismo cluster que su par español: se resuelve el par
-// y se reusa el mismo bloque de idiomas.
+// Una página /en, /pt o /ru pertenece al mismo cluster que su par español: se
+// resuelve el par y se reusa el mismo bloque de idiomas.
 function languagesForPath(path: string): Record<string, string> {
-  const esPath = path.startsWith("/en") ? ES_BY_EN[path] : path === "" ? "/" : path;
+  const esPath =
+    path.startsWith("/en") ? ES_BY_EN[path]
+    : path.startsWith("/pt") ? ES_BY_PT[path]
+    : path.startsWith("/ru") ? ES_BY_RU[path]
+    : path === "" ? "/" : path;
   return esPath ? hreflangFor(esPath) : {};
 }
 
@@ -112,6 +116,24 @@ const STATIC_ROUTES: SitemapEntry[] = [
   { path: "/en/blog/veneers-cost-argentina", changeFrequency: "monthly", priority: 0.7 },
   { path: "/en/blog/do-veneers-damage-your-teeth", changeFrequency: "monthly", priority: 0.7 },
   { path: "/en/blog/how-long-do-porcelain-veneers-last", changeFrequency: "monthly", priority: 0.7 },
+  // Sitio en portugués (/pt) — 8 páginas clave para el mercado brasileño.
+  { path: "/pt", changeFrequency: "weekly", priority: 0.95 },
+  { path: "/pt/lentes-de-contato-dental-buenos-aires", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/pt/facetas-de-porcelana-buenos-aires", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/pt/preco-facetas-dentarias-buenos-aires", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/pt/design-de-sorriso-buenos-aires", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/pt/implantes-dentarios-buenos-aires", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/pt/turismo-odontologico-buenos-aires", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/pt/clareamento-dental-buenos-aires", changeFrequency: "monthly", priority: 0.85 },
+  // Sitio en ruso (/ru) — 8 páginas clave para el mercado ruso (URL en inglés).
+  { path: "/ru", changeFrequency: "weekly", priority: 0.95 },
+  { path: "/ru/porcelain-veneers-buenos-aires", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/ru/veneers-cost-buenos-aires", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/ru/dental-implants-buenos-aires", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/ru/dental-implants-cost-buenos-aires", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/ru/smile-design-buenos-aires", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/ru/teeth-whitening-buenos-aires", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/ru/invisible-aligners-buenos-aires", changeFrequency: "monthly", priority: 0.85 },
   { path: "/opiniones", changeFrequency: "monthly", priority: 0.85 },
   { path: "/prensa", changeFrequency: "monthly", priority: 0.8 },
   { path: "/casos-antes-y-despues", changeFrequency: "weekly", priority: 0.95 },

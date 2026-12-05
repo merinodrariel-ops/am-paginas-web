@@ -1104,16 +1104,46 @@ const EN_BY_AR: Record<string, string> = {
   "/prensa": "/en/press",
 };
 
+// Contraparte en portugués (pt-BR) de cada página argentina que participa del
+// cluster. Espejo de `PT_BY_ES` en amesteticadental/src/lib/i18n-routes.ts.
+const PT_BY_AR: Record<string, string> = {
+  "/": "/pt",
+  "/lentes-de-contacto-dental": "/pt/lentes-de-contato-dental-buenos-aires",
+  "/carillas-dentales": "/pt/facetas-de-porcelana-buenos-aires",
+  "/precio-carillas-dentales-buenos-aires": "/pt/preco-facetas-dentarias-buenos-aires",
+  "/diseno-de-sonrisa": "/pt/design-de-sorriso-buenos-aires",
+  "/implantes-dentales-buenos-aires": "/pt/implantes-dentarios-buenos-aires",
+  "/turismo-dental": "/pt/turismo-odontologico-buenos-aires",
+  "/blanqueamiento-dental-precio-buenos-aires": "/pt/clareamento-dental-buenos-aires",
+};
+
+// Contraparte en ruso (ru) de cada página argentina que participa del cluster.
+// Espejo de `RU_BY_ES` en amesteticadental/src/lib/i18n-routes.ts.
+const RU_BY_AR: Record<string, string> = {
+  "/": "/ru",
+  "/carillas-dentales": "/ru/porcelain-veneers-buenos-aires",
+  "/precio-carillas-dentales-buenos-aires": "/ru/veneers-cost-buenos-aires",
+  "/implantes-dentales-buenos-aires": "/ru/dental-implants-buenos-aires",
+  "/precio-implantes-dentales-buenos-aires": "/ru/dental-implants-cost-buenos-aires",
+  "/diseno-de-sonrisa": "/ru/smile-design-buenos-aires",
+  "/blanqueamiento-dental-precio-buenos-aires": "/ru/teeth-whitening-buenos-aires",
+  "/alineadores-invisibles": "/ru/invisible-aligners-buenos-aires",
+};
+
 /** Bloque `languages` de hreflang para una ruta uruguaya. */
 export function hreflangFor(uyPath: string): Record<string, string> {
   const arPath = AR_BY_UY[uyPath];
   if (!arPath) return {};
   const arUrl = `${ARGENTINA_URL}${arPath === "/" ? "" : arPath}`;
   const enPath = EN_BY_AR[arPath];
+  const ptPath = PT_BY_AR[arPath];
+  const ruPath = RU_BY_AR[arPath];
   return {
     "es-UY": `${SITE_URL}${uyPath === "/" ? "" : uyPath}`,
     "es-AR": arUrl,
     ...(enPath ? { "en-US": `${ARGENTINA_URL}${enPath}` } : {}),
+    ...(ptPath ? { "pt-BR": `${ARGENTINA_URL}${ptPath}` } : {}),
+    ...(ruPath ? { ru: `${ARGENTINA_URL}${ruPath}` } : {}),
     "x-default": arUrl,
   };
 }

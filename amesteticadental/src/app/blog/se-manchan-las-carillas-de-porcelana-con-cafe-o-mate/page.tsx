@@ -11,7 +11,7 @@ const IMG_PORTADA = "https://res.cloudinary.com/drctvgyqd/image/upload/v17961904
 export const metadata: Metadata = {
     metadataBase: new URL("https://www.amesteticadental.com"),
     title: "¿Se Manchan las Carillas de Porcelana con Café o Mate? | AM",
-    description: "Descubrí por qué las carillas de porcelana no se tiñen con café, té ni mate gracias a su estructura vítrea, y cómo cuidar los márgenes para mantener el brillo.",
+    description: "Por qué las carillas de porcelana no se tiñen con café, té ni mate gracias a su estructura vítrea, y cómo cuidar los márgenes para mantener el brillo.",
     alternates: {
         canonical: CANONICAL,
     },

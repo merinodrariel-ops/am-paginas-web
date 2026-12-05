@@ -52,4 +52,16 @@ export const RESENAS = {
   enVerified: `${GOOGLE_REVIEWS.reviewCount} verified reviews`,
   /** "4.9 out of 5 on Google · 116 reviews" */
   enLinea: `${GOOGLE_REVIEWS.ratingValue} out of 5 on Google · ${GOOGLE_REVIEWS.reviewCount} reviews`,
+  /** "116 avaliações" */
+  pt: `${GOOGLE_REVIEWS.reviewCount} avaliações`,
+  /** "116 avaliações verificadas" */
+  ptVerificadas: `${GOOGLE_REVIEWS.reviewCount} avaliações verificadas`,
+  /** "4.9 no Google · 116 avaliações" */
+  ptLinea: `${GOOGLE_REVIEWS.ratingValue} no Google · ${GOOGLE_REVIEWS.reviewCount} avaliações`,
+  /** "116 отзывов" */
+  ru: `${GOOGLE_REVIEWS.reviewCount} отзывов`,
+  /** "116 проверенных отзывов" */
+  ruVerificados: `${GOOGLE_REVIEWS.reviewCount} проверенных отзывов`,
+  /** "4.9 в Google · 116 отзывов" */
+  ruLinea: `${GOOGLE_REVIEWS.ratingValue} в Google · ${GOOGLE_REVIEWS.reviewCount} отзывов`,
 } as const;

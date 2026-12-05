@@ -30,6 +30,12 @@ export const ANIOS_LABEL = `${ANIOS_TRAYECTORIA} años`;
 /** "16 years" — versión inglesa para /en. */
 export const ANIOS_LABEL_EN = `${ANIOS_TRAYECTORIA} years`;
 
+/** "16 anos" — versión portuguesa para /pt. */
+export const ANIOS_LABEL_PT = `${ANIOS_TRAYECTORIA} anos`;
+
+/** "16 лет" — versión rusa para /ru. */
+export const ANIOS_LABEL_RU = `${ANIOS_TRAYECTORIA} лет`;
+
 /**
  * Frase canónica en español. Usarla tal cual en bios y descripciones en vez de
  * redactar una variante nueva: cada variante es una oportunidad de que los

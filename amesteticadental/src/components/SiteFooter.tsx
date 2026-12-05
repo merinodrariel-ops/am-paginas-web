@@ -160,6 +160,63 @@ const COLUMNAS_EN: Columna[] = [
     },
 ];
 
+const COLUMNAS_PT: Columna[] = [
+    {
+        titulo: "Tratamentos",
+        enlaces: [
+            { href: "/pt/lentes-de-contato-dental-buenos-aires", label: "Lentes de contato dental" },
+            { href: "/pt/facetas-de-porcelana-buenos-aires", label: "Facetas de porcelana" },
+            { href: "/pt/design-de-sorriso-buenos-aires", label: "Design de sorriso" },
+            { href: "/pt/implantes-dentarios-buenos-aires", label: "Implantes dentários" },
+            { href: "/pt/clareamento-dental-buenos-aires", label: "Clareamento dental" },
+        ],
+    },
+    {
+        titulo: "Custos",
+        enlaces: [
+            { href: "/pt/preco-facetas-dentarias-buenos-aires", label: "Preço das facetas" },
+            { href: "/pt/turismo-odontologico-buenos-aires", label: "Turismo odontológico" },
+        ],
+    },
+    {
+        titulo: "AM",
+        enlaces: [
+            { href: "/pt", label: "Início" },
+            { href: "/", label: "Sitio en español" },
+            { href: "/en", label: "English site" },
+        ],
+    },
+];
+
+const COLUMNAS_RU: Columna[] = [
+    {
+        titulo: "Лечение",
+        enlaces: [
+            { href: "/ru/porcelain-veneers-buenos-aires", label: "Виниры" },
+            { href: "/ru/dental-implants-buenos-aires", label: "Имплантация зубов" },
+            { href: "/ru/smile-design-buenos-aires", label: "Дизайн улыбки" },
+            { href: "/ru/teeth-whitening-buenos-aires", label: "Отбеливание зубов" },
+            { href: "/ru/invisible-aligners-buenos-aires", label: "Элайнеры" },
+        ],
+    },
+    {
+        titulo: "Стоимость",
+        enlaces: [
+            { href: "/ru/veneers-cost-buenos-aires", label: "Стоимость виниров" },
+            { href: "/ru/dental-implants-cost-buenos-aires", label: "Стоимость имплантации" },
+        ],
+    },
+    {
+        titulo: "AM",
+        enlaces: [
+            { href: "/ru", label: "Главная" },
+            { href: "/", label: "На испанском" },
+            { href: "/en", label: "На английском" },
+            { href: "/pt", label: "На португальском" },
+        ],
+    },
+];
+
 const COPY = {
     es: {
         aria: "Mapa del sitio",
@@ -171,6 +228,16 @@ const COPY = {
         direccion: "Camila O'Gorman 412, Suite 101 · Puerto Madero, Buenos Aires, Argentina",
         legal: "Dr. Ariel Merino · MN 34.869",
     },
+    pt: {
+        aria: "Mapa do site",
+        direccion: "Camila O'Gorman 412, Escritório 101 · Puerto Madero, Buenos Aires, Argentina",
+        legal: "Dr. Ariel Merino · MN 34.869",
+    },
+    ru: {
+        aria: "Карта сайта",
+        direccion: "Camila O'Gorman 412, офис 101 · Пуэрто-Мадеро, Буэнос-Айрес, Аргентина",
+        legal: "Д-р Ариэль Мерино · MN 34.869",
+    },
 };
 
 // El link-in-bio de Instagram es un trampolín a WhatsApp: un footer de 40
@@ -181,9 +248,17 @@ export default function SiteFooter() {
     const pathname = usePathname() ?? "/";
     if (RUTAS_SIN_FOOTER.includes(pathname)) return null;
 
-    const en = pathname === "/en" || pathname.startsWith("/en/");
-    const columnas = en ? COLUMNAS_EN : COLUMNAS_ES;
-    const t = en ? COPY.en : COPY.es;
+    const locale =
+        pathname === "/en" || pathname.startsWith("/en/") ? "en"
+        : pathname === "/pt" || pathname.startsWith("/pt/") ? "pt"
+        : pathname === "/ru" || pathname.startsWith("/ru/") ? "ru"
+        : "es";
+    const columnas =
+        locale === "en" ? COLUMNAS_EN
+        : locale === "pt" ? COLUMNAS_PT
+        : locale === "ru" ? COLUMNAS_RU
+        : COLUMNAS_ES;
+    const t = COPY[locale];
 
     return (
         <footer className="border-t border-oro/10 bg-carbon-soft px-6 pt-16 pb-10">

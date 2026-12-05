@@ -34,13 +34,27 @@ const UI = {
         pie: "Cases by Dr. Ariel Merino, photographed at the Puerto Madero practice.",
         href: "/en/before-after",
     },
+    pt: {
+        eyebrow: "Antes e depois",
+        titulo: "Casos reais da clínica",
+        ver: "Ver todos os casos →",
+        pie: "Casos do Dr. Ariel Merino, fotografados na clínica de Puerto Madero.",
+        href: "/casos-antes-y-despues",
+    },
+    ru: {
+        eyebrow: "До и после",
+        titulo: "Реальные случаи клиники",
+        ver: "Все случаи →",
+        pie: "Случаи д-ра Ариэля Мерино, снятые в клинике в Пуэрто-Мадеро.",
+        href: "/en/before-after",
+    },
 } as const;
 
 type Props = {
     /** Se queda con los casos cuyo tratamiento contenga alguno de estos textos, en cualquiera de los dos idiomas. */
     tratamientos?: string[];
     cantidad?: number;
-    lang?: "es" | "en";
+    lang?: "es" | "en" | "pt" | "ru";
     eyebrow?: string;
     titulo?: string;
     bajada?: string;

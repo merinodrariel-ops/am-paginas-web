@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Cormorant_Garamond } from "next/font/google";
+import { Manrope, Cormorant_Garamond, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 import RootSchema from "@/components/seo/RootSchema";
 import RedAM from "@/components/RedAM";
@@ -18,7 +18,7 @@ const plausibleBaseUrl = (process.env.NEXT_PUBLIC_PLAUSIBLE_BASE_URL || "https:/
 
 const manrope = Manrope({
   variable: "--font-manrope",
-  subsets: ["latin"],
+  subsets: ["latin", "cyrillic"],
   weight: ["300", "400", "500", "600", "700", "800"],
 });
 
@@ -26,6 +26,15 @@ const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+});
+
+// Serif para las páginas /ru: Cormorant no tiene cirílico, y Playfair Display
+// sí (subconjunto cyrillic). Se usa como fallback del heading en ruso.
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
 });
 
@@ -126,7 +135,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${manrope.variable} ${cormorant.variable} antialiased`}>
+    <html lang="es" className={`${manrope.variable} ${cormorant.variable} ${playfair.variable} antialiased`}>
       <head>
         {gtmId ? (
           <Script
