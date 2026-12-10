@@ -1,3 +1,4 @@
+import MencionLaNacion from "@/components/MencionLaNacion";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -75,7 +76,10 @@ export default function ArticuloDisenoSonrisaDigital() {
                             El diferencial más importante del tratamiento en AM Estética Dental: ves exactamente cómo va a quedar tu sonrisa antes de que se toque un solo diente. Acá explicamos el proceso completo.
                         </p>
                         <div className="flex items-center gap-6 text-crema/35 font-manrope text-xs">
-                            <span>Dr. Ariel Merino</span>
+                            <span className="flex flex-col gap-1">
+                                <span>Dr. Ariel Merino</span>
+                                <MencionLaNacion />
+                            </span>
                             <span>·</span>
                             <span>AM Estética Dental, Puerto Madero</span>
                             <span>·</span>

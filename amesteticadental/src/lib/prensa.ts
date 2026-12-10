@@ -43,7 +43,20 @@ export type NotaPrensa = {
     replicadaEn?: { medio: string; href: string }[];
 };
 
+export const ENTREVISTA_LA_NACION: NotaPrensa = {
+    id: "lanacion-salud-bucal-longevidad",
+    medio: "La Nación",
+    rol: "consultado",
+    titular: "Ariel Merino, odontólogo: “Lo que ocurre en la boca no se queda ahí; las bacterias pueden viajar por la sangre y afectar otros órganos”",
+    fecha: "2026-12-09",
+    href: "https://www.lanacion.com.ar/lifestyle/cuidado-cuerpo-belleza/ariel-merino-odontologo-lo-que-ocurre-en-la-boca-no-se-queda-ahi-las-bacterias-pueden-viajar-por-la-nid09122026/",
+    extracto: "El Dr. Merino habló sobre la relación entre la salud bucal y el bienestar general y compartió diez recomendaciones de prevención.",
+    cita: "Lo que ocurre en la boca no se queda ahí",
+    temas: ["longevidad", "prevencion", "encias"],
+};
+
 export const NOTAS_PRENSA: NotaPrensa[] = [
+    ENTREVISTA_LA_NACION,
     // ── Columnas firmadas por el Dr. Merino ──────────────────────────────
     {
         id: "lanacion-guia-alimentaria",
@@ -214,6 +227,48 @@ export function citasPorTema(tema: string, limite?: number): NotaPrensa[] {
 export const NOTAS_POR_FECHA = [...NOTAS_PRENSA].sort((a, b) =>
     b.fecha.localeCompare(a.fecha)
 );
+
+const PERSONA_ID = "https://www.arielmerino.com/#person";
+
+export function notaPrensaSchema(nota: NotaPrensa) {
+    return {
+        "@type": nota.id === "odontoespacio-perfil" ? "ProfilePage" : "NewsArticle",
+        "@id": nota.href,
+        url: nota.href,
+        name: nota.titular,
+        ...(nota.id === "odontoespacio-perfil"
+            ? { mainEntity: { "@id": PERSONA_ID } }
+            : {
+                headline: nota.titular,
+                datePublished: nota.fecha,
+                publisher: { "@type": "Organization", name: nota.medio },
+                ...(nota.rol === "autor"
+                    ? { author: { "@id": PERSONA_ID } }
+                    : { mentions: { "@id": PERSONA_ID } }),
+                ...(nota.id === ENTREVISTA_LA_NACION.id ? { about: { "@id": PERSONA_ID } } : {}),
+            }),
+    };
+}
+
+export function archivoPrensaSchema(url: string, name: string) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        url,
+        name,
+        about: { "@id": PERSONA_ID },
+        mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: NOTAS_POR_FECHA.length,
+            itemListOrder: "https://schema.org/ItemListOrderDescending",
+            itemListElement: NOTAS_POR_FECHA.map((nota, indice) => ({
+                "@type": "ListItem",
+                position: indice + 1,
+                item: notaPrensaSchema(nota),
+            })),
+        },
+    };
+}
 
 export const TOTAL_NOTAS = NOTAS_PRENSA.length;
 export const TOTAL_COLUMNAS_FIRMADAS = NOTAS_PRENSA.filter((n) => n.rol === "autor").length;

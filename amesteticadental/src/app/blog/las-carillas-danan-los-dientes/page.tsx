@@ -1,3 +1,4 @@
+import MencionLaNacion from "@/components/MencionLaNacion";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -108,7 +109,10 @@ export default function ArticuloCarillasDananDientes() {
                             Es la pregunta que más escuchamos antes de que alguien se decida. Y tiene sentido hacerla. Acá respondemos sin rodeos, con la explicación clínica real — sin marketing ni miedos innecesarios.
                         </p>
                         <div className="flex items-center gap-6 text-crema/35 font-manrope text-xs">
-                            <span>Dr. Ariel Merino</span>
+                            <span className="flex flex-col gap-1">
+                                <span>Dr. Ariel Merino</span>
+                                <MencionLaNacion />
+                            </span>
                             <span>·</span>
                             <span>AM Estética Dental, Puerto Madero</span>
                             <span>·</span>

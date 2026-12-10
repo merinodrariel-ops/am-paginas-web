@@ -1,3 +1,4 @@
+import MencionLaNacion from "@/components/MencionLaNacion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -164,7 +165,10 @@ export default function ArticuloPreguntas() {
                             Hay cinco preguntas que todo especialista serio en estética dental debe poder responderte con claridad. Si alguna respuesta es vaga o evasiva, es información importante antes de tomar una decisión irreversible.
                         </p>
                         <div className="flex items-center gap-6 text-crema/35 font-manrope text-xs">
-                            <span>Dr. Ariel Merino</span>
+                            <span className="flex flex-col gap-1">
+                                <span>Dr. Ariel Merino</span>
+                                <MencionLaNacion />
+                            </span>
                             <span>·</span>
                             <span>AM Estética Dental, Puerto Madero</span>
                             <span>·</span>

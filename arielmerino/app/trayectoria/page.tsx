@@ -109,7 +109,8 @@ export default function TrayectoriaPage() {
                 más se quejan los pacientes cuando el trabajo se terceriza.
               </p>
               <p style={{ fontSize: 15, lineHeight: 1.85, color: cremaDim, marginBottom: 28 }}>
-                Es la única clínica dental argentina que apareció en las páginas de Forbes. Atiendo personalmente los
+                Es la única clínica dental argentina que apareció en las páginas de Forbes.{" "}
+                <Link href="/prensa#lanacion-salud-bucal-longevidad" style={{ color: oro }}>Entrevistado por LA NACION (dic 2026)</Link>. Atiendo personalmente los
                 casos de estética y diseño de sonrisa.
               </p>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>

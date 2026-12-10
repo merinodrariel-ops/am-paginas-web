@@ -1,3 +1,4 @@
+import MencionLaNacion from "@/components/MencionLaNacion";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -198,7 +199,10 @@ export default function BlogBruxismo() {
                             artículo está en primera persona del Dr. Merino, y sin ese matiz un
                             lector podría atribuirle a la Dra. Cruz frases que no son suyas. */}
                         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-crema/35 font-manrope text-xs">
-                            <span className="text-crema/55">Dr. Ariel Merino</span>
+                            <span className="flex flex-col gap-1">
+                                <span className="text-crema/55">Dr. Ariel Merino</span>
+                                <MencionLaNacion />
+                            </span>
                             <span>MN 34.869</span>
                             <span>·</span>
                             <span>con la <span className="text-crema/55">Dra. Candela Cruz</span></span>

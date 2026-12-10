@@ -1,3 +1,4 @@
+import { MencionLaNacion } from "../components/Firma";
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteFooter from "../components/SiteFooter";
@@ -23,7 +24,7 @@ export default function AboutPage() {
         <div className="article-body">
           <p>The Dental Review es una publicación digital especializada en odontología estética, rehabilitación oral y tecnología clínica. Cubre tendencias del sector, técnicas y casos documentados con una mirada periodística dirigida a profesionales y pacientes interesados en comprender cómo evoluciona la disciplina.</p>
           <h2>Quién edita esta publicación</h2>
-          <p>The Dental Review es editada por el <a href="https://www.arielmerino.com" target="_blank" rel="noopener noreferrer">Dr. Ariel Merino</a>, odontólogo (MN 34.869) y director clínico de <a href="https://www.amesteticadental.com" target="_blank" rel="noopener noreferrer">AM Estética Dental</a>, en Puerto Madero, Buenos Aires.</p>
+          <p>The Dental Review es editada por el <a href="https://www.arielmerino.com" target="_blank" rel="noopener noreferrer">Dr. Ariel Merino</a>, odontólogo (MN 34.869) y director clínico de <a href="https://www.amesteticadental.com" target="_blank" rel="noopener noreferrer">AM Estética Dental</a>, en Puerto Madero, Buenos Aires. <MencionLaNacion />.</p>
           <p>Lo decimos acá, y no en letra chica, porque hace a la lectura de lo que publicamos: cuando una nota menciona casos, datos o declaraciones de esa clínica o de su director, se indica expresamente y se enlaza la fuente para que cualquiera pueda contrastarla. Una publicación de nicho editada por alguien que ejerce la disciplina tiene una ventaja —acceso y criterio clínico de primera mano— y un sesgo evidente. Preferimos que el lector conozca las dos cosas antes de leer.</p>
           <h2>Criterios editoriales</h2>
           <p>Priorizamos información verificable, lenguaje comprensible y una separación clara entre evidencia, experiencia clínica y opinión. Los casos se identifican con su fuente y se describen sin convertir un resultado individual en una promesa general.</p>

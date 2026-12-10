@@ -1,3 +1,4 @@
+import MencionLaNacion from "@/components/MencionLaNacion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -75,7 +76,10 @@ export default function ArticuloDuracionCarillas() {
                             La respuesta corta: entre 10 y 20 años. Pero eso depende del material, de cómo se colocaron y de algunos hábitos que podés controlar. Acá te explicamos todo.
                         </p>
                         <div className="flex items-center gap-6 text-crema/35 font-manrope text-xs">
-                            <span>Dr. Ariel Merino</span>
+                            <span className="flex flex-col gap-1">
+                                <span>Dr. Ariel Merino</span>
+                                <MencionLaNacion />
+                            </span>
                             <span>·</span>
                             <span>AM Estética Dental, Puerto Madero</span>
                             <span>·</span>

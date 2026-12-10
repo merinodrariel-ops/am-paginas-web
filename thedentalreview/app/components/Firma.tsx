@@ -15,6 +15,10 @@
 
 const PERSONA_URL = "https://www.arielmerino.com";
 
+export function MencionLaNacion() {
+  return <a href={`${PERSONA_URL}/prensa#lanacion-salud-bucal-longevidad`} style={{ color: "inherit", textUnderlineOffset: 3 }}>Entrevistado por LA NACION (dic 2026)</a>;
+}
+
 export const AUTOR_ID = "https://www.arielmerino.com/#person";
 export const MATRICULA = "MN 34.869";
 
@@ -57,6 +61,9 @@ export default function Firma({ seccion }: { seccion: string }) {
         </div>
         <div style={{ fontSize: 11, color: "var(--muted, #6b6560)", marginTop: 3 }}>
           Odontólogo · {MATRICULA} · Editor de The Dental Review
+        </div>
+        <div style={{ fontSize: 11, color: "var(--muted, #6b6560)", marginTop: 3 }}>
+          <MencionLaNacion />
         </div>
       </div>
       <div style={{ fontSize: 11, color: "var(--muted, #6b6560)" }}>{seccion}</div>

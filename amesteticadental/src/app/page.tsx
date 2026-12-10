@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Casos from "@/components/Casos";
@@ -42,6 +43,10 @@ export default function Home() {
 
       {/* 1. HERO — impacto visual. */}
       <Hero />
+
+      <div className="border-y border-oro/15 bg-carbon-soft px-6 py-4 text-center font-manrope text-sm text-crema/80">
+        <Link href="/prensa" className="underline decoration-oro/50 underline-offset-4 hover:text-crema">Visto en La Nación, Forbes Argentina, Ámbito e Infobae</Link>
+      </div>
 
       {/* 2. CASOS — pacientes reales primero. */}
       <Casos />

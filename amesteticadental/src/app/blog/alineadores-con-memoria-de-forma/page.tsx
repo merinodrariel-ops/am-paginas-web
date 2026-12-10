@@ -1,3 +1,4 @@
+import MencionLaNacion from "@/components/MencionLaNacion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -74,7 +75,10 @@ export default function PaginaAlineadoresMemoriaForma() {
                     Durante más de veinte años, la ortodoncia invisible se basó en el mismo principio: estirar una lámina de plástico caliente sobre un molde de yeso o resina. La tecnología de memoria de forma y la impresión 3D directa cambian las reglas del juego.
                 </p>
                 <div className="flex items-center gap-4 text-xs text-[#777] font-mono tracking-wider">
-                    <span>POR DR. ARIEL MERINO</span>
+                    <span className="flex flex-col gap-1">
+                        <span>POR DR. ARIEL MERINO</span>
+                        <MencionLaNacion />
+                    </span>
                     <span>•</span>
                     <time dateTime="2026-11-23">23 nov 2026</time>
                     <span>•</span>

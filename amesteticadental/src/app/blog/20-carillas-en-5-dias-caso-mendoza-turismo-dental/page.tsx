@@ -1,3 +1,4 @@
+import MencionLaNacion from "@/components/MencionLaNacion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -94,6 +95,7 @@ export default function CasoMendozaBlogPage() {
                         <p className="font-manrope text-lg md:text-xl text-crema/60 font-light leading-relaxed">
                             Un paciente abogado viajó desde Mendoza a Buenos Aires para transformar su sonrisa. Gracias a la planificación 2D, encerado virtual 3D y fresado robotizado VHF, colocamos 20 carillas cerámicas de 0.3 mm en menos de una semana.
                         </p>
+                        <p className="mt-3 text-xs">Dr. Ariel Merino · <MencionLaNacion /></p>
                     </header>
 
                     {/* Foto principal */}

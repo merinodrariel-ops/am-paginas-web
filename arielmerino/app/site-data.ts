@@ -1,3 +1,5 @@
+import { ENTREVISTA_LA_NACION, notaPrensaSchema } from "../../amesteticadental/src/lib/prensa";
+
 // Datos compartidos de arielmerino.com.
 //
 // Contexto de por qué este sitio creció: hasta 2026-09 arielmerino.com era UNA
@@ -128,77 +130,10 @@ export const DOCENCIA: ItemDocencia[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Prensa — mismos datos que la sección /prensa de amesteticadental.com.
-// Todas con URL: son verificables una por una.
-// ---------------------------------------------------------------------------
-export type Nota = {
-  medio: string;
-  rol: string;
-  titular: string;
-  extracto: string;
-  href: string;
-  año: string;
-};
-
-export const PRENSA: Nota[] = [
-  {
-    medio: "Forbes Argentina",
-    rol: "Nota de cobertura",
-    titular: "Del 1 al 10, ¿qué tan linda es tu sonrisa? La IA te lo dirá en segundos",
-    extracto:
-      "Cobertura sobre la incorporación de inteligencia artificial al diseño de sonrisa. AM Estética Dental es la única clínica dental argentina que apareció en las páginas de Forbes.",
-    href: "https://www.forbesargentina.com/innovacion/del-1-10-que-tan-linda-tu-sonrisa-ia-te-lo-dira-segundos-n51306",
-    año: "2024",
-  },
-  {
-    medio: "La Nación",
-    rol: "Columna firmada",
-    titular: "La revolución de la robótica en la odontología ya es una realidad",
-    extracto:
-      "Artículo de autor firmado como Dr. Ariel Merino (M.N. 34.869) en el diario de referencia de la Argentina.",
-    href: "https://www.lanacion.com.ar/salud/la-revolucion-de-la-robotica-en-la-odontologia-ya-es-una-realidad-nid10032025/",
-    año: "2025",
-  },
-  {
-    medio: "Ámbito",
-    rol: "Columna firmada",
-    titular: "¿Por qué la Argentina es una parada obligada a la hora de rediseñar la sonrisa?",
-    extracto: "Columna de opinión firmada para el diario económico de mayor tirada del país.",
-    href: "https://www.ambito.com/lifestyle/por-que-la-argentina-es-una-parada-obligada-la-hora-redisenar-la-sonrisa-n6021134",
-    año: "2024",
-  },
-  {
-    medio: "La Nación",
-    rol: "Experto consultado",
-    titular: "Contra el bruxismo: cinco ejercicios sencillos para calmar este mecanismo inconsciente",
-    extracto: "Experto de referencia consultado por La Nación para el abordaje clínico del bruxismo.",
-    href: "https://www.lanacion.com.ar/salud/contra-el-bruxismo-cinco-ejercicios-sencillos-para-calmar-este-mecanismo-inconsciente-nid30092025/",
-    año: "2025",
-  },
-  {
-    medio: "Infobae",
-    rol: "Experto consultado",
-    titular: "Científicos desarrollan una pasta dentífrica para reparar los dientes",
-    extracto: "Fuente especializada para el medio de mayor audiencia digital de la Argentina.",
-    href: "https://www.infobae.com/salud/ciencia/2025/08/14/cientificos-desarrollan-una-pasta-dentifrica-hecha-con-cabellos-que-podria-ser-una-opcion-para-reparar-los-dientes/",
-    año: "2025",
-  },
-  {
-    medio: "Somos Ohlalá",
-    rol: "Experto consultado",
-    titular: "10 consejos para cuidar la salud bucal y vivir más años, según un experto",
-    extracto: "\"Experto consultado: Dr. Ariel Merino, odontólogo, experto en estética dental.\"",
-    href: "https://www.somosohlala.com/lifestyle/salud/10-consejos-para-cuidar-la-salud-bucal-y-vivir-mas-anos-segun-un-experto-nid09012026",
-    año: "2026",
-  },
-];
-
-// ---------------------------------------------------------------------------
 // Person schema. Este objeto es el ancla de la entidad para toda la red AM:
 // amesteticadental.com y .uy referencian este mismo @id en su `founder`.
 // ---------------------------------------------------------------------------
 export const PERSON_SCHEMA = {
-  "@context": "https://schema.org",
   "@type": "Person",
   "@id": PERSON_ID,
   name: "Dr. Ariel Merino",
@@ -287,12 +222,5 @@ export const PERSON_SCHEMA = {
     "https://www.doctoraliar.com/perfil/ariel-merino",
     "https://cde.dental.upenn.edu/Course/38-Full-Veneers",
   ],
-  // Cada mención de prensa como `subjectOf`: le dice a Google que la entidad
-  // fue cubierta por medios de referencia, con la URL para que lo compruebe.
-  subjectOf: PRENSA.map((n) => ({
-    "@type": "NewsArticle",
-    headline: n.titular,
-    url: n.href,
-    publisher: { "@type": "Organization", name: n.medio },
-  })),
+  subjectOf: [notaPrensaSchema(ENTREVISTA_LA_NACION)],
 };

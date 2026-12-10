@@ -1,3 +1,4 @@
+import MencionLaNacion from "@/components/MencionLaNacion";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -120,7 +121,10 @@ export default function ArticuloChatGptSonrisa() {
                             En seis meses, la inteligencia artificial pasó de no aparecer nunca en la consulta a ser la puerta de entrada de la mitad de los pacientes. Llegan con una imagen de su propia sonrisa ya retocada y una sola pregunta: ¿esto se puede lograr?
                         </p>
                         <div className="flex items-center gap-6 text-crema/35 font-manrope text-xs">
-                            <span>Dr. Ariel Merino</span>
+                            <span className="flex flex-col gap-1">
+                                <span>Dr. Ariel Merino</span>
+                                <MencionLaNacion />
+                            </span>
                             <span>·</span>
                             <span>Puerto Madero, Buenos Aires</span>
                             <span>·</span>

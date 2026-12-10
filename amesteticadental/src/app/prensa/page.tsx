@@ -4,7 +4,7 @@ import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import BreadcrumbsSchema from "@/components/seo/BreadcrumbsSchema";
 import { ANIOS_TRAYECTORIA } from "@/lib/trayectoria";
-import { NOTAS_POR_FECHA, TOTAL_NOTAS } from "@/lib/prensa";
+import { archivoPrensaSchema, ENTREVISTA_LA_NACION, NOTAS_POR_FECHA, TOTAL_NOTAS } from "@/lib/prensa";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.amesteticadental.com"),
@@ -20,35 +20,17 @@ export const metadata: Metadata = {
   },
 };
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "NewsMediaOrganization",
-  name: "Sala de Prensa y Media Kit · Dr. Ariel Merino / AM Estética Dental",
-  url: "https://www.amesteticadental.com/prensa",
-  founder: {
-    "@type": "Person",
-    name: "Dr. Ariel Merino",
-    identifier: "MN 34.869",
-    jobTitle: "Especialista en Estética Dental y Rehabilitación Oral",
-  },
-  parentOrganization: {
-    "@type": "Dentist",
-    "@id": "https://www.amesteticadental.com/#clinic",
-    name: "AM Estética Dental",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Camila O'Gorman 412, Oficina 101",
-      addressLocality: "Puerto Madero, Ciudad Autónoma de Buenos Aires",
-    },
-  },
-};
+const schema = archivoPrensaSchema(
+  "https://www.amesteticadental.com/prensa",
+  "Sala de Prensa y Media Kit del Dr. Ariel Merino",
+);
 
 const WA_PRENSA = "https://api.whatsapp.com/send?phone=5491170219298&text=Hola!%20Me%20comunico%20desde%20un%20medio%20de%20prensa%20para%20una%20nota.";
 
 export default function PrensaPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <BreadcrumbsSchema 
         items={[
           { name: "Inicio", item: "/" },
@@ -155,6 +137,7 @@ export default function PrensaPage() {
               {NOTAS_POR_FECHA.map((nota) => (
                 <a
                   key={nota.id}
+                  id={nota.id}
                   href={nota.href}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -162,9 +145,14 @@ export default function PrensaPage() {
                 >
                   <div className="flex-none sm:w-40">
                     <span className="block font-manrope text-[11px] font-semibold text-oro/70">{nota.medio}</span>
-                    <span className="font-manrope text-[10px] text-crema/30">
-                      {new Date(nota.fecha + "T12:00:00").toLocaleDateString("es-AR", { month: "long", year: "numeric" })}
-                    </span>
+                    <time dateTime={nota.fecha} className="font-manrope text-[10px] text-crema/45">
+                      {new Intl.DateTimeFormat("es-AR", {
+                        ...(nota.id === ENTREVISTA_LA_NACION.id ? { day: "numeric" } : {}),
+                        month: "long",
+                        year: "numeric",
+                        timeZone: "UTC",
+                      }).format(new Date(nota.fecha))}
+                    </time>
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="font-manrope text-sm font-medium leading-snug text-crema/85 transition-colors group-hover:text-crema">
@@ -174,8 +162,9 @@ export default function PrensaPage() {
                       <p className="mt-2 border-l-2 border-oro/25 pl-3 font-cormorant text-base italic leading-snug text-crema/60">
                         &ldquo;{nota.cita}&rdquo;
                       </p>
-                    ) : (
-                      <p className="mt-1 font-manrope text-xs leading-relaxed text-crema/40">{nota.extracto}</p>
+                    ) : null}
+                    {(!nota.cita || nota.id === ENTREVISTA_LA_NACION.id) && (
+                      <p className="mt-1 font-manrope text-xs leading-relaxed text-crema/50">{nota.extracto}</p>
                     )}
                     {nota.replicadaEn?.length ? (
                       <p className="mt-2 font-manrope text-[10px] text-crema/25">

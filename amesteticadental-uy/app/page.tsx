@@ -59,6 +59,10 @@ export default function HomePage() {
         </div>
       </section>
 
+      <p className="shell international-note">
+        <Link href="/prensa" className="text-link">Visto en La Nación, Forbes Argentina, Ámbito e Infobae</Link>
+      </p>
+
       <section className="intro-band">
         <div className="shell split-intro">
           <p className="eyebrow">AM ESTÉTICA DENTAL EN URUGUAY</p>
@@ -98,10 +102,6 @@ export default function HomePage() {
             <p>intermediarios entre el diagnóstico y la pieza terminada. El técnico está en la clínica.</p>
           </article>
         </div>
-        <p className="shell international-note">
-          El trabajo del Dr. Merino tiene cobertura editorial en Forbes Argentina, La Nación y Ámbito.{" "}
-          <Link href="/prensa" className="text-link">Ver la cobertura</Link>
-        </p>
       </section>
 
       <section id="clinica" className="clinic-section">

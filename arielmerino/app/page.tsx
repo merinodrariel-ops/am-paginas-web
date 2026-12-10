@@ -2,12 +2,19 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PERSON_SCHEMA, SITE, ANIOS_TRAYECTORIA, ANIO_TITULO } from "./site-data";
-import { Nav, Footer, oro, cremaDim, serif } from "./ui";
+import { Nav, Footer, Jsonld, oro, cremaDim, serif } from "./ui";
 
 export const metadata: Metadata = {
   title: "Odontología estética en Puerto Madero",
   description: "Director de AM Estética Dental. Carillas de porcelana, diseño de sonrisa y rehabilitación oral en Puerto Madero, Buenos Aires.",
   alternates: { canonical: SITE },
+};
+
+const profileSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: SITE,
+  mainEntity: PERSON_SCHEMA,
 };
 
 const CASOS = [
@@ -39,7 +46,7 @@ export default function HomePage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_SCHEMA).replace(/</g, "\\u003c") }} />
+      <Jsonld data={profileSchema} />
 
       <Nav actual="/" />
 
@@ -75,6 +82,9 @@ export default function HomePage() {
             <p style={{ fontSize: 16, lineHeight: 1.85, color: "var(--crema-dim, #A89F92)", marginBottom: 40, maxWidth: 440 }}>
               Experto en estética dental. {ANIOS_TRAYECTORIA} años de ejercicio desde mi título de grado en {ANIO_TITULO}, dedicados casi exclusivamente a esto. Fundador de AM Estética Dental en Puerto Madero, reconocido internacionalmente por casos de diseño de sonrisa y rehabilitación oral compleja.
             </p>
+            <p style={{ fontSize: 13, color: cremaDim, marginBottom: 20 }}>
+              <Link href="/prensa#lanacion-salud-bucal-longevidad" style={{ color: oro }}>Entrevistado por LA NACION (dic 2026)</Link>
+            </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <a href={WA} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "var(--oro, #C9A96E)", color: "#141414", padding: "14px 28px", borderRadius: 100, fontSize: 13, fontWeight: 600, textDecoration: "none", letterSpacing: "0.05em" }}>
                 Agendar consulta →
@@ -85,6 +95,10 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <p style={{ textAlign: "center", fontSize: 14, padding: "18px 24px", borderTop: "1px solid rgba(201,169,110,0.15)" }}>
+          <Link href="/prensa" style={{ color: cremaDim, textUnderlineOffset: 4 }}>Visto en La Nación, Forbes Argentina, Ámbito e Infobae</Link>
+        </p>
 
         {/* Datos rápidos */}
         <section style={{ background: "var(--oro, #C9A96E)", padding: "24px 40px" }}>

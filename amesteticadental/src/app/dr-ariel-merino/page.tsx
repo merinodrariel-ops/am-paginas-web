@@ -1,3 +1,4 @@
+import MencionLaNacion from "@/components/MencionLaNacion";
 import { CLINICA_REF } from "@/lib/equipo-schema";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -8,6 +9,7 @@ import Prensa from "@/components/Prensa";
 import EquipoAM from "@/components/EquipoAM";
 import { ANIOS_TRAYECTORIA, ANIOS_LABEL, ANIO_TITULO } from "@/lib/trayectoria";
 import { SAME_AS_DR } from "@/lib/entidad";
+import { ENTREVISTA_LA_NACION, notaPrensaSchema } from "@/lib/prensa";
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://www.amesteticadental.com"),
@@ -119,7 +121,10 @@ const personSchema = {
     },
     sameAs: SAME_AS_DR,
     description: `Odontólogo recibido en ${ANIO_TITULO} por la Universidad Católica de La Plata, con ${ANIOS_TRAYECTORIA} años de ejercicio dedicados casi exclusivamente a la estética dental. Fundador de AM Estética Dental, reconocida por Forbes Argentina como la única clínica dental del país en sus páginas.`,
-    subjectOf: { "@id": `https://www.youtube.com/watch?v=${EXPODENT_VIDEO.id}` },
+    subjectOf: [
+        { "@id": `https://www.youtube.com/watch?v=${EXPODENT_VIDEO.id}` },
+        notaPrensaSchema(ENTREVISTA_LA_NACION),
+    ],
     knowsAbout: [
         "Carillas de porcelana",
         "Diseño de sonrisa digital",
@@ -176,6 +181,8 @@ export default function DrArielMerinoPage() {
                                 {ANIOS_TRAYECTORIA} años de ejercicio desde su título de grado en {ANIO_TITULO}, dedicados casi exclusivamente a la estética dental de alta complejidad.
                                 Especialista en carillas de porcelana, diseño de sonrisa digital y rehabilitaciones estéticas. Atiende personalmente cada caso desde Puerto Madero con un enfoque de alta precisión clínica y resultado natural.
                             </p>
+
+                            <p className="mb-6 text-sm"><MencionLaNacion /></p>
 
                             <div className="flex flex-col sm:flex-row gap-4 items-start mb-12">
                                 <a

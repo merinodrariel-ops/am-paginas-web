@@ -1,3 +1,4 @@
+import MencionLaNacion from "@/components/MencionLaNacion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -69,7 +70,10 @@ export default function PaginaSonrisaErrorAM() {
                     Trabajando muchos años en estética dental terminás aprendiendo una lección fundamental: lo más difícil no es cambiar una sonrisa. Lo verdaderamente complejo es cambiarla y que nadie note que está cambiada.
                 </p>
                 <div className="flex items-center gap-4 text-sm text-[#777]">
-                    <span>Por <strong className="text-white font-medium">Dr. Ariel Merino</strong></span>
+                    <span className="flex flex-col gap-1">
+                        <span>Por <strong className="text-white font-medium">Dr. Ariel Merino</strong></span>
+                        <MencionLaNacion />
+                    </span>
                     <span>·</span>
                     <time dateTime="2026-10-24">24 oct 2026</time>
                     <span>·</span>

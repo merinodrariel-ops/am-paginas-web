@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PRENSA, PERSON_ID, SITE } from "../site-data";
+import { SITE } from "../site-data";
+import {
+  archivoPrensaSchema,
+  ENTREVISTA_LA_NACION,
+  NOTAS_POR_FECHA,
+  TOTAL_NOTAS,
+  type NotaPrensa,
+} from "../../../amesteticadental/src/lib/prensa";
 import { Nav, Hero, Seccion, Footer, Jsonld, breadcrumb, oro, crema, cremaDim, serif } from "../ui";
 
 export const metadata: Metadata = {
@@ -10,26 +17,9 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE}/prensa` },
 };
 
-const coleccion = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  url: `${SITE}/prensa`,
-  name: "Prensa y publicaciones del Dr. Ariel Merino",
-  about: { "@id": PERSON_ID },
-  hasPart: PRENSA.map((n) => ({
-    "@type": "NewsArticle",
-    headline: n.titular,
-    url: n.href,
-    datePublished: n.año,
-    publisher: { "@type": "Organization", name: n.medio },
-    mentions: { "@id": PERSON_ID },
-  })),
-};
+const coleccion = archivoPrensaSchema(`${SITE}/prensa`, "Prensa y publicaciones del Dr. Ariel Merino");
 
 export default function PrensaPage() {
-  const firmadas = PRENSA.filter((n) => n.rol === "Columna firmada");
-  const consultado = PRENSA.filter((n) => n.rol !== "Columna firmada");
-
   return (
     <>
       <Jsonld data={coleccion} />
@@ -48,18 +38,11 @@ export default function PrensaPage() {
           bajada="Columnas firmadas en La Nación y Ámbito, cobertura en Forbes Argentina y participaciones como experto consultado en Infobae y Somos Ohlalá. Cada nota está enlazada a su fuente original: se puede verificar una por una."
         />
 
-        <Seccion eyebrow="Autoría" titulo="Columnas firmadas">
+        <Seccion titulo="Archivo de apariciones">
+          <p style={{ fontSize: 15, color: cremaDim, marginBottom: 24 }}>{TOTAL_NOTAS} publicaciones en medios.</p>
           <div style={{ display: "grid", gap: 24 }}>
-            {firmadas.map((n) => (
-              <Nota key={n.href} nota={n} />
-            ))}
-          </div>
-        </Seccion>
-
-        <Seccion eyebrow="Cobertura" titulo="Como experto consultado">
-          <div style={{ display: "grid", gap: 24 }}>
-            {consultado.map((n) => (
-              <Nota key={n.href} nota={n} />
+            {NOTAS_POR_FECHA.map((nota) => (
+              <Nota key={nota.id} nota={nota} />
             ))}
           </div>
         </Seccion>
@@ -79,9 +62,16 @@ export default function PrensaPage() {
   );
 }
 
-function Nota({ nota }: { nota: (typeof PRENSA)[number] }) {
+function Nota({ nota }: { nota: NotaPrensa }) {
+  const fecha = new Intl.DateTimeFormat("es-AR", {
+    ...(nota.id === ENTREVISTA_LA_NACION.id ? { day: "numeric" } : {}),
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(nota.fecha));
   return (
     <a
+      id={nota.id}
       href={nota.href}
       target="_blank"
       rel="noopener noreferrer"
@@ -97,11 +87,13 @@ function Nota({ nota }: { nota: (typeof PRENSA)[number] }) {
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "baseline", marginBottom: 10 }}>
         <span style={{ fontFamily: serif, fontSize: 18, color: oro }}>{nota.medio}</span>
         <span style={{ fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(168,159,146,0.75)" }}>
-          {nota.rol} · {nota.año}
+          {nota.rol === "autor" ? "Firmada por el Dr." : "Experto consultado"} · <time dateTime={nota.fecha}>{fecha}</time>
         </span>
       </div>
       <h3 style={{ fontSize: 17, fontWeight: 400, color: crema, lineHeight: 1.45, marginBottom: 10 }}>{nota.titular}</h3>
-      <p style={{ fontSize: 14, lineHeight: 1.75, color: cremaDim, marginBottom: 12 }}>{nota.extracto}</p>
+      <p style={{ fontSize: 14, lineHeight: 1.75, color: cremaDim, marginBottom: 12 }}>
+        {nota.cita && <>&ldquo;{nota.cita}&rdquo;. </>}{nota.extracto}
+      </p>
       <span style={{ fontSize: 11, letterSpacing: "0.2em", textTransform: "uppercase", color: oro }}>Leer la nota →</span>
     </a>
   );

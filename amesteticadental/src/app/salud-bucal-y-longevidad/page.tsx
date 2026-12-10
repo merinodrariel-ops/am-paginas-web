@@ -1,3 +1,4 @@
+import MencionLaNacion from "@/components/MencionLaNacion";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -168,6 +169,8 @@ export default function SaludBucalYLongevidad() {
                             <span>Dr. Ariel Merino · M.N. 34.869 · Puerto Madero, Buenos Aires</span>
                             <span>·</span>
                             <span>Columnista de La Nación y Ámbito</span>
+                            <span>·</span>
+                            <MencionLaNacion />
                             <span>·</span>
                             <span>Actualizado {ANIO}</span>
                         </div>

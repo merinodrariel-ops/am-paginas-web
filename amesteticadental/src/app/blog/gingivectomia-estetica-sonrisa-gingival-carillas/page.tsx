@@ -1,3 +1,4 @@
+import MencionLaNacion from "@/components/MencionLaNacion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -113,7 +114,10 @@ export default function ArticuloGingivectomiaEstetica() {
                             Muchas veces el diente no es corto: está cubierto por encía. Cómo se evalúa la proporción dental, cómo se nivela el margen gingival y por qué respetar las 2 a 4 semanas de cicatrización.
                         </p>
                         <div className="flex items-center gap-6 text-crema/35 font-manrope text-xs">
-                            <span>Dr. Ariel Merino</span>
+                            <span className="flex flex-col gap-1">
+                                <span>Dr. Ariel Merino</span>
+                                <MencionLaNacion />
+                            </span>
                             <span>·</span>
                             <span>AM Estética Dental, Puerto Madero</span>
                             <span>·</span>

@@ -1,3 +1,4 @@
+import MencionLaNacion from "@/components/MencionLaNacion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -83,7 +84,10 @@ export default function PaginaCarillasResina3DAM() {
                     Durante décadas, el mayor temor de un paciente al pensar en carillas fue el torno. Hoy, la odontología digital aditiva y las resinas 3D de alta carga permiten crear láminas de 0.1 a 0.2 mm que respetan la biología de tus dientes.
                 </p>
                 <div className="flex items-center gap-4 text-sm text-[#777]">
-                    <span>Por <strong className="text-white font-medium">Dr. Ariel Merino</strong></span>
+                    <span className="flex flex-col gap-1">
+                        <span>Por <strong className="text-white font-medium">Dr. Ariel Merino</strong></span>
+                        <MencionLaNacion />
+                    </span>
                     <span>·</span>
                     <span>Puerto Madero, Buenos Aires</span>
                     <span>·</span>

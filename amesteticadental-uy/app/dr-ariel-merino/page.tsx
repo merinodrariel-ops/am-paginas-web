@@ -28,6 +28,7 @@ export default function DoctorPage() {
           <p>Su trabajo junto al equipo AM consolidó un sistema clínico que ahora se proyecta en la futura sede de Carrasco: diagnóstico primero, planificación digital conversada con el paciente y laboratorio propio para que la ejecución no se estire durante meses.</p>
           <p>Es además instructor del curso &ldquo;Full Veneers&rdquo; en el programa de educación continua de Penn Dental Medicine, la escuela dental de la Universidad de Pensilvania: el mismo protocolo de carillas que se aplica en la clínica está acreditado para la recertificación de odontólogos en los Estados Unidos.</p>
           <p>Su voz aparece con regularidad en cobertura editorial sobre estética dental, inteligencia artificial aplicada al diseño de sonrisa y tecnología clínica.</p>
+          <p><Link href="/prensa#lanacion-salud-bucal-longevidad" className="text-link">Entrevistado por LA NACION (dic 2026)</Link></p>
           <p className="doctor-links">
             <Link href="/penn-dental-medicine" className="text-link">Docencia en Penn</Link>
             <Link href="/congreso-odontologico-uruguayo-2026" className="text-link">Congreso Odontológico Uruguayo 2026</Link>

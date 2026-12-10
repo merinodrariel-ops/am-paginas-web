@@ -1,3 +1,4 @@
+import MencionLaNacion from "@/components/MencionLaNacion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -114,6 +115,7 @@ export default function ArticuloPennFullVeneers() {
                             <span>·</span>
                             <span>4 min de lectura</span>
                         </div>
+                        <p className="mt-2 text-xs"><MencionLaNacion /></p>
                     </div>
                 </section>
 
