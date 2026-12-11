@@ -1,3 +1,8 @@
+import {
+  imagenesLongevidad as imagenes,
+  type ImagenLongevidad,
+} from "../../../amesteticadental/src/lib/longevidad-imagenes";
+
 export const RUTA_LONGEVIDAD = "/salud-bucal-y-longevidad";
 export const FECHA_LONGEVIDAD = "2026-12-11";
 export const GUIA_AM = "https://www.amesteticadental.com/salud-bucal-y-longevidad";
@@ -8,11 +13,13 @@ type SeccionArticulo = {
   parrafos?: string[];
   puntos?: string[];
   articulo?: string;
+  imagen?: ImagenLongevidad;
 };
 
 export type ArticuloLongevidad = {
   titulo: string;
   descripcion: string;
+  portada: ImagenLongevidad;
   secciones: SeccionArticulo[];
   preguntas: { pregunta: string; respuesta: string }[];
   fuentes: Fuente[];
@@ -60,6 +67,7 @@ const qi = {
 
 export const guiaLongevidad: ArticuloLongevidad = {
   titulo: "Salud bucal y longevidad",
+  portada: imagenes.encias,
   descripcion:
     "A partir de la entrevista del Dr. Ariel Merino en La Nación, una guía sobre encías, dientes y salud general, con evidencia y hábitos de prevención.",
   secciones: [
@@ -73,6 +81,7 @@ export const guiaLongevidad: ArticuloLongevidad = {
     },
     {
       titulo: "Encías y salud cardiovascular",
+      imagen: imagenes.cardiovascular,
       parrafos: [
         "La American Heart Association documenta una asociación entre la periodontitis y la enfermedad cardiovascular aterosclerótica. La inflamación y el paso transitorio de bacterias a la sangre son mecanismos que se estudian. El tabaquismo y la diabetes también pueden influir en ambas condiciones.",
       ],
@@ -87,6 +96,7 @@ export const guiaLongevidad: ArticuloLongevidad = {
     },
     {
       titulo: "Dientes propios y esperanza de vida",
+      imagen: imagenes.masticacion,
       parrafos: [
         "En estudios de adultos mayores, conservar más dientes naturales se asocia con una menor mortalidad. La alimentación, las enfermedades crónicas y el acceso a la atención pueden influir en esa relación. El beneficio más directo de cuidar tus dientes es conservar la capacidad de masticar.",
       ],
@@ -101,6 +111,7 @@ export const guiaLongevidad: ArticuloLongevidad = {
     },
     {
       titulo: "Rutina diaria y controles",
+      imagen: imagenes.higiene,
       parrafos: [
         "Cepillate dos veces por día con pasta fluorada y limpiá entre los dientes a diario. Tu odontólogo puede ayudarte a elegir el dispositivo de limpieza y la frecuencia de los controles según tu riesgo.",
       ],
@@ -134,6 +145,7 @@ export const guiaLongevidad: ArticuloLongevidad = {
 export const articulosLongevidad: Record<string, ArticuloLongevidad> = {
   "encias-infarto-acv": {
     titulo: "Encías, infarto y ACV: qué dice la evidencia",
+    portada: imagenes.cardiovascular,
     descripcion:
       "Qué asociación encontraron los estudios entre periodontitis, infarto y ACV, qué está bajo investigación y cómo cuidar tus encías.",
     secciones: [
@@ -154,6 +166,7 @@ export const articulosLongevidad: Record<string, ArticuloLongevidad> = {
       },
       {
         titulo: "Cómo llevarlo a la práctica",
+        imagen: imagenes.higiene,
         puntos: [
           "Cepillate con pasta fluorada y limpiá entre los dientes todos los días.",
           "Consultá al odontólogo si el sangrado se repite o notás movilidad dental.",
@@ -176,6 +189,7 @@ export const articulosLongevidad: Record<string, ArticuloLongevidad> = {
   },
   "diabetes-y-encias": {
     titulo: "Diabetes y encías",
+    portada: imagenes.diabetes,
     descripcion:
       "Cómo se relacionan la diabetes y la periodontitis, qué señales conviene revisar y cómo coordinar el control médico y odontológico.",
     secciones: [
@@ -196,6 +210,7 @@ export const articulosLongevidad: Record<string, ArticuloLongevidad> = {
       },
       {
         titulo: "Qué conviene hacer",
+        imagen: imagenes.higiene,
         puntos: [
           "Contale al odontólogo que tenés diabetes, cómo la estás tratando y qué medicamentos tomás.",
           "Seguí el plan de control de la glucemia acordado con tu médico.",
@@ -218,11 +233,13 @@ export const articulosLongevidad: Record<string, ArticuloLongevidad> = {
   },
   "dientes-propios-esperanza-de-vida": {
     titulo: "Dientes propios y esperanza de vida",
+    portada: imagenes.masticacion,
     descripcion:
       "Qué muestran los estudios sobre cantidad de dientes naturales y mortalidad, y por qué cuidar la masticación importa en la vida diaria.",
     secciones: [
       {
         titulo: "Qué encontraron los estudios",
+        imagen: imagenes.encias,
         parrafos: [
           "En una cohorte comunitaria de adultos mayores, una mayor pérdida dental se asoció con mayor mortalidad. Una revisión de estudios prospectivos también encontró una asociación con la mortalidad por todas las causas. En esa revisión, la evidencia sobre mortalidad circulatoria fue menos concluyente.",
           "La cantidad de dientes naturales puede reflejar otros factores, como las enfermedades crónicas, el acceso a atención odontológica y el tabaquismo. Esas diferencias complican la interpretación de los resultados.",
@@ -258,6 +275,7 @@ export const articulosLongevidad: Record<string, ArticuloLongevidad> = {
   },
   "rutina-diaria-higiene-bucal": {
     titulo: "Rutina diaria de higiene bucal",
+    portada: imagenes.higiene,
     descripcion:
       "Una guía práctica de cepillado con flúor, limpieza entre dientes y controles odontológicos.",
     secciones: [
@@ -278,6 +296,7 @@ export const articulosLongevidad: Record<string, ArticuloLongevidad> = {
       },
       {
         titulo: "Cuándo conviene revisar la rutina",
+        imagen: imagenes.sala,
         parrafos: [
           "Si notás sangrado repetido, encías inflamadas o molestias al limpiar, pedí una revisión. El sarro endurecido exige una limpieza profesional. En consulta también se define la frecuencia de los controles.",
         ],
@@ -298,6 +317,7 @@ export const articulosLongevidad: Record<string, ArticuloLongevidad> = {
   },
   "azucar-tabaco-salud-bucal": {
     titulo: "Azúcar, tabaco y salud bucal",
+    portada: imagenes.bebidas,
     descripcion:
       "Cómo el azúcar favorece la caries y el tabaco aumenta el riesgo de enfermedad de las encías. Hábitos que podés revisar en tu próximo control.",
     secciones: [
@@ -317,6 +337,7 @@ export const articulosLongevidad: Record<string, ArticuloLongevidad> = {
       },
       {
         titulo: "Dos hábitos para acompañar el cambio",
+        imagen: imagenes.higiene,
         puntos: [
           "Cepillarte con pasta fluorada y limpiar entre los dientes todos los días.",
           "Acordar controles odontológicos según el estado de tu boca y tu riesgo de caries o enfermedad de las encías.",
@@ -338,6 +359,7 @@ export const articulosLongevidad: Record<string, ArticuloLongevidad> = {
   },
   "perder-dientes-y-demencia": {
     titulo: "Pérdida de dientes y deterioro cognitivo",
+    portada: imagenes.memoria,
     descripcion:
       "Qué sabemos sobre la asociación entre perder dientes y el deterioro cognitivo, y cuáles son los límites de la evidencia.",
     secciones: [
@@ -356,6 +378,7 @@ export const articulosLongevidad: Record<string, ArticuloLongevidad> = {
       },
       {
         titulo: "Qué podés hacer",
+        imagen: imagenes.masticacion,
         puntos: [
           "Consultá al odontólogo si te cuesta masticar o si tu prótesis te molesta.",
           "Sostené una rutina de cuidado de dientes y encías.",
@@ -380,6 +403,7 @@ export const articulosLongevidad: Record<string, ArticuloLongevidad> = {
   },
   "periodontitis-que-es-y-como-detectarla": {
     titulo: "Periodontitis: qué es y cómo detectarla",
+    portada: imagenes.encias,
     descripcion:
       "Cómo se manifiesta la periodontitis, en qué se diferencia de la gingivitis y qué revisa el odontólogo en el examen.",
     secciones: [
@@ -406,6 +430,7 @@ export const articulosLongevidad: Record<string, ArticuloLongevidad> = {
       },
       {
         titulo: "Cómo cuidar las encías",
+        imagen: imagenes.higiene,
         parrafos: [
           "Cepillate con pasta fluorada, limpiá entre los dientes y acordá la frecuencia de los controles según tu caso. Si tenés señales de enfermedad, consultá a tu odontólogo o periodoncista de confianza.",
         ],

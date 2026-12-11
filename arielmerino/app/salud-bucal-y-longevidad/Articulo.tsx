@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ENTREVISTA_LA_NACION } from "../../../amesteticadental/src/lib/prensa";
+import {
+  imagenesLongevidad,
+  type ImagenLongevidad,
+} from "../../../amesteticadental/src/lib/longevidad-imagenes";
 import { PERSON_ID, PERSON_SCHEMA, SITE } from "../site-data";
 import { breadcrumb, CtaWhatsapp, Footer, Hero, Jsonld, Nav, Seccion } from "../ui";
 import {
@@ -26,11 +31,32 @@ export function metadataLongevidad(articulo: ArticuloLongevidad, path: string): 
       locale: "es_AR",
       siteName: "Dr. Ariel Merino",
       publishedTime: FECHA_LONGEVIDAD,
+      images: [{
+        url: articulo.portada.src,
+        width: articulo.portada.width,
+        height: articulo.portada.height,
+        alt: articulo.portada.alt,
+      }],
     },
   };
 }
 
 type Props = { articulo: ArticuloLongevidad; path: string };
+
+function Figura({ imagen }: { imagen: ImagenLongevidad }) {
+  return (
+    <figure className={styles.figura}>
+      <Image
+        src={imagen.src}
+        alt={imagen.alt}
+        width={imagen.width}
+        height={imagen.height}
+        sizes="(max-width: 840px) calc(100vw - 80px), 760px"
+      />
+      <figcaption>{imagen.pie}</figcaption>
+    </figure>
+  );
+}
 
 export default function Articulo({ articulo, path }: Props) {
   const principal = path === RUTA_LONGEVIDAD;
@@ -48,6 +74,7 @@ export default function Articulo({ articulo, path }: Props) {
     mainEntityOfPage: canonical,
     headline: articulo.titulo,
     description: articulo.descripcion,
+    image: articulo.portada.src,
     author: { "@type": "Organization", name: "Equipo editorial de AM Estética Dental", url: "https://www.amesteticadental.com" },
     publisher: { "@id": PERSON_ID },
     datePublished: FECHA_LONGEVIDAD,
@@ -76,6 +103,7 @@ export default function Articulo({ articulo, path }: Props) {
             ) : (
               <p><Link href={RUTA_LONGEVIDAD}>Volver a Salud bucal y longevidad</Link></p>
             )}
+            <Figura imagen={articulo.portada} />
           </Seccion>
           {articulo.secciones.map((seccion) => (
             <Seccion key={seccion.titulo} titulo={seccion.titulo}>
@@ -88,6 +116,7 @@ export default function Articulo({ articulo, path }: Props) {
                   </Link>
                 </p>
               )}
+              {seccion.imagen && <Figura imagen={seccion.imagen} />}
             </Seccion>
           ))}
           <Seccion titulo="Preguntas frecuentes">
@@ -105,6 +134,7 @@ export default function Articulo({ articulo, path }: Props) {
                 texto="¿Querés una evaluación preventiva?"
                 mensaje="Hola, quiero pedir una evaluación preventiva de salud bucal."
               />
+              <Figura imagen={imagenesLongevidad.sala} />
             </Seccion>
           )}
           <Seccion titulo="Fuentes">

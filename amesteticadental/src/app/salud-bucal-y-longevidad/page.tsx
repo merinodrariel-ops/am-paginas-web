@@ -8,6 +8,7 @@ import SeoFaq from "@/components/seo/SeoFaq";
 import BreadcrumbsSchema from "@/components/seo/BreadcrumbsSchema";
 import { hreflangFor } from "@/lib/i18n-routes";
 import { ANIO } from "@/lib/anio";
+import { imagenesLongevidad } from "@/lib/longevidad-imagenes";
 
 // Por qué existe esta página:
 //
@@ -135,6 +136,8 @@ const faqSchema = {
 };
 
 export default function SaludBucalYLongevidad() {
+    const { higiene, sala } = imagenesLongevidad;
+
     return (
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
@@ -308,6 +311,17 @@ export default function SaludBucalYLongevidad() {
                                     </div>
                                 ))}
                             </div>
+                            <figure className="mt-8">
+                                <Image
+                                    src={higiene.src}
+                                    alt={higiene.alt}
+                                    width={higiene.width}
+                                    height={higiene.height}
+                                    sizes="(max-width: 816px) calc(100vw - 48px), 768px"
+                                    className="h-auto w-full rounded-2xl border border-oro/15"
+                                />
+                                <figcaption className="mt-3 font-manrope text-xs text-crema/65">{higiene.pie}</figcaption>
+                            </figure>
                         </section>
 
                         {/* FAQ */}
@@ -335,6 +349,17 @@ export default function SaludBucalYLongevidad() {
                             >
                                 ¿Querés una evaluación preventiva?
                             </a>
+                            <figure className="mt-8">
+                                <Image
+                                    src={sala.src}
+                                    alt={sala.alt}
+                                    width={sala.width}
+                                    height={sala.height}
+                                    sizes="(max-width: 816px) calc(100vw - 112px), 704px"
+                                    className="h-auto w-full rounded-xl border border-oro/15"
+                                />
+                                <figcaption className="mt-3 text-xs text-crema/65">{sala.pie}</figcaption>
+                            </figure>
                         </section>
 
                         {/* Links internos */}
