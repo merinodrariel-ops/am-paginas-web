@@ -40,6 +40,12 @@ export default function PrensaPage() {
 
         <Seccion titulo="Archivo de apariciones">
           <p style={{ fontSize: 15, color: cremaDim, marginBottom: 24 }}>{TOTAL_NOTAS} publicaciones en medios.</p>
+          <p style={{ fontSize: 15, color: cremaDim, marginBottom: 24 }}>
+            A partir de la entrevista en La Nación:{" "}
+            <Link href="/salud-bucal-y-longevidad" style={{ color: oro, textDecoration: "underline", textUnderlineOffset: 4 }}>
+              Guía de salud bucal y longevidad
+            </Link>.
+          </p>
           <div style={{ display: "grid", gap: 24 }}>
             {NOTAS_POR_FECHA.map((nota) => (
               <Nota key={nota.id} nota={nota} />

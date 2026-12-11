@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { PENN, SITE } from "./site-data";
+import { articulosLongevidad, FECHA_LONGEVIDAD, RUTA_LONGEVIDAD } from "./salud-bucal-y-longevidad/contenido";
 
 // Hasta 2026-09 este sitemap tenía una sola URL, porque el sitio tenía una sola
 // página. Al agregar una entrada nueva acá, agregarla también al <Nav> de app/ui.tsx:
@@ -21,9 +22,16 @@ const RUTAS: { path: string; priority: number; changeFrequency: "weekly" | "mont
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return RUTAS.map((r) => ({
-    url: `${SITE}${r.path}`,
-    changeFrequency: r.changeFrequency,
-    priority: r.priority,
-  }));
+  return [
+    ...RUTAS.map((r) => ({
+      url: `${SITE}${r.path}`,
+      changeFrequency: r.changeFrequency,
+      priority: r.priority,
+    })),
+    { url: SITE + RUTA_LONGEVIDAD, lastModified: FECHA_LONGEVIDAD },
+    ...Object.keys(articulosLongevidad).map((slug) => ({
+      url: SITE + RUTA_LONGEVIDAD + "/" + slug,
+      lastModified: FECHA_LONGEVIDAD,
+    })),
+  ];
 }

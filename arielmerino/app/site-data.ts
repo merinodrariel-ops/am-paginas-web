@@ -67,6 +67,7 @@ export const NAV = [
   { href: PENN.path, label: "Penn Dental Medicine" },
   { href: "/ia-en-la-consulta", label: "IA en la consulta" },
   { href: "/prensa", label: "Prensa" },
+  { href: "/salud-bucal-y-longevidad", label: "Salud bucal y longevidad" },
   { href: "/contacto", label: "Contacto" },
 ];
 

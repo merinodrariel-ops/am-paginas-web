@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { hreflangFor } from "@/lib/i18n-routes";
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import BreadcrumbsSchema from "@/components/seo/BreadcrumbsSchema";
 import { ANIOS_TRAYECTORIA } from "@/lib/trayectoria";
@@ -130,6 +131,12 @@ export default function PrensaPage() {
                 {TOTAL_NOTAS} publicaciones en medios nacionales, entre columnas firmadas por el
                 Dr. Merino y notas donde fue consultado como fuente especializada. Cada una enlaza
                 a la nota original.
+              </p>
+              <p className="mt-3 text-sm text-crema/65">
+                A partir de la entrevista en La Nación:{" "}
+                <Link href="/salud-bucal-y-longevidad" className="text-oro underline underline-offset-4">
+                  Guía de salud bucal y longevidad
+                </Link>.
               </p>
             </div>
 

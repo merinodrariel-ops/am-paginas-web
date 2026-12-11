@@ -207,6 +207,7 @@ export default function HomePage() {
                 ["Trayectoria y formación", "Universidad, posgrado en la AOA, docencia y disertaciones en más de 15 países.", "/trayectoria"],
                 ["Carillas de porcelana", "El criterio clínico completo: qué se puede prometer y qué no.", "/carillas-de-porcelana"],
                 ["Prensa y publicaciones", "Forbes, La Nación, Ámbito, Infobae. Cada nota con su fuente.", "/prensa"],
+                ["Salud bucal y longevidad", "De la entrevista en La Nación a la evidencia sobre encías, dientes y prevención.", "/salud-bucal-y-longevidad"],
                 ["Contacto", "Consultas de pacientes, de prensa y de formación.", "/contacto"],
               ].map(([titulo, desc, href]) => (
                 <Link key={href} href={href} style={{ border: "1px solid rgba(201,169,110,0.14)", borderRadius: 16, padding: 22, textDecoration: "none", display: "block" }}>

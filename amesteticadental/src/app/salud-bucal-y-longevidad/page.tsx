@@ -323,12 +323,9 @@ export default function SaludBucalYLongevidad() {
                             <span className="mb-4 block font-manrope text-xs uppercase tracking-[0.3em] text-oro">
                                 Consulta preventiva
                             </span>
-                            <h3 className="mb-4 font-manrope text-xl font-light text-crema">
-                                Lo que se encuentra temprano casi no tiene costo
-                            </h3>
                             <p className="mx-auto mb-6 max-w-md font-manrope text-sm text-crema/55">
-                                Una evaluación del estado de las encías, del desgaste y de los hábitos. Si no hay
-                                nada que tratar, te lo decimos y listo.
+                                En la primera consulta hacemos fotografías de alta resolución y fotos macro.
+                                Después realizamos un escaneo 3D y analizamos tu caso junto con vos en pantallas grandes.
                             </p>
                             <a
                                 href={WA}
@@ -336,7 +333,7 @@ export default function SaludBucalYLongevidad() {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-3 rounded-full bg-oro px-7 py-3.5 font-manrope text-sm font-semibold text-carbon transition-colors hover:bg-oro-light"
                             >
-                                Pedir turno por WhatsApp →
+                                ¿Querés una evaluación preventiva?
                             </a>
                         </section>
 
@@ -347,6 +344,11 @@ export default function SaludBucalYLongevidad() {
                             </span>
                             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                                 {[
+                                    {
+                                        titulo: "Salud bucal y longevidad en el sitio del Dr. Merino",
+                                        href: "https://www.arielmerino.com/salud-bucal-y-longevidad",
+                                        desc: "La entrevista en La Nación y siete artículos sobre encías, dientes y salud general.",
+                                    },
                                     {
                                         titulo: "Bruxismo: placa y toxina botulínica",
                                         href: "/bruxismo-botox-placa-precio-buenos-aires",
