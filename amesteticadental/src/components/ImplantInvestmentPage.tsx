@@ -138,7 +138,7 @@ export default function ImplantInvestmentPage({ lang }: { lang: "es" | "en" | "r
               <span className="font-cormorant italic text-oro">{copy.systemsTitleAccent}</span>
             </h2>
             <p className="text-crema/55 font-manrope text-sm text-center max-w-2xl mx-auto mb-12">
-              {copy.systemsIntro}{" "} <strong className="text-crema/80 font-medium">{copy.startingAt}</strong> {" "}{copy.systemsIntroEnd}
+              {copy.systemsIntro}
             </p>
 
             {/* Celular: una ficha por sistema. La tabla de abajo mide 585px y en un
@@ -296,7 +296,7 @@ export default function ImplantInvestmentPage({ lang }: { lang: "es" | "en" | "r
                   {details.includedNote}
                 </p>
                 <p className="text-crema/45 font-manrope text-xs mt-4">
-                  {copy.includedFrom}{" "}<span className="text-crema/70">{copy.startingAt}</span>{copy.includedFromEnd}
+                  {copy.assessmentNote}
                 </p>
               </div>
 

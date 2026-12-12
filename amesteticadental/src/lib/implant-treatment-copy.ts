@@ -16,7 +16,7 @@ export const implantTreatmentCopy = {
     crown: "La corona definitiva",
     crownNote: "Igual con los dos sistemas. Va a los 2 o 3 meses, cuando el implante integró",
     total: "Total terminado",
-    totalNote: "USD 3.500 si el implante es Straumann®",
+    totalNote: "si el implante es Straumann®",
     investmentNote: "La inversión final se define después de la evaluación clínica y de los estudios que estén indicados para el caso. Los estudios de diagnóstico se realizan por separado.",
     investmentLink: "Ver tabla detallada y simulador de financiación →",
     frontToothLink: "Implante en diente frontal (estética rosa y provisorio inmediato) →",

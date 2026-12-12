@@ -122,8 +122,10 @@ export default function CasosClient({ todos, fijos = [], lang = "es" }: { todos:
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {casos.map((caso) => {
                             const destacado = fijosSet.has(caso.slug);
+                            const english = lang === "en" && caso.tieneTraduccionEn;
+                            const path = english ? `/en/cases/${caso.slug}` : `/casos/${caso.slug}`;
                             return (
-                            <Link key={caso.slug} href={lang === "en" ? `/en/cases/${caso.slug}` : `/casos/${caso.slug}`} className="group block">
+                            <Link key={caso.slug} href={path} className="group block">
                                 <article className="bg-carbon border border-crema/5 rounded-2xl overflow-hidden hover:border-oro/20 transition-colors duration-300">
                                     <div className="relative aspect-square overflow-hidden">
                                         <Image
@@ -150,7 +152,7 @@ export default function CasosClient({ todos, fijos = [], lang = "es" }: { todos:
                                             </span>
                                         </div>
                                     </div>
-                                    <div className="p-6">
+                                    <div className="p-6" lang={english ? "en" : "es"}>
                                         <div className="flex flex-wrap gap-1.5 mb-3">
                                             {caso.categorias.slice(0, 3).map((cat) => (
                                                 <span key={cat} className="font-manrope text-[9px] uppercase tracking-[0.25em] text-oro/60">
@@ -164,8 +166,8 @@ export default function CasosClient({ todos, fijos = [], lang = "es" }: { todos:
                                         <p className="font-manrope text-crema/40 text-sm leading-relaxed line-clamp-2">
                                             {caso.subtitulo}
                                         </p>
-                                        <div className="mt-5 flex items-center gap-2 text-oro font-manrope text-xs uppercase tracking-widest">
-                                            {t.viewCase}
+                                        <div lang={lang} className="mt-5 flex items-center gap-2 text-oro font-manrope text-xs uppercase tracking-widest">
+                                            {lang === "en" && !english ? "View case in Spanish" : t.viewCase}
                                             <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
                                         </div>
                                     </div>
