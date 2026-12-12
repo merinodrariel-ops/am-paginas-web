@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import SeoFaq from "@/components/seo/SeoFaq";
@@ -44,7 +45,12 @@ const faqItems = [
   {
     pregunta: "Сколько часов в день нужно носить капу?",
     respuesta:
-      "Два–три часа, если вы используете её днём. На практике почти все пациенты просто спят с капой, так как это проще и не мешает дню.",
+      "Два–три часа, если вы используете её днём. Врач подскажет, подходит ли ночное использование капы в вашем случае.",
+  },
+  {
+    pregunta: "Сколько длится результат отбеливания?",
+    respuesta:
+      "От 1 до 3 лет в зависимости от привычек. Кофе, вино, чай и табак ускоряют повторное потемнение. С поддерживающими шприцами и теми же капами подправить результат несложно.",
   },
   {
     pregunta: "Можно ли отбелить виниры или коронки?",
@@ -52,9 +58,14 @@ const faqItems = [
       "Нет. Отбеливание работает только на натуральной эмали. Керамика, композиты и коронки не меняют цвет. Если у вас есть существующие реставрации, мы оцениваем это на первичной консультации, чтобы правильно согласовать лечение.",
   },
   {
-    pregunta: "Можно ли сделать это во время короткой поездки в Буэнос-Айрес?",
+    pregunta: "Работает ли отбеливание при флюорозе или пятнах от тетрациклина?",
     respuesta:
-      "Да. Сканирование и подгонка капы занимают один визит; затем вы забираете капы и набор геля и заканчиваете 7–10 дней там, где находитесь. Если вы также планируете виниры, отбеливание обычно делают первым, чтобы финальный оттенок можно было подобрать под него.",
+      "Такие пятна хуже поддаются обычному отбеливанию. В этих случаях керамические виниры или контактные линзы обычно лучший вариант, чтобы получить желаемый результат.",
+  },
+  {
+    pregunta: "Сколько стоит домашнее отбеливание зубов в Буэнос-Айресе?",
+    respuesta:
+      "Инвестиция включает сканирование, две индивидуальные капы и набор шприцов с гелем на 7–10 дней лечения. Точная инвестиция определяется на первичной консультации, по результатам диагностики.",
   },
 ];
 
@@ -82,6 +93,30 @@ const VIDEO_JERINGAS = {
   poster: IMG.jeringas,
 };
 
+const TIPOS = [
+  {
+    titulo: "Сканирование и индивидуальные капы",
+    desc: "Сканируем вашу челюсть и изготавливаем две капы — верхнюю и нижнюю — по мерке, как костюм. Никаких готовых слепков из аптеки.",
+    ideal: "Первый шаг всегда. Без хорошо подогнанных кап отбеливание будет неравномерным.",
+  },
+  {
+    titulo: "Шприцы с гелем, дома",
+    desc: "Даём шприцы с гелем на основе карбамид пероксида 10–16% — низкой концентрации. Наносите гель сами в капы.",
+    ideal: "Большинство пациентов используют его во сне; можно также 2–3 часа в день.",
+  },
+  {
+    titulo: "7–10 дней использования",
+    desc: "Процесс накопительный: каждую ночь гель продолжает работать. Диета из светлых продуктов и ограничения в еде не нужны.",
+    ideal: "Пациенты, которым нужен ровный и долгий результат с минимальным риском чувствительности.",
+  },
+];
+
+const CASOS = [
+  { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/carilla-unitaria-incisivo-central-oscurecido/carilla-unitaria-incisivo-central-comparativa-labios-sonrisa-resinas-blanqueamiento-am-estetica-dental", alt: "Сравнение губ и улыбки после отбеливания и композитных реставраций — AM Estética Dental, Буэнос-Айрес" },
+  { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/carilla-unitaria-incisivo-central-oscurecido/carilla-unitaria-incisivo-central-ceramica-resultado-natural-dr-ariel-merino-am-estetica-dental", alt: "Natural result after whitening and a single ceramic veneer — Dr. Ariel Merino, AM Estética Dental" },
+  { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/galeria/caso-carillas-ceramicas-antes-despues-01-am-estetica-dental", alt: "До и после — керамические виниры и отбеливание — AM Estética Dental, Буэнос-Айрес" },
+];
+
 export default function RuTeethWhiteningPage() {
   return (
     <>
@@ -89,9 +124,10 @@ export default function RuTeethWhiteningPage() {
       <Navbar />
       <main className="bg-carbon text-crema font-manrope">
 
-        <section className="relative min-h-[70dvh] flex items-center px-6 md:px-12 pt-32 pb-20">
+        <section className="relative min-h-[70dvh] flex items-center px-6 md:px-12 pt-36 pb-20 overflow-hidden">
           <div className="absolute right-[-5%] top-[20%] w-[500px] h-[500px] rounded-full bg-oro/6 blur-[130px] pointer-events-none" />
-          <div className="max-w-4xl mx-auto w-full">
+          <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-2">
+            <div>
             <span className="text-oro uppercase tracking-[0.4em] text-xs block mb-8">Буэнос-Айрес · Пуэрто-Мадеро</span>
             <h1 className="text-5xl md:text-6xl font-light text-crema leading-[1.02] mb-7">
               Домашнее отбеливание<br />
@@ -103,6 +139,20 @@ export default function RuTeethWhiteningPage() {
             <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-oro text-carbon px-8 py-4 rounded-full font-semibold text-base hover:bg-oro/90 transition-[color,background-color,border-color,opacity,box-shadow,transform,filter]">
               Узнать об отбеливании →
             </a>
+            </div>
+            <figure className="relative aspect-square overflow-hidden rounded-2xl border border-oro/15 bg-carbon/50">
+              <Image
+                src={IMG.cubeta}
+                alt="Индивидуальная капа для домашнего отбеливания под наблюдением врача AM Estética Dental, Пуэрто-Мадеро"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+              <figcaption className="absolute bottom-4 left-4 rounded-full border border-oro/30 bg-carbon/80 px-3 py-1.5 text-xs text-oro">
+                Индивидуальная капа · AM Estética Dental
+              </figcaption>
+            </figure>
           </div>
         </section>
 
@@ -115,6 +165,15 @@ export default function RuTeethWhiteningPage() {
             <p className="text-crema/60 text-sm leading-relaxed mb-12 max-w-2xl">
               Мы не предлагаем отбеливание в кресле (LED или лазер, за одну сессию) — и не рекомендуем его: высокая концентрация геля повышает риск чувствительности, повреждения эмали и раздражения дёсен. Наш метод — это как если бы кто-то убирал ваш дом 24 часа в сутки в течение 7–10 дней, вместо 20-минутной уборки.
             </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+              {TIPOS.map((t) => (
+                <div key={t.titulo} className="border border-oro/15 rounded-2xl p-6 bg-carbon">
+                  <h3 className="font-semibold text-crema text-sm mb-3">{t.titulo}</h3>
+                  <p className="text-crema/60 text-xs leading-relaxed mb-4">{t.desc}</p>
+                  <p className="text-oro/60 text-[10px] uppercase tracking-widest">{t.ideal}</p>
+                </div>
+              ))}
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
               <div className="relative aspect-square rounded-2xl overflow-hidden border border-oro/15 bg-carbon-soft">
                 <video
@@ -135,6 +194,7 @@ export default function RuTeethWhiteningPage() {
                 />
               </div>
             </div>
+            <p className="text-crema/30 text-xs mb-8">Капа и шприцы с гелем на основе карбамид пероксида 10–16%. Иллюстрация.</p>
             <div className="border border-oro/15 rounded-2xl p-8 max-w-md bg-carbon">
               <p className="text-oro text-[9px] uppercase tracking-widest mb-2">Домашнее отбеливание</p>
               <p className="text-crema/70 text-sm leading-relaxed mb-4">Сканирование + индивидуальные капы для верхней и нижней челюсти + набор шприцов с гелем на 7–10 дней · контрольный осмотр включён.</p>
@@ -153,6 +213,31 @@ export default function RuTeethWhiteningPage() {
               <span className="font-cormorant italic text-oro">отбеливании зубов</span>
             </h2>
             <SeoFaq items={faqItems} />
+          </div>
+        </section>
+
+        <section className="py-24 px-6 md:px-12 bg-carbon-soft border-t border-oro/10">
+          <div className="max-w-6xl mx-auto">
+            <div className="mb-10 text-center">
+              <span className="text-oro font-manrope uppercase tracking-[0.4em] text-[10px] block mb-3">Реальные случаи</span>
+              <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema">
+                Реальные результаты <span className="font-cormorant italic text-oro">в AM Estética Dental.</span>
+              </h2>
+              <p className="text-crema/45 text-sm mt-3 max-w-xl mx-auto">Отбеливание зубов в сочетании с эстетическими процедурами. Результаты без фильтров.</p>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+              {CASOS.map((foto) => (
+                <div key={foto.src} className="relative aspect-square rounded-2xl overflow-hidden border border-oro/10 group">
+                  <Image src={foto.src} alt={foto.alt} fill sizes="(max-width: 768px) 50vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-carbon/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </div>
+              ))}
+            </div>
+            <div className="mt-8 text-center">
+              <Link href="/casos-antes-y-despues" className="inline-flex items-center gap-2 text-oro/70 hover:text-oro font-manrope text-sm transition-colors">
+                Все клинические случаи →
+              </Link>
+            </div>
           </div>
         </section>
 

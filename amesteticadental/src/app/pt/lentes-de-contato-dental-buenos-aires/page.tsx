@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import { DatosLentes, PuntosLentes } from "@/components/idiomas-tratamientos/DetallesLentes";
 import SeoFaq from "@/components/seo/SeoFaq";
 import Contacto from "@/components/Contacto";
 import CasosBanda from "@/components/CasosBanda";
@@ -135,6 +136,7 @@ export default function LentesDeContatoPage() {
                 Vem de outro país? →
               </Link>
             </div>
+            <DatosLentes lang="pt" />
           </div>
         </section>
 
@@ -154,6 +156,7 @@ export default function LentesDeContatoPage() {
                 Se você precisa de mudanças grandes de volume, correção de mordida ou reposicionamento significativo, uma faceta convencional — ou até um tratamento prévio com alinhadores — provavelmente servirá melhor. Diremos qual se aplica a você.
               </p>
             </div>
+            <PuntosLentes lang="pt" />
           </div>
         </section>
 
@@ -216,9 +219,10 @@ export default function LentesDeContatoPage() {
         <section className="py-16 px-6 md:px-12 bg-carbon-soft border-t border-oro/10">
           <div className="max-w-4xl mx-auto">
             <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-8 text-center">Você também pode se interessar</span>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[
                 { nombre: "Facetas de porcelana", desc: "Quando o caso precisa de uma mudança maior de formato, volume ou posição.", href: "/pt/facetas-de-porcelana-buenos-aires" },
+                { nombre: "Facetas com preparo mínimo", desc: "Quão pequeno o preparo do dente pode ser em cada caso.", href: "/carillas-sin-desgaste" },
                 { nombre: "Design de sorriso", desc: "Como planejamos o resultado completo antes de tocar em um dente.", href: "/pt/design-de-sorriso-buenos-aires" },
                 { nombre: "Antes e depois", desc: "Casos reais documentados pelo Dr. Ariel Merino.", href: "/casos-antes-y-despues" },
               ].map((t) => (
@@ -241,6 +245,11 @@ export default function LentesDeContatoPage() {
             <CasosBanda
               lang="pt"
               tratamientos={["Single Veneer", "Ceramic Veneers"]}
+              traducciones={{
+                "caso-04": { descripcion: "Caso Eli: antes e depois", alt: "Caso Eli: transformação com facetas de cerâmica, antes e depois, AM Estética Dental" },
+                "caso-08": { descripcion: "Caso avançado", alt: "Caso avançado com facetas de cerâmica, antes e depois, AM Estética Dental" },
+                "caso-09": { descripcion: "Pós-endodontia", alt: "Faceta em dente escurecido após tratamento de canal, AM Estética Dental" },
+              }}
               cantidad={3}
               titulo="Cerâmica fina em casos reais"
               bajada="Cada ficha de caso indica a espessura e a técnica: é isso que diferencia uma lente ultrafina de uma faceta convencional."

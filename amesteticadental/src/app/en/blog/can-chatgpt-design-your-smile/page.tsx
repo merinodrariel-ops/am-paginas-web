@@ -282,6 +282,9 @@ export default function CanChatGptDesignYourSmilePage() {
                             <p className="text-crema/70 font-manrope text-base leading-relaxed">
                                 When the image is of a model, you know it is someone else. When it is of yourself, it becomes far harder to let go of. The answer is not to fight the technology: it is to treat it as a starting point rather than a promise.
                             </p>
+                            <p className="text-crema/70 font-manrope text-base leading-relaxed">
+                                The clinic also has its own AI smile simulator, available at <Link href="/sonrisa" className="text-oro hover:text-oro-light underline underline-offset-2">our smile simulator page</Link>. Like any simulation, it is a starting point for the conversation. The result is reviewed in a clinical consultation before any plan is made.
+                            </p>
                         </section>
 
                         <section id="referrals" className="scroll-mt-28">
@@ -325,6 +328,9 @@ export default function CanChatGptDesignYourSmilePage() {
                         <p className="text-crema/60 font-manrope text-sm mb-8 max-w-lg mx-auto">
                             If you generated a simulation of your smile, show it. It is the fastest way for us to understand what you are after. Dr. Merino handles cosmetic and smile design cases personally, with the ceramic laboratory inside the clinic.
                         </p>
+                        <p className="text-crema/60 font-manrope text-sm mb-8 max-w-lg mx-auto">
+                            Prefer to start online? <Link href="/sonrisa" className="text-oro hover:text-oro-light underline underline-offset-2">Try the AM smile simulator →</Link>
+                        </p>
                         <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-oro text-carbon px-8 py-4 rounded-full font-manrope font-semibold text-base hover:bg-oro-light transition-[color,background-color,border-color,opacity,box-shadow,transform,filter]">
                             Ask on WhatsApp →
                         </a>
@@ -338,6 +344,9 @@ export default function CanChatGptDesignYourSmilePage() {
                             {[
                                 { nombre: "Smile design", desc: "The full process, from first photograph to final ceramics.", href: "/en/smile-design-buenos-aires" },
                                 { nombre: "Do veneers damage your teeth?", desc: "The honest answer about enamel preparation.", href: "/en/blog/do-veneers-damage-your-teeth" },
+                                { nombre: "Natural smile vs. Hollywood", desc: "Why the most natural result is not the most perfect one.", href: "/blog/sonrisa-natural-vs-hollywood" },
+                                { nombre: "Questions before veneers", desc: "What to ask before you decide anything.", href: "/blog/preguntas-antes-de-hacerse-carillas" },
+                                { nombre: "Digital smile design: how it works", desc: "From the first photograph to the planned result.", href: "/blog/diseno-de-sonrisa-digital-como-funciona" },
                             ].map((t) => (
                                 <Link key={t.href} href={t.href} className="border border-oro/15 rounded-2xl p-6 bg-carbon-soft hover:border-oro/35 transition-colors group">
                                     <h3 className="text-crema font-manrope font-medium text-sm mb-2 group-hover:text-oro transition-colors">{t.nombre}</h3>

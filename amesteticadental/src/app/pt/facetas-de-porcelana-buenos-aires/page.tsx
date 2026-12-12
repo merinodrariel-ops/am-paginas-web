@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import FichaCarillas from "@/components/idiomas-tratamientos/FichaCarillas";
+import GuiasCarillas from "@/components/idiomas-tratamientos/GuiasCarillas";
+import TarjetasRelacionadas from "@/components/idiomas-tratamientos/TarjetasRelacionadas";
+import { RELACIONADOS_CARILLAS } from "@/components/idiomas-tratamientos/relacionados";
 import SeoFaq from "@/components/seo/SeoFaq";
 import { hreflangFor } from "@/lib/i18n-routes";
 import { ANIOS_TRAYECTORIA } from "@/lib/trayectoria";
@@ -28,8 +32,8 @@ export const metadata: Metadata = {
 
 const faqItems = [
     {
-        pregunta: "Quanto custam as facetas de porcelana em Buenos Aires?",
-        respuesta: "O valor depende do material (porcelana ou resina), do número de dentes e da condição inicial da sua dentição. Na AM Estética Dental trabalhamos em USD e oferecemos financiamento próprio. A avaliação inicial define o orçamento exato do seu caso. O que a maioria dos pacientes valoriza é a rapidez: nosso laboratório próprio permite entregar o resultado final em dias.",
+        pregunta: "Qual é o investimento em facetas de porcelana em Buenos Aires?",
+        respuesta: "O investimento depende do material (porcelana ou resina), do número de dentes e da condição inicial da sua dentição. Na AM Estética Dental trabalhamos em USD e oferecemos financiamento próprio. A avaliação inicial define o orçamento exato do seu caso. O que a maioria dos pacientes valoriza é a rapidez: nosso laboratório próprio permite concluir o caso em um prazo estimado de 2 a 3 sessões.",
     },
     {
         pregunta: "As facetas desgastam ou danificam os dentes?",
@@ -37,7 +41,7 @@ const faqItems = [
     },
     {
         pregunta: "Qual a diferença entre facetas de porcelana e de resina?",
-        respuesta: "As facetas de porcelana duram mais (10 a 20 anos), imitam melhor o esmalte natural e resistem às manchas. As facetas de resina custam menos e são feitas em uma única sessão, mas duram de 5 a 7 anos. A escolha depende do seu caso, do orçamento e do objetivo estético.",
+        respuesta: "As facetas de porcelana duram mais (10 a 20 anos), imitam melhor o esmalte natural e resistem às manchas. As facetas de resina exigem um investimento menor e são feitas em uma única sessão, mas duram de 5 a 7 anos. A escolha depende do seu caso, do orçamento e do objetivo estético.",
     },
     {
         pregunta: "Quanto tempo leva o processo das facetas?",
@@ -50,6 +54,14 @@ const faqItems = [
     {
         pregunta: "Por quanto tempo duram as facetas de porcelana?",
         respuesta: "Com cuidados adequados, as facetas de porcelana duram de 10 a 20 anos. É importante evitar morder objetos duros, usar placa miorrelaxante se você range os dentes e manter a higiene bucal de rotina.",
+    },
+    {
+        pregunta: "Onde posso fazer facetas dentárias em Buenos Aires?",
+        respuesta: "A AM Estética Dental atende em Camila O'Gorman 412, Sala 101, Puerto Madero, Buenos Aires. Antes de escolher uma clínica, vale verificar três coisas: com que material trabalham, se o laboratório é próprio ou terceirizado e se deixam você provar o design na boca antes da cimentação definitiva. Trabalhamos com laboratório próprio dentro da clínica e fazemos prova na boca em todos os casos de porcelana.",
+    },
+    {
+        pregunta: "Vocês trabalham com laboratório próprio ou terceirizado?",
+        respuesta: "Nosso laboratório é próprio e funciona dentro da clínica: o ceramista está no mesmo lugar onde você é atendido. Isso tem duas consequências concretas. Primeiro, os prazos: um design de sorriso é concluído em um prazo estimado de 2 a 3 sessões, em vez dos meses que costuma levar coordenar com um laboratório externo. Segundo, o controle do detalhe: se na prova for preciso corrigir um tom de cor ou uma borda, a correção é feita no mesmo dia e não na próxima remessa.",
     },
 ];
 
@@ -109,7 +121,7 @@ export default function FacetasDePorcelanaPage() {
                             <span className="font-cormorant italic text-oro">em Buenos Aires</span>
                         </h1>
                         <p className="text-crema/68 font-manrope text-lg md:text-xl font-light leading-relaxed max-w-2xl mb-10">
-                            Facetas de porcelana, de resina e lentes ultrafinas de contato. Mudamos a cor, o formato e a simetria do seu sorriso com técnicas minimamente invasivas — e o nosso laboratório próprio garante resultados naturais em dias, não em meses.
+                            Facetas de porcelana, de resina e lentes ultrafinas de contato. Mudamos a cor, o formato e a simetria do seu sorriso com técnicas minimamente invasivas — e o nosso laboratório próprio garante resultados naturais em um prazo estimado de 2 a 3 sessões, não em meses.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 items-start">
                             <a
@@ -142,6 +154,8 @@ export default function FacetasDePorcelanaPage() {
                         </div>
                     </div>
                 </section>
+
+                <FichaCarillas lang="pt" />
 
                 {/* ── PARA QUEM É ── */}
                 <section className="py-24 px-6 md:px-12 bg-carbon-soft border-y border-oro/10">
@@ -199,7 +213,7 @@ export default function FacetasDePorcelanaPage() {
                                 },
                                 {
                                     tipo: "Facetas de Resina",
-                                    descripcion: "Feitas em uma única sessão com resina composta de alta qualidade. Custo menor, resultado imediato. Exigem manutenção periódica.",
+                                    descripcion: "Feitas em uma única sessão com resina composta de alta qualidade. Investimento menor, resultado imediato. Exigem manutenção periódica.",
                                     ideal: "Correções pontuais com um investimento menor.",
                                     duracion: "5–7 anos",
                                 },
@@ -293,28 +307,9 @@ export default function FacetasDePorcelanaPage() {
                     </div>
                 </section>
 
-                {/* ── RELACIONADOS ── */}
-                <section className="py-16 px-6 md:px-12">
-                    <div className="max-w-4xl mx-auto">
-                        <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-8 text-center">Você também pode se interessar</span>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            {[
-                                { nombre: "Turismo odontológico na Argentina", desc: "Como pacientes internacionais fazem suas facetas em uma única viagem a Buenos Aires.", href: "/pt/turismo-odontologico-buenos-aires" },
-                                { nombre: "Casos reais de antes e depois", desc: "Transformações de sorriso documentadas pelo Dr. Ariel Merino.", href: "/casos-antes-y-despues" },
-                            ].map((t) => (
-                                <Link
-                                    key={t.nombre}
-                                    href={t.href}
-                                    className="border border-oro/15 rounded-2xl p-6 bg-carbon-soft hover:border-oro/35 transition-colors group"
-                                >
-                                    <h3 className="text-crema font-manrope font-medium text-sm mb-2 group-hover:text-oro transition-colors">{t.nombre}</h3>
-                                    <p className="text-crema/55 font-manrope text-xs leading-relaxed">{t.desc}</p>
-                                    <span className="text-oro/40 group-hover:text-oro transition-colors text-sm mt-3 block">→</span>
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+                <TarjetasRelacionadas lang="pt" tarjetas={RELACIONADOS_CARILLAS.pt} />
+
+                <GuiasCarillas lang="pt" />
 
                 {/* Galeria — casos reais */}
                 <section className="py-16 px-6 md:px-12 bg-carbon-soft border-y border-oro/10">

@@ -143,8 +143,8 @@ export default function DrMerinoEnPage() {
 
             <div className="relative aspect-[4/5] rounded-[28px] overflow-hidden border border-oro/15 bg-carbon-soft">
               <Image
-                src="https://res.cloudinary.com/drctvgyqd/image/upload/v1784870264/equipo-am/dr-ariel-merino-director-clinico-odontologo-estetico-am-estetica-dental-puerto-madero.jpg"
-                alt="Dr. Ariel Merino, cosmetic dentist and founder of AM Estética Dental in Puerto Madero, Buenos Aires"
+                src="https://res.cloudinary.com/drctvgyqd/image/upload/v1784870282/dr-merino/dr-ariel-merino-traje-perfil.webp"
+                alt="Dr. Ariel Merino in a blue suit at AM Estética Dental, Puerto Madero"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 45vw"

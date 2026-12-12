@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import SeoFaq from "@/components/seo/SeoFaq";
+import PrensaTema from "@/components/PrensaTema";
 import { hreflangFor } from "@/lib/i18n-routes";
 
 const CDN = "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/portafolio/diseno-de-sonrisa";
@@ -261,6 +262,19 @@ export default function SmileDesignPage() {
                     </div>
                 </section>
 
+                {/* ── PRESS ── */}
+                <section className="px-6 md:px-12 pb-16">
+                    <div className="mx-auto max-w-4xl">
+                        <PrensaTema
+                            tema="diseno-de-sonrisa"
+                            lang="en"
+                            titulo="What the press said about this work"
+                            bajada="Forbes Argentina covered the use of artificial intelligence in smile design; Ámbito published Dr. Merino's column on why the country has become a destination."
+                            limite={2}
+                        />
+                    </div>
+                </section>
+
                 {/* ── FAQ ── */}
                 <section className="py-24 px-6 md:px-12">
                     <div className="max-w-3xl mx-auto">
@@ -280,6 +294,10 @@ export default function SmileDesignPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {[
                                 { label: "Porcelain Veneers", href: "/en/porcelain-veneers-buenos-aires", desc: "Porcelain, composite and ultra-thin veneers." },
+                                { label: "Invisible Aligners", href: "/en/invisible-aligners-buenos-aires", desc: "Orthodontics without visible brackets." },
+                                { label: "Digital Mock-up in the Mouth", href: "/blog/mock-up-dental-prueba-sonrisa-antes-de-carillas", desc: "How you test your design before touching a tooth." },
+                                { label: "Aesthetic Gingivectomy", href: "/blog/gingivectomia-estetica-sonrisa-gingival-carillas", desc: "Gum leveling and real healing times." },
+                                { label: "Why the perfect smile is a mistake", href: "/blog/la-sonrisa-perfecta-es-un-error", desc: "Clinical judgment on naturalness and controlled asymmetry." },
                                 { label: "Dental Tourism in Argentina", href: "/en/dental-tourism-argentina", desc: "Get it done in a single trip to Buenos Aires." },
                             ].map((t) => (
                                 <a

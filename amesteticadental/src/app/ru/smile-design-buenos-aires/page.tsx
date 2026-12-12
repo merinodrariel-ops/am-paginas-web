@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import SeoFaq from "@/components/seo/SeoFaq";
+import PrensaTema from "@/components/PrensaTema";
 import { hreflangFor } from "@/lib/i18n-routes";
 
 const CDN = "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/portafolio/diseno-de-sonrisa";
@@ -121,7 +122,7 @@ export default function RuSmileDesignPage() {
                                     Узнать о дизайне улыбки →
                                 </a>
                                 <Link
-                                    href="/en/dental-tourism-argentina"
+                                    href="/turismo-dental"
                                     className="inline-flex items-center gap-2 text-crema/55 font-manrope text-sm hover:text-crema transition-colors pt-3 sm:pt-4"
                                 >
                                     Приехали из другой страны? →
@@ -260,6 +261,19 @@ export default function RuSmileDesignPage() {
                     </div>
                 </section>
 
+                {/* ── ПРЕССА ── */}
+                <section className="px-6 md:px-12 pb-16">
+                    <div className="mx-auto max-w-4xl">
+                        <PrensaTema
+                            tema="diseno-de-sonrisa"
+                            lang="ru"
+                            titulo="Что написали СМИ об этой работе"
+                            bajada="Forbes Argentina рассказал о внедрении искусственного интеллекта в дизайн улыбки; Ámbito опубликовал колонку доктора Мерино о том, почему страна стала направлением для стоматологического лечения."
+                            limite={2}
+                        />
+                    </div>
+                </section>
+
                 {/* ── FAQ ── */}
                 <section className="py-24 px-6 md:px-12">
                     <div className="max-w-3xl mx-auto">
@@ -279,7 +293,10 @@ export default function RuSmileDesignPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {[
                                 { label: "Керамические виниры", href: "/ru/porcelain-veneers-buenos-aires", desc: "Керамические, композитные и ультраниры." },
-                                { label: "Стоматологический туризм в Аргентине", href: "/en/dental-tourism-argentina", desc: "Лечение за одну поездку в Буэнос-Айрес." },
+                                { label: "Стоматологический туризм в Аргентине", href: "/turismo-dental", desc: "Лечение за одну поездку в Буэнос-Айрес." },
+                                { label: "Мок-ап во рту", href: "/blog/mock-up-dental-prueba-sonrisa-antes-de-carillas", desc: "Как проверить дизайн до работы с зубом." },
+                                { label: "Эстетическая гингивэктомия", href: "/blog/gingivectomia-estetica-sonrisa-gingival-carillas", desc: "Выравнивание дёсен и реальные сроки заживления." },
+                                { label: "Почему идеальная улыбка — ошибка", href: "/blog/la-sonrisa-perfecta-es-un-error", desc: "Клиническая позиция о естественности и контролируемой асимметрии." },
                             ].map((t) => (
                                 <a
                                     key={t.href}

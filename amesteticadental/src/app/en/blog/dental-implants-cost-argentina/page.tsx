@@ -143,6 +143,23 @@ export default function DentalImplantsCostArgentinaPage() {
                     </div>
                 </section>
 
+                <section className="px-6 md:px-12 pb-14">
+                    <figure className="max-w-3xl mx-auto">
+                        <div className="relative aspect-video overflow-hidden rounded-2xl border border-oro/12">
+                            <Image
+                                src="https://res.cloudinary.com/drctvgyqd/image/upload/v1789955609/blog/implantes/implante-tres-partes-piezas.png"
+                                alt="The three parts of a dental implant on a dark surface: the titanium fixture, the abutment and the ceramic crown"
+                                fill
+                                sizes="(max-width: 768px) 100vw, 768px"
+                                className="object-cover"
+                            />
+                        </div>
+                        <figcaption className="mt-3 text-xs leading-relaxed text-crema/45">
+                            A finished implant restoration has three parts. When you compare estimates, check that each component is included. Illustrative image.
+                        </figcaption>
+                    </figure>
+                </section>
+
                 <article className="px-6 md:px-12 pb-20">
                     <div className="max-w-3xl mx-auto space-y-12">
                         <section>
@@ -154,7 +171,7 @@ export default function DentalImplantsCostArgentinaPage() {
                         <section>
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-5 leading-snug">Why one clinic says USD 800 and the bill ends at USD 6,000</h2>
                             <p className="text-crema/72 font-manrope text-base leading-relaxed">This is where implant pricing gets confusing, and it is worth being blunt about it. A complete implant has three parts: the titanium screw that integrates with the bone, the abutment that connects it, and the visible crown on top.</p>
-                            <p className="text-crema/72 font-manrope text-base leading-relaxed">Some clinics advertise the component alone. Then the surgery is added, and the extraction, and the bone graft discovered on the day, and the membrane. Quoted that way it is not unusual for a single implant to land between USD 5,000 and 7,000. The number that got you in the door was real — it just was not the price of the work.</p>
+                            <p className="text-crema/72 font-manrope text-base leading-relaxed">An estimate may quote the implant fixture alone. Ask whether it includes surgery, extraction, grafting and a membrane if your case needs them. Ask separately about the crown so you can compare the investment for a finished tooth.</p>
                             <p className="text-crema/72 font-manrope text-base leading-relaxed">So when you compare, compare finished against finished. Ask one question of every quote: does this leave me with a tooth in place and working, or is something still missing? Most of the apparent gap closes right there.</p>
                         </section>
 
@@ -180,6 +197,49 @@ export default function DentalImplantsCostArgentinaPage() {
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-5 leading-snug">If you are travelling for this</h2>
                             <p className="text-crema/72 font-manrope text-base leading-relaxed">One thing worth knowing before you book a flight: an implant rarely fits into a single trip. The implant needs 2 to 3 months to integrate with the bone before the crown can go on, so international patients normally plan two visits, or combine the surgery with other treatment and come back for the crown.</p>
                             <p className="text-crema/72 font-manrope text-base leading-relaxed">Veneers and smile design are a different case entirely — with our own laboratory in-house, those are routinely completed in one 10 to 14 day trip. We would rather you know which of the two you are planning.</p>
+                        </section>
+
+                        <section>
+                            <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-6 leading-snug">The reference figures at a glance</h2>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                {[
+                                    { v: "From USD 1,500", l: "Phase 1: implant placement (Neodent®). Straumann® starts at USD 2,000." },
+                                    { v: "From USD 1,500", l: "Phase 2: crown, placed 2 to 3 months after the implant has integrated." },
+                                    { v: "From USD 3,000", l: "Finished, chewing tooth in total, with Neodent®. Straumann® from USD 3,500." },
+                                    { v: "On assessment", l: "Full-arch rehabilitation (All-on-4 or All-on-6). Quoted only after a clinical assessment." },
+                                ].map((c) => (
+                                    <div key={c.v + c.l} className="border border-oro/15 rounded-xl p-5 bg-carbon-soft">
+                                        <div className="text-oro font-manrope font-semibold text-lg mb-1 leading-tight">{c.v}</div>
+                                        <div className="text-crema/50 font-manrope text-xs leading-relaxed">{c.l}</div>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+
+                        <section>
+                            <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-5 leading-snug">The comparison that misleads</h2>
+                            <p className="text-crema/72 font-manrope text-base leading-relaxed">Two implant quotes can look a world apart because they are not describing the same thing. A single implant is three parts: the titanium screw in the bone, the abutment that connects it, and the crown you see. A quote for the screw alone and a quote for all three parts are not comparable, even though both carry the word &ldquo;implant&rdquo;.</p>
+                            <figure className="my-6">
+                                <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-oro/12 bg-carbon">
+                                    <Image
+                                        src="https://res.cloudinary.com/drctvgyqd/image/upload/v1789955605/blog/implantes/implante-tres-partes-diagrama.png"
+                                        alt="Diagram of a dental implant in three parts: titanium screw in the bone, abutment and crown"
+                                        fill
+                                        sizes="(max-width: 768px) 100vw, 700px"
+                                        className="object-contain"
+                                    />
+                                </div>
+                                <figcaption className="mt-3 font-manrope text-xs leading-relaxed text-crema/35">
+                                    The screw, the abutment and the crown. Illustration.
+                                </figcaption>
+                            </figure>
+                            <p className="text-crema/72 font-manrope text-base leading-relaxed">When you compare, compare the finished result against the finished result: one tooth, in place and working, with every stage included.</p>
+                        </section>
+
+                        <section>
+                            <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-5 leading-snug">Financing</h2>
+                            <p className="text-crema/72 font-manrope text-base leading-relaxed">At AM Estética Dental we work with in-house financing: a 30% or 50% deposit and the balance in 3, 6 or 12 instalments at a fixed annual rate of 18% (1.5% per month). USD amounts are paid in pesos at the official Banco Nación rate on the day of payment.</p>
+                            <p className="text-crema/72 font-manrope text-base leading-relaxed">You can simulate your plan on the <Link href="/en/dental-implants-cost-buenos-aires" className="text-oro/70 hover:text-oro underline underline-offset-2">dental implants pricing page</Link>.</p>
                         </section>
                     </div>
                 </article>

@@ -75,7 +75,7 @@ export function localizeCaso(caso: Caso, lang: "es" | "en"): Caso {
         piezas: t.piezas ?? caso.piezas,
         tecnica: t.tecnica ?? caso.tecnica,
         copy: t.copy,
-        fotoPortada: fotos[0] ?? caso.fotoPortada,
+        fotoPortada: fotos.find((foto) => foto.src === caso.fotoPortada.src) ?? caso.fotoPortada,
         fotos,
     };
 }

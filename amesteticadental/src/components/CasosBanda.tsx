@@ -58,6 +58,10 @@ type Props = {
     eyebrow?: string;
     titulo?: string;
     bajada?: string;
+    /** Epígrafe y alt traducidos por id de caso, para idiomas sin traducción en los datos. */
+    traducciones?: Record<string, { descripcion: string; alt: string }>;
+    /** Casos que la página ya muestra en otra galería, para no repetirlos. */
+    excluirIds?: string[];
 };
 
 export default function CasosBanda({
@@ -67,6 +71,8 @@ export default function CasosBanda({
     eyebrow,
     titulo,
     bajada,
+    traducciones,
+    excluirIds = [],
 }: Props) {
     const ui = UI[lang];
 
@@ -81,7 +87,7 @@ export default function CasosBanda({
 
     // Si el filtro deja menos de los que se piden, se completa con el resto:
     // mejor un caso de otra categoria que un hueco en la grilla.
-    const elegidos = [...CURADOS.filter(coincide), ...CURADOS.filter((c) => !coincide(c))].slice(0, cantidad);
+    const elegidos = [...CURADOS.filter(coincide), ...CURADOS.filter((c) => !coincide(c))].filter((c) => !excluirIds.includes(c.id)).slice(0, cantidad);
 
     return (
         <section className="not-prose rounded-2xl border border-oro/15 bg-carbon-soft p-6 md:p-8">
@@ -104,8 +110,8 @@ export default function CasosBanda({
             <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
                 {elegidos.map((c) => {
                     const en = CASOS_STATIC_EN[c.id];
-                    const alt = lang === "en" && en ? en.alt : c.alt;
-                    const pie = lang === "en" && en ? en.descripcion : c.descripcion;
+                    const alt = traducciones?.[c.id]?.alt ?? (lang === "en" && en ? en.alt : c.alt);
+                    const pie = traducciones?.[c.id]?.descripcion ?? (lang === "en" && en ? en.descripcion : c.descripcion);
                     return (
                         <Link
                             key={c.id}

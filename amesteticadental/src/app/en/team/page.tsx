@@ -74,7 +74,7 @@ export default function TeamPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(teamSchema) }} />
-      <BreadcrumbsSchema items={[{ name: "Home", item: "/" }, { name: "Team AM", item: "/en/team" }]} />
+      <BreadcrumbsSchema items={[{ name: "Home", item: "/en" }, { name: "Team AM", item: "/en/team" }]} />
       <Navbar />
 
       <main className="bg-carbon text-crema font-manrope">
@@ -107,10 +107,16 @@ export default function TeamPage() {
                   Book an assessment
                 </a>
                 <Link
-                  href="/dr-ariel-merino"
+                  href="/en/dr-ariel-merino"
                   className="inline-flex items-center justify-center rounded-full border border-oro/25 px-7 py-4 text-sm font-medium text-oro transition-colors hover:border-oro/50 hover:bg-oro/10"
                 >
                   Dr. Merino&apos;s profile
+                </Link>
+                <Link
+                  href="/trabaja-en-am"
+                  className="inline-flex items-center justify-center rounded-full border border-crema/15 px-7 py-4 text-sm font-medium text-crema/75 transition-colors hover:border-crema/35 hover:bg-crema/10 hover:text-crema"
+                >
+                  Work with us
                 </Link>
               </div>
             </div>
@@ -233,6 +239,26 @@ export default function TeamPage() {
               the in-house digital laboratory turns the plan into precise restorations, and the operations team
               takes care of the complete patient experience.
             </p>
+          </div>
+        </section>
+
+        <section className="border-y border-oro/10 bg-carbon-soft px-6 py-20 md:px-12">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 md:grid-cols-[1fr_auto] md:items-center">
+            <div>
+              <span className="mb-4 block text-xs uppercase tracking-[0.34em] text-oro">Join Team AM</span>
+              <h2 className="max-w-3xl text-3xl font-light leading-tight text-crema md:text-5xl">
+                Would you like to work with us?
+              </h2>
+              <p className="mt-5 max-w-2xl text-base font-light leading-relaxed text-crema/62">
+                Tell us about your experience and attach your CV using the AM Estética Dental application form.
+              </p>
+            </div>
+            <Link
+              href="/trabaja-en-am"
+              className="inline-flex items-center justify-center rounded-full bg-oro px-7 py-4 text-sm font-semibold text-carbon transition-colors hover:bg-oro-light"
+            >
+              Apply in Spanish
+            </Link>
           </div>
         </section>
 

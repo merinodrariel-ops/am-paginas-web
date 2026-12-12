@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import SeoFaq from "@/components/seo/SeoFaq";
 import Contacto from "@/components/Contacto";
 import { hreflangFor } from "@/lib/i18n-routes";
+import { ANIOS_TRAYECTORIA } from "@/lib/trayectoria";
 
 const ALINEADORES_CLOUDINARY = "https://res.cloudinary.com/drctvgyqd";
 const ALINEADOR_RENDER_POSTER = `${ALINEADORES_CLOUDINARY}/image/upload/q_auto,f_auto/alineadores/alineador-invisible-am-aligners-puerto-madero.jpg`;
@@ -206,6 +207,15 @@ export default function RuInvisibleAlignersPage() {
           </div>
         </section>
 
+        {/* Банда: новая технология (пока ES-маршрут как запасной) */}
+        <section className="px-6 md:px-12 py-5 border-y border-oro/15 bg-oro/5">
+          <Link href="/alineadores-invisibles-impresos-3d" className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center group">
+            <span className="text-[10px] uppercase tracking-widest bg-oro text-carbon rounded-full px-2.5 py-0.5 font-semibold">Новинка</span>
+            <span className="text-crema/85 text-sm">Элайнеры, напечатанные на 3D-принтере, практически без аттачей</span>
+            <span className="text-oro text-sm group-hover:translate-x-1 transition-transform">Посмотреть →</span>
+          </Link>
+        </section>
+
         {/* ── ЛАЗЕР: того, чего нет у конкурентов ── */}
         <section className="relative py-24 px-6 md:px-12 bg-carbon-soft border-y border-oro/10 overflow-hidden">
           <div className="absolute left-[-10%] top-[10%] h-[420px] w-[420px] rounded-full bg-oro/5 blur-[130px] pointer-events-none" />
@@ -308,6 +318,37 @@ export default function RuInvisibleAlignersPage() {
             >
               Спросить сейчас →
             </a>
+          </div>
+        </section>
+
+        {/* ── ВРАЧ ── */}
+        <section className="py-24 px-6 md:px-12">
+          <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 items-center">
+            <div className="md:col-span-2">
+              <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">Врач</span>
+              <h2 className="text-3xl md:text-4xl font-manrope font-light text-crema leading-tight mb-6">
+                Dr. Ariel Merino
+              </h2>
+              <p className="text-crema/70 font-manrope text-base leading-relaxed mb-5">
+                Каждый случай с элайнерами планирует и ведёт лично доктор Мерино. Мы ничего не делегируем. Резидентов нет. Цифровой план проверяется на каждом приёме, чтобы результат совпадал с тем, что мы согласовали в начале.
+              </p>
+              <p className="text-crema/70 font-manrope text-base leading-relaxed">
+                Отмечен Forbes Argentina. Выбран для создания улыбки Miss Universe. {ANIOS_TRAYECTORIA} лет, посвящённых почти исключительно эстетической стоматологии в Puerto Madero.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { v: "4.9★", l: "Google" },
+                { v: "Forbes", l: "Аргентина" },
+                { v: "Miss Universe", l: "Пациентка" },
+                { v: String(ANIOS_TRAYECTORIA), l: "лет в эстетической стоматологии" },
+              ].map((s) => (
+                <div key={s.l} className="border border-oro/15 rounded-xl px-4 py-5 text-center bg-carbon-soft">
+                  <div className="text-oro font-manrope font-semibold text-base">{s.v}</div>
+                  <div className="text-crema-muted font-manrope text-xs mt-1">{s.l}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 

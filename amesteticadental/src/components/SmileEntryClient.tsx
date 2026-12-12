@@ -198,7 +198,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-async function downloadComparison(result: SmileResult) {
+async function downloadComparison(result: SmileResult, copy: SimCopy) {
   const [before, after] = await Promise.all([loadImage(result.beforeDataUrl), loadImage(result.afterDataUrl)]);
   const imageWidth = 900;
   const imageHeight = Math.round(imageWidth * 1.18);
@@ -223,11 +223,11 @@ async function downloadComparison(result: SmileResult) {
   ctx.fillRect(0, imageHeight, canvas.width, labelHeight);
   ctx.fillStyle = "#f2b90d";
   ctx.font = "700 28px Arial";
-  ctx.fillText("Antes", 42, imageHeight + 48);
-  ctx.fillText("Después IA", imageWidth + 42, imageHeight + 48);
+  ctx.fillText(copy.before, 42, imageHeight + 48);
+  ctx.fillText(copy.after, imageWidth + 42, imageHeight + 48);
   ctx.fillStyle = "#F2F0E9";
   ctx.font = "400 20px Arial";
-  ctx.fillText("AM Estética Dental · Simulación orientativa", imageWidth - 260, imageHeight + 48);
+  ctx.fillText(copy.downloadLabel, imageWidth - 260, imageHeight + 48);
   const anchor = document.createElement("a");
   anchor.href = canvas.toDataURL("image/jpeg", 0.92);
   anchor.download = "am-estetica-dental-simulacion-sonrisa.jpg";
@@ -240,13 +240,17 @@ async function downloadComparison(result: SmileResult) {
 function BeforeAfterSlider({
   beforeSrc,
   afterSrc,
-  beforeAlt = "Antes",
-  afterAlt = "Después",
+  beforeAlt,
+  afterAlt,
+  copy,
+  isSimulation = false,
 }: {
   beforeSrc: string;
   afterSrc: string;
-  beforeAlt?: string;
-  afterAlt?: string;
+  beforeAlt: string;
+  afterAlt: string;
+  copy: SimCopy;
+  isSimulation?: boolean;
 }) {
   const sliderRef = useRef<HTMLDivElement | null>(null);
   const [position, setPosition] = useState(50);
@@ -266,7 +270,7 @@ function BeforeAfterSlider({
       onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); updatePosition(e); }}
       onPointerMove={(e) => { if (e.buttons !== 1) return; updatePosition(e); }}
       role="slider"
-      aria-label="Comparador antes y después"
+      aria-label={copy.comparator}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(position)}
@@ -284,10 +288,10 @@ function BeforeAfterSlider({
       </div>
 
       <div className="absolute left-3 top-3 rounded-full bg-black/65 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-crema">
-        Después IA
+        {isSimulation ? copy.after : copy.afterTreatment}
       </div>
       <div className="absolute right-3 top-3 rounded-full bg-black/65 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-crema">
-        Antes
+        {copy.before}
       </div>
 
       <div
@@ -301,7 +305,7 @@ function BeforeAfterSlider({
 
       {/* Hint de arrastre — se oculta después de la primera interacción */}
       <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/55 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-crema/70 backdrop-blur">
-        ← Deslizá para comparar →
+        ← {copy.slide} →
       </div>
     </div>
   );
@@ -311,6 +315,19 @@ function BeforeAfterSlider({
 
 const SIM_COPY = {
   es: {
+    titleStart: "Probá tu",
+    titleAccent: "diseño de sonrisa",
+    titleEnd: "antes de venir.",
+    exampleBeforeAlt: "Antes de carillas cerámicas — AM Estética Dental",
+    exampleAfterAlt: "Después de carillas cerámicas — AM Estética Dental",
+    afterTreatment: "Después",
+    slide: "Deslizá para comparar",
+    downloadLabel: "AM Estética Dental · Simulación orientativa",
+    changePhoto: "Cambiar foto",
+    choosePhoto: "Elegir foto",
+    fileHint: "JPG, PNG o WebP · máx.",
+    nameLabel: "Nombre",
+    anotherPhoto: "Probar con otra foto",
     eyebrow: "Simulador con IA · AM Estética Dental",
     lead: "Subí una foto y generamos una simulación orientativa con IA, en segundos.",
     exampleLabel: "Ejemplo real · Carillas cerámicas AM Estética Dental",
@@ -347,8 +364,21 @@ const SIM_COPY = {
     emailNote: "Nota: puedo adjuntar la imagen descargada del simulador a este email.",
   },
   en: {
+    titleStart: "Preview your",
+    titleAccent: "smile design",
+    titleEnd: "before your visit.",
+    exampleBeforeAlt: "Before ceramic veneers — AM Estética Dental",
+    exampleAfterAlt: "After ceramic veneers — AM Estética Dental",
+    afterTreatment: "After",
+    slide: "Drag to compare",
+    downloadLabel: "AM Estética Dental · Illustrative simulation",
+    changePhoto: "Change photo",
+    choosePhoto: "Choose a photo",
+    fileHint: "JPG, PNG or WebP · max.",
+    nameLabel: "Name",
+    anotherPhoto: "Try another photo",
     eyebrow: "AI Simulator · AM Estética Dental",
-    lead: "Upload a photo and we generate an indicative AI simulation. Free, in seconds.",
+    lead: "Upload a photo for an illustrative AI simulation in seconds.",
     exampleLabel: "Real example · Ceramic veneers at AM Estética Dental",
     exampleNote: "A real clinical case. The AI simulation on your own photo may differ depending on your facial characteristics.",
     tryNow: "Now try it with your photo",
@@ -499,7 +529,7 @@ export default function SmileEntryClient({ lang = "es", market = "ar" }: { lang?
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(13,13,13,0.96)_0%,rgba(13,13,13,0.80)_100%)]" />
 
         <div className="relative mx-auto max-w-3xl text-center">
-          <Link href={marketConfig.homeHref} className="mb-10 inline-flex items-center gap-3">
+          <Link href={lang === "en" && market === "ar" ? "/en" : marketConfig.homeHref} className="mb-10 inline-flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo.png" alt={marketConfig.brand} className="h-9 w-auto" />
           </Link>
@@ -510,9 +540,9 @@ export default function SmileEntryClient({ lang = "es", market = "ar" }: { lang?
           </div>
 
           <h1 className="text-5xl font-light leading-[0.96] tracking-tight text-crema md:text-7xl">
-            Probá tu{" "}
-            <span className="font-cormorant italic text-oro">diseño de sonrisa</span>{" "}
-            antes de venir.
+            {t.titleStart}{" "}
+            <span className="font-cormorant italic text-oro">{t.titleAccent}</span>{" "}
+            {t.titleEnd}
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-base font-light leading-8 text-crema/68 md:text-lg">
             {t.lead}
@@ -529,8 +559,9 @@ export default function SmileEntryClient({ lang = "es", market = "ar" }: { lang?
           <BeforeAfterSlider
             beforeSrc={DEMO_BEFORE}
             afterSrc={DEMO_AFTER}
-            beforeAlt="Antes de carillas cerámicas — AM Estética Dental"
-            afterAlt="Después de carillas cerámicas — AM Estética Dental"
+            beforeAlt={t.exampleBeforeAlt}
+            afterAlt={t.exampleAfterAlt}
+            copy={t}
           />
           <p className="mt-3 text-center text-xs text-crema/35">
             {t.exampleNote}
@@ -582,7 +613,7 @@ export default function SmileEntryClient({ lang = "es", market = "ar" }: { lang?
                       onClick={(e) => { e.stopPropagation(); inputRef.current?.click(); }}
                       className="mt-3 text-xs text-crema/45 underline underline-offset-2 hover:text-crema/70"
                     >
-                      Cambiar foto
+                      {t.changePhoto}
                     </button>
                   </>
                 ) : (
@@ -595,7 +626,7 @@ export default function SmileEntryClient({ lang = "es", market = "ar" }: { lang?
                     </h2>
                     <p className="mt-3 max-w-sm text-sm leading-6 text-crema/48">
                       {t.dropzoneHint}
-                      JPG, PNG o WebP · máx. {MAX_FILE_MB} MB
+                      {t.fileHint} {MAX_FILE_MB} MB
                     </p>
                     <button
                       type="button"
@@ -603,7 +634,7 @@ export default function SmileEntryClient({ lang = "es", market = "ar" }: { lang?
                       className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-oro px-8 py-3.5 text-sm font-semibold text-carbon transition-colors hover:bg-oro-light"
                     >
                       <UploadCloud className="h-4 w-4" />
-                      Elegir foto
+                      {t.choosePhoto}
                     </button>
                   </>
                 )}
@@ -613,7 +644,7 @@ export default function SmileEntryClient({ lang = "es", market = "ar" }: { lang?
               <div className="mt-5 grid gap-3 sm:grid-cols-3">
                 <label className="block">
                   <span className="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.22em] text-crema/45">
-                    Nombre *
+                    {t.nameLabel} *
                   </span>
                   <input
                     value={fullName}
@@ -692,6 +723,8 @@ export default function SmileEntryClient({ lang = "es", market = "ar" }: { lang?
                 afterSrc={result.afterDataUrl}
                 beforeAlt={t.beforeAlt}
                 afterAlt={t.afterAlt}
+                copy={t}
+                isSimulation
               />
 
               {error ? (
@@ -729,7 +762,7 @@ export default function SmileEntryClient({ lang = "es", market = "ar" }: { lang?
                     type="button"
                     onClick={async () => {
                       try {
-                        await downloadComparison(result);
+                        await downloadComparison(result, t);
                         if (typeof window !== "undefined") {
                           window.dataLayer = window.dataLayer || [];
                           window.dataLayer.push({ event: "smile_simulator_download", event_category: "engagement", event_label: "comparacion_antes_despues" });
@@ -749,7 +782,7 @@ export default function SmileEntryClient({ lang = "es", market = "ar" }: { lang?
                   onClick={() => { setFile(null); setResult(null); setError(null); }}
                   className="mt-3 inline-flex items-center gap-1.5 text-xs text-crema/38 hover:text-crema/60"
                 >
-                  Probar con otra foto <ArrowRight className="h-3 w-3" />
+                  {t.anotherPhoto} <ArrowRight className="h-3 w-3" />
                 </button>
               </div>
             </div>

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import SeoFaq from "@/components/seo/SeoFaq";
+import PrensaTema from "@/components/PrensaTema";
 import { hreflangFor } from "@/lib/i18n-routes";
 
 const CDN = "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/portafolio/diseno-de-sonrisa";
@@ -260,6 +261,19 @@ export default function DesignDeSorrisoPage() {
                     </div>
                 </section>
 
+                {/* ── IMPRENSA ── */}
+                <section className="px-6 md:px-12 pb-16">
+                    <div className="mx-auto max-w-4xl">
+                        <PrensaTema
+                            tema="diseno-de-sonrisa"
+                            lang="pt"
+                            titulo="O que a imprensa disse sobre este trabalho"
+                            bajada="A Forbes Argentina cobriu a incorporação de inteligência artificial no design do sorriso; o Ámbito publicou a coluna do Dr. Merino sobre por que o país se tornou um destino."
+                            limite={2}
+                        />
+                    </div>
+                </section>
+
                 {/* ── FAQ ── */}
                 <section className="py-24 px-6 md:px-12">
                     <div className="max-w-3xl mx-auto">
@@ -280,6 +294,9 @@ export default function DesignDeSorrisoPage() {
                             {[
                                 { label: "Facetas de porcelana", href: "/pt/facetas-de-porcelana-buenos-aires", desc: "Porcelana, resina e lentes ultrafinas." },
                                 { label: "Turismo odontológico na Argentina", href: "/pt/turismo-odontologico-buenos-aires", desc: "Faça o tratamento em uma única viagem a Buenos Aires." },
+                                { label: "Mock-up dental na boca", href: "/blog/mock-up-dental-prueba-sonrisa-antes-de-carillas", desc: "Como testar seu design antes de tocar em um dente." },
+                                { label: "Gengivectomia estética", href: "/blog/gingivectomia-estetica-sonrisa-gingival-carillas", desc: "Nivelamento da gengiva e tempos reais de cicatrização." },
+                                { label: "Por que o sorriso perfeito é um erro", href: "/blog/la-sonrisa-perfecta-es-un-error", desc: "Critério clínico sobre naturalidade e assimetria controlada." },
                             ].map((t) => (
                                 <a
                                     key={t.href}

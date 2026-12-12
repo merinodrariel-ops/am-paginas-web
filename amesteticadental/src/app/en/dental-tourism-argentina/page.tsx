@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import PrensaTurismo from "@/components/idiomas-tratamientos/PrensaTurismo";
+import GaleriaTurismo from "@/components/idiomas-tratamientos/GaleriaTurismo";
+import TarjetasRelacionadas from "@/components/idiomas-tratamientos/TarjetasRelacionadas";
 import SeoFaq from "@/components/seo/SeoFaq";
 import { hreflangFor } from "@/lib/i18n-routes";
 import { ANIOS_TRAYECTORIA, ANIOS_LABEL_EN } from "@/lib/trayectoria";
@@ -28,8 +30,8 @@ export const metadata: Metadata = {
 
 const faqItems = [
     {
-        pregunta: "How much do porcelain veneers cost in Buenos Aires?",
-        respuesta: "We price in USD and offer in-house financing. The exact quote depends on the number of teeth and the complexity of your case, defined at the initial assessment. What most international patients value isn't the price — it's getting a natural result in a single trip thanks to our own laboratory.",
+        pregunta: "What is the investment for porcelain veneers in Buenos Aires?",
+        respuesta: "We work in USD and offer in-house financing. The exact investment depends on the number of teeth and the complexity of your case, defined at the initial assessment. What most international patients value isn't the figure, it's getting a natural result in a single trip thanks to our own laboratory.",
     },
     {
         pregunta: "How long do I need to stay in Buenos Aires for the treatment?",
@@ -41,7 +43,7 @@ const faqItems = [
     },
     {
         pregunta: "Is it safe to get veneers in Argentina? What if there's a problem afterwards?",
-        respuesta: "AM Estética Dental uses the same materials and protocols as premium clinics in Europe and the US: IPS e.max and feldspathic porcelain from certified laboratories. Every case has follow-up and a warranty. If you're an international patient and an issue comes up after you return home, we resolve it in a coordinated way with full clinical documentation.",
+        respuesta: "AM Estética Dental uses the same materials and protocols as premium clinics in Europe and the US: IPS e.max and feldspathic porcelain, made in our own laboratory inside the clinic. Every case has follow-up and a warranty. If you're an international patient and an issue comes up after you return home, we resolve it in a coordinated way with full clinical documentation.",
     },
     {
         pregunta: "Can I get my veneers done and also visit Buenos Aires?",
@@ -49,7 +51,7 @@ const faqItems = [
     },
     {
         pregunta: "Do you treat patients from the US, Europe, Mexico, Colombia or Chile?",
-        respuesta: "Yes. We regularly treat patients from the United States, Spain, Mexico, Colombia, Chile and Uruguay. Dr. Merino has cared for international patients who traveled specifically for the combination of clinical quality, price and experience in Buenos Aires. English-speaking coordination is available.",
+        respuesta: "Yes. We regularly treat patients from the United States, Spain, Mexico, Colombia, Chile and Uruguay. Dr. Merino has cared for international patients who traveled specifically for the combination of clinical quality and experience in Buenos Aires. English-speaking coordination is available.",
     },
 ];
 
@@ -136,7 +138,7 @@ export default function DentalTourismPage() {
                                 Ask on WhatsApp →
                             </a>
                             <Link
-                                href="/"
+                                href="/en"
                                 className="inline-flex items-center gap-2 text-crema/55 font-manrope text-sm hover:text-crema transition-colors pt-3 sm:pt-4"
                             >
                                 ← Main site
@@ -202,11 +204,11 @@ export default function DentalTourismPage() {
                     <div className="max-w-4xl mx-auto">
                         <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">Why patients fly in</span>
                         <h2 className="text-3xl md:text-4xl font-manrope font-light text-crema leading-tight mb-4">
-                            The real advantage isn't the price.{" "}
+                            The real advantage isn't the investment.{" "}
                             <span className="font-cormorant italic text-oro">It's the time.</span>
                         </h2>
                         <p className="text-crema/60 font-manrope text-base mb-12 max-w-2xl">
-                            Our patients don't come chasing the lowest quote. They come because our own in-house lab lets us do in one trip what takes months elsewhere — with natural, minimally invasive results. For a busy professional, time is the real cost.
+                            Our patients don't come chasing the smallest investment. They come because our own in-house lab lets us do in one trip what takes months elsewhere — with natural, minimally invasive results. For a busy professional, time is the real cost.
                         </p>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             {REASONS.map((r) => (
@@ -343,6 +345,8 @@ export default function DentalTourismPage() {
                     </div>
                 </section>
 
+                <PrensaTurismo lang="en" />
+
                 {/* ── FAQ ── */}
                 <section className="py-24 px-6 md:px-12">
                     <div className="max-w-3xl mx-auto">
@@ -355,35 +359,9 @@ export default function DentalTourismPage() {
                     </div>
                 </section>
 
-                {/* ── REAL CASES ── */}
-                <section className="py-16 px-6 md:px-12 bg-carbon-soft border-y border-oro/10">
-                    <div className="max-w-6xl mx-auto">
-                        <div className="mb-10">
-                            <span className="text-oro font-manrope uppercase tracking-[0.4em] text-[10px] block mb-3">Real cases</span>
-                            <h2 className="text-2xl font-manrope font-light text-crema">
-                                Results that travel <span className="font-cormorant italic text-oro">from Buenos Aires to the world.</span>
-                            </h2>
-                            <p className="text-crema/45 font-manrope text-sm mt-3 max-w-xl">International patients who chose AM Estética Dental in Puerto Madero. Real transformations, no filters.</p>
-                        </div>
-                        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-                            {[
-                                { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/agenesia-dental/caso-agenesia-dental-antes-despues-rostro-fondo-blanco-portada-transformacion-completa-dr-ariel-merino-am-estetica-dental", alt: "Complete dental transformation — before and after portrait — Dr. Ariel Merino AM Estética Dental" },
-                                { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/diseno-sonrisa-plano-quebrado-carillas-ceramicas-paciente-italia-milan/diseno-sonrisa-plano-quebrado-carillas-ceramicas-antes-despues-portada-paciente-italia-milan-dr-ariel-merino-am-estetica-dental", alt: "Smile design with porcelain veneers — patient from Italy — Dr. Ariel Merino AM Estética Dental" },
-                                { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/galeria/caso-extremo-carillas-veneers-03-dr-ariel-merino-am-estetica-dental", alt: "Extreme veneers case — Dr. Ariel Merino AM Estética Dental" },
-                            ].map((foto) => (
-                                <div key={foto.src} className="relative aspect-square rounded-2xl overflow-hidden border border-oro/10 group">
-                                    <Image src={foto.src} alt={foto.alt} fill sizes="(max-width: 768px) 50vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-700" />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-carbon/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                                </div>
-                            ))}
-                        </div>
-                        <div className="mt-8 text-center">
-                            <Link href="/casos-antes-y-despues" className="inline-flex items-center gap-2 text-oro/70 hover:text-oro font-manrope text-sm transition-colors">
-                                See all clinical cases →
-                            </Link>
-                        </div>
-                    </div>
-                </section>
+                <TarjetasRelacionadas lang="en" fondo tarjetas={[["Porcelain Veneers", "The most requested treatment. Durability, natural look and a definitive result.", "/carillas-dentales"], ["Veneer investment", "What defines the figure: material, number of teeth and complexity.", "/precio-carillas-dentales-buenos-aires"], ["Digital Smile Design", "How the planning process works before we start.", "/diseno-de-sonrisa"]]} />
+
+                <GaleriaTurismo lang="en" />
 
                 {/* ── FINAL CTA ── */}
                 <section className="py-28 px-6 md:px-12 text-center relative overflow-hidden">

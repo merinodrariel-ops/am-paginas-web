@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import SeoFaq from "@/components/seo/SeoFaq";
 import Contacto from "@/components/Contacto";
 import CasosBanda from "@/components/CasosBanda";
+import GaleriaComparativa from "@/components/idiomas-tratamientos/GaleriaComparativa";
 import { hreflangFor } from "@/lib/i18n-routes";
 
 const CANONICAL = "https://www.amesteticadental.com/en/veneers-vs-aligners";
@@ -60,7 +61,7 @@ const COLS = [
   {
     titulo: "Veneers",
     desc: "They redesign the visible surface: colour, shape, proportion and small details of position.",
-    puntos: ["Fast: days, not months", "Change colour and shape definitively", "Ideal for a single trip", "Do not correct the bite"],
+    puntos: ["Fast: an estimated 2 to 3 sessions", "Change colour and shape definitively", "Ideal for a single trip", "Do not correct the bite"],
   },
   {
     titulo: "Invisible aligners",
@@ -119,6 +120,32 @@ export default function VeneersVsAlignersPage() {
         </section>
 
         <section className="py-24 px-6 md:px-12">
+          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[
+              { titulo: "If you want to change colour", ganador: "Veneers" },
+              { titulo: "If you want to move teeth", ganador: "Aligners" },
+              { titulo: "If you want the best final result", ganador: "Often both" },
+            ].map((item) => (
+              <div key={item.titulo} className="border border-oro/15 rounded-2xl p-6 bg-carbon-soft">
+                <h3 className="text-crema font-manrope font-medium text-sm mb-2">{item.titulo}</h3>
+                <p className="text-oro font-manrope text-sm">{item.ganador}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <GaleriaComparativa
+          titulo="See the results"
+          acento="and choose with confidence."
+          bajada="Porcelain veneers or invisible aligners: real cases showing the results of each treatment."
+          fotos={[
+            { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/agenesia-dental/caso-agenesia-dental-tres-etapas-tratamiento-alineadores-invisibles-implantes-carillas-ceramicas-dr-ariel-merino-am-estetica-dental-buenos-aires", alt: "Combined treatment with invisible aligners, implants and ceramic veneers, Dr. Ariel Merino, AM Estética Dental" },
+            { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/carillas-sin-ortodoncia/carillas-lentes-contacto-dental-sonrisa-natural-resultado-am-estetica-dental", alt: "Natural result with ultra-thin veneers, AM Estética Dental Buenos Aires" },
+            { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/galeria/caso-diseno-sonrisa-carillas-ceramicas-antes-despues-am-estetica-dental", alt: "Smile design with ceramic veneers, before and after, AM Estética Dental Buenos Aires" },
+          ]}
+        />
+
+        <section className="py-24 px-6 md:px-12">
           <div className="max-w-3xl mx-auto">
             <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6 text-center">Frequently asked questions</span>
             <h2 className="text-3xl md:text-4xl font-manrope font-light text-crema leading-tight mb-14 text-center">
@@ -137,6 +164,7 @@ export default function VeneersVsAlignersPage() {
                 { nombre: "Invisible Aligners", desc: "AM Aligners: process and timelines.", href: "/en/invisible-aligners-buenos-aires" },
                 { nombre: "Porcelain Veneers", desc: "The full treatment explained.", href: "/en/porcelain-veneers-buenos-aires" },
                 { nombre: "Smile Design", desc: "How we plan combined treatments.", href: "/en/smile-design-buenos-aires" },
+                { nombre: "3D-Printed Aligners", desc: "How printed aligners work (in Spanish).", href: "/alineadores-invisibles-impresos-3d" },
               ].map((t) => (
                 <Link key={t.nombre} href={t.href} className="border border-oro/15 rounded-2xl p-6 bg-carbon hover:border-oro/35 transition-colors group">
                   <h3 className="text-crema font-manrope font-medium text-sm mb-2 group-hover:text-oro transition-colors">{t.nombre}</h3>

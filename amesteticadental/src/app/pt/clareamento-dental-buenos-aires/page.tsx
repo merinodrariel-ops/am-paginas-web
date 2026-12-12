@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import SeoFaq from "@/components/seo/SeoFaq";
@@ -8,17 +9,17 @@ import { hreflangFor } from "@/lib/i18n-routes";
 import { ANIO } from "@/lib/anio";
 
 const CANONICAL = "https://www.amesteticadental.com/pt/clareamento-dental-buenos-aires";
-const WA = "https://api.whatsapp.com/send?phone=5491170219298&text=Oi!%20Quero%20informações%20sobre%20clareamento%20dental.";
+const WA = "https://api.whatsapp.com/send?phone=5491170219298&text=Olá!%20Quero%20saber%20sobre%20clareamento%20dental.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.amesteticadental.com"),
-  title: `Clareamento Dental Caseiro em Buenos Aires — Custo ${ANIO} | AM`,
+  title: `Clareamento dental caseiro em Buenos Aires (${ANIO})`,
   description:
-    "Clareamento dental caseiro em Puerto Madero: moldeiras personalizadas e gel de baixa concentração em 7 a 10 dias. Menos risco de sensibilidade.",
+    "Clareamento dental caseiro em Puerto Madero: moldeiras personalizadas e gel de baixa concentração em 7–10 dias. Menor risco de sensibilidade.",
   alternates: { canonical: CANONICAL, languages: hreflangFor("/blanqueamiento-dental-precio-buenos-aires") },
   openGraph: {
-    title: "Clareamento Dental Caseiro em Buenos Aires | AM Estética Dental",
-    description: "Moldeiras personalizadas, gel de baixa concentração, 7 a 10 dias. Puerto Madero, Buenos Aires.",
+    title: "Clareamento dental caseiro em Buenos Aires | AM Estética Dental",
+    description: "Moldeiras personalizadas, gel de baixa concentração, 7–10 dias. Puerto Madero, Buenos Aires.",
     url: CANONICAL,
     locale: "pt_BR",
     type: "website",
@@ -27,9 +28,9 @@ export const metadata: Metadata = {
 
 const faqItems = [
   {
-    pregunta: "Por que clareamento caseiro e não em consultório?",
+    pregunta: "Por que clareamento caseiro e não no consultório?",
     respuesta:
-      "Porque é mais seguro e o resultado é igualmente bom. O clareamento em consultório usa gel de alta concentração para obter uma mudança visível em uma sessão, o que aumenta o risco de sensibilidade, irritação gengival e dano ao esmalte. O clareamento caseiro usa uma concentração baixa (peróxido de carbamida de 10–16%) mantida por 7 a 10 dias: o mesmo resultado, com muito menos risco.",
+      "Porque é mais seguro e o resultado é igualmente bom. O clareamento em consultório usa gel de alta concentração para obter uma mudança visível em uma única sessão, o que aumenta o risco de sensibilidade, irritação gengival e dano ao esmalte. O clareamento caseiro usa baixa concentração (peróxido de carbamida de 10 a 16%) por 7 a 10 dias: mesmo resultado, com muito menos risco.",
   },
   {
     pregunta: "O clareamento caseiro dói?",
@@ -37,24 +38,34 @@ const faqItems = [
       "O risco de sensibilidade é muito menor do que no clareamento em consultório, justamente porque a concentração do gel é baixa. Se acontecer, normalmente é leve e temporário. Secar um pouco os dentes antes de colocar a moldeira com o gel ajuda.",
   },
   {
-    pregunta: "Preciso seguir uma dieta sem alimentos escuros?",
+    pregunta: "Preciso seguir uma dieta de alimentos claros?",
     respuesta:
-      "Não. Diferentemente de orientações antigas, com este método você continua se alimentando normalmente durante os 7 a 10 dias. Não é preciso cortar café, vinho ou qualquer alimento específico.",
+      "Não. Diferente das recomendações antigas, nesse método você continua se alimentando normalmente durante os 7 a 10 dias. Não é preciso eliminar café, vinho ou alimentos específicos.",
   },
   {
-    pregunta: "Quantas horas por dia devo usar a moldeira?",
+    pregunta: "Quantas horas por dia preciso usar a moldeira?",
     respuesta:
-      "Duas a três horas, se você usar durante o dia. Na prática, quase todos os pacientes simplesmente dormem com a moldeira, pois é mais simples e não interrompe o dia.",
+      "Duas a três horas, se você usar durante o dia. O dentista orienta se o uso noturno é adequado ao seu plano.",
   },
   {
-    pregunta: "É possível clarear facetas ou coroas?",
+    pregunta: "Quanto tempo dura o resultado do clareamento?",
     respuesta:
-      "Não. O clareamento só funciona no esmalte natural. Cerâmicas, resinas e coroas não mudam de cor. Se você tiver restaurações existentes, avaliamos isso na consulta inicial para coordenar o tratamento corretamente.",
+      "De 1 a 3 anos, dependendo dos hábitos. Café, vinho, chá e tabaco aceleram o escurecimento. Com seringas de manutenção e as mesmas moldeiras, é simples retocar o resultado.",
   },
   {
-    pregunta: "Posso fazer isso durante uma viagem curta a Buenos Aires?",
+    pregunta: "É possível clarear lentes de contato dental ou coroas?",
     respuesta:
-      "Sim. A leitura digital e a adaptação das moldeiras são feitas em uma única visita; depois você leva as moldeiras e o kit de gel e termina os 7 a 10 dias onde estiver. Se você também planeja facetas, normalmente o clareamento é feito primeiro, para que a cor final possa ser combinada com ele.",
+      "Não. O clareamento só atua no esmalte natural. Cerâmica, resina e coroas não mudam de cor. Se você tem restaurações existentes, avaliamos isso na consulta inicial para alinhar o tratamento corretamente.",
+  },
+  {
+    pregunta: "O clareamento funciona em casos de fluorose ou manchas de tetraciclina?",
+    respuesta:
+      "Essas manchas respondem pior ao clareamento comum. Nesses casos, as lentes de porcelana ou as lentes de contato costumam ser a melhor opção para alcançar o resultado desejado.",
+  },
+  {
+    pregunta: "Quanto custa o clareamento dental caseiro em Buenos Aires?",
+    respuesta:
+      "A inversão inclui escaneamento, duas moldeiras personalizadas e um kit de seringas com gel para 7 a 10 dias de tratamento. O valor exato é definido na consulta inicial, a partir do diagnóstico.",
   },
 ];
 
@@ -82,27 +93,66 @@ const VIDEO_JERINGAS = {
   poster: IMG.jeringas,
 };
 
-export default function ClareamentoDentalPage() {
+const TIPOS = [
+  {
+    titulo: "Escaneamento e moldeiras personalizadas",
+    desc: "Escaneamos sua arcada e fabricamos duas moldeiras, superior e inferior, sob medida, como um traje. Nada de moldes genéricos de farmácia.",
+    ideal: "Sempre o primeiro passo. Sem moldeiras bem ajustadas, o clareamento fica irregular.",
+  },
+  {
+    titulo: "Seringas com gel, em casa",
+    desc: "Entregamos seringas com gel à base de peróxido de carbamida de 10 a 16%, de baixa concentração. Você aplica o gel nas moldeiras.",
+    ideal: "A maioria dos pacientes usa durante a noite; também é possível usar 2 a 3 horas por dia.",
+  },
+  {
+    titulo: "7 a 10 dias de uso",
+    desc: "O processo é cumulativo: a cada noite o gel continua agindo. Não há dieta de alimentos claros nem restrições alimentares.",
+    ideal: "Pacientes que querem um resultado uniforme e duradouro, com risco mínimo de sensibilidade.",
+  },
+];
+
+const CASOS = [
+  { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/carilla-unitaria-incisivo-central-oscurecido/carilla-unitaria-incisivo-central-comparativa-labios-sonrisa-resinas-blanqueamiento-am-estetica-dental", alt: "Comparação de lábios e sorriso após clareamento e restaurações em resina — AM Estética Dental, Buenos Aires" },
+  { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/carilla-unitaria-incisivo-central-oscurecido/carilla-unitaria-incisivo-central-ceramica-resultado-natural-dr-ariel-merino-am-estetica-dental", alt: "Resultado natural após clareamento e uma lente de porcelana unitária — Dr. Ariel Merino, AM Estética Dental" },
+  { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/galeria/caso-carillas-ceramicas-antes-despues-01-am-estetica-dental", alt: "Antes e depois — lentes de porcelana e clareamento — AM Estética Dental, Buenos Aires" },
+];
+
+export default function PtClareamentoPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <Navbar />
       <main className="bg-carbon text-crema font-manrope">
 
-        <section className="relative min-h-[70dvh] flex items-center px-6 md:px-12 pt-32 pb-20">
+        <section className="relative min-h-[70dvh] flex items-center px-6 md:px-12 pt-36 pb-20 overflow-hidden">
           <div className="absolute right-[-5%] top-[20%] w-[500px] h-[500px] rounded-full bg-oro/6 blur-[130px] pointer-events-none" />
-          <div className="max-w-4xl mx-auto w-full">
+          <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-2">
+            <div>
             <span className="text-oro uppercase tracking-[0.4em] text-xs block mb-8">Buenos Aires · Puerto Madero</span>
             <h1 className="text-5xl md:text-6xl font-light text-crema leading-[1.02] mb-7">
               Clareamento caseiro<br />
               <span className="font-cormorant italic text-oro">no seu ritmo</span>
             </h1>
             <p className="text-crema/68 text-lg md:text-xl font-light leading-relaxed mb-10 max-w-2xl">
-              Sem luzes, sem sessão corrida no consultório. Moldeiras personalizadas para as arcadas superior e inferior, gel de baixa concentração, 7 a 10 dias em casa — com supervisão do Dr. Ariel Merino em Puerto Madero.
+              Sem luzes e sem pressa na cadeira. Moldeiras personalizadas para as arcadas superior e inferior, gel de baixa concentração e 7 a 10 dias em casa, com acompanhamento do Dr. Ariel Merino em Puerto Madero.
             </p>
             <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-oro text-carbon px-8 py-4 rounded-full font-semibold text-base hover:bg-oro/90 transition-[color,background-color,border-color,opacity,box-shadow,transform,filter]">
-              Fale sobre o clareamento →
+              Saiba sobre o clareamento →
             </a>
+            </div>
+            <figure className="relative aspect-square overflow-hidden rounded-2xl border border-oro/15 bg-carbon/50">
+              <Image
+                src={IMG.cubeta}
+                alt="Moldeira sob medida para clareamento supervisionado em casa na AM Estética Dental, Puerto Madero"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+              <figcaption className="absolute bottom-4 left-4 rounded-full border border-oro/30 bg-carbon/80 px-3 py-1.5 text-xs text-oro">
+                Moldeira sob medida · AM Estética Dental
+              </figcaption>
+            </figure>
           </div>
         </section>
 
@@ -110,11 +160,20 @@ export default function ClareamentoDentalPage() {
           <div className="max-w-4xl mx-auto">
             <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">Como funciona</span>
             <h2 className="text-3xl md:text-4xl font-manrope font-light text-crema leading-tight mb-6">
-              Por que caseiro, não em consultório
+              Por que em casa e não no consultório
             </h2>
             <p className="text-crema/60 text-sm leading-relaxed mb-12 max-w-2xl">
-              Não oferecemos clareamento em consultório (LED ou laser, feito em uma sessão) — e não o recomendamos: a alta concentração do gel aumenta o risco de sensibilidade, dano ao esmalte e irritação gengival. Nosso método é como ter alguém limpando sua casa 24 horas por dia durante 7 a 10 dias, em vez de uma limpeza de 20 minutos.
+              Não oferecemos nem recomendamos o clareamento em consultório (LED ou laser, em uma única sessão): a alta concentração do gel aumenta o risco de sensibilidade, dano ao esmalte e irritação gengival. Nosso método funciona como uma limpeza feita 24 horas por dia durante 7 a 10 dias, em vez de uma faxina de 20 minutos.
             </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+              {TIPOS.map((t) => (
+                <div key={t.titulo} className="border border-oro/15 rounded-2xl p-6 bg-carbon">
+                  <h3 className="font-semibold text-crema text-sm mb-3">{t.titulo}</h3>
+                  <p className="text-crema/60 text-xs leading-relaxed mb-4">{t.desc}</p>
+                  <p className="text-oro/60 text-[10px] uppercase tracking-widest">{t.ideal}</p>
+                </div>
+              ))}
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
               <div className="relative aspect-square rounded-2xl overflow-hidden border border-oro/15 bg-carbon-soft">
                 <video
@@ -135,11 +194,12 @@ export default function ClareamentoDentalPage() {
                 />
               </div>
             </div>
+            <p className="text-crema/30 text-xs mb-8">Moldeira e seringas com gel à base de peróxido de carbamida de 10 a 16%. Ilustração.</p>
             <div className="border border-oro/15 rounded-2xl p-8 max-w-md bg-carbon">
               <p className="text-oro text-[9px] uppercase tracking-widest mb-2">Clareamento caseiro</p>
-              <p className="text-crema/70 text-sm leading-relaxed mb-4">Escaneamento + moldeiras superior e inferior personalizadas + kit de seringas de gel para 7 a 10 dias · consulta de controle incluída.</p>
+              <p className="text-crema/70 text-sm leading-relaxed mb-4">Escaneamento + moldeiras personalizadas para as arcadas superior e inferior + kit de seringas com gel para 7 a 10 dias · controle incluído.</p>
               <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-oro hover:text-oro-light font-semibold text-sm transition-colors">
-                Peça o valor exato →
+                Saiba o valor exato →
               </a>
             </div>
           </div>
@@ -149,10 +209,35 @@ export default function ClareamentoDentalPage() {
           <div className="max-w-3xl mx-auto">
             <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6 text-center">Perguntas frequentes</span>
             <h2 className="text-3xl md:text-4xl font-manrope font-light text-crema leading-tight mb-14 text-center">
-              Tudo sobre{" "}
+              Tudo sobre o{" "}
               <span className="font-cormorant italic text-oro">clareamento dental</span>
             </h2>
             <SeoFaq items={faqItems} />
+          </div>
+        </section>
+
+        <section className="py-24 px-6 md:px-12 bg-carbon-soft border-t border-oro/10">
+          <div className="max-w-6xl mx-auto">
+            <div className="mb-10 text-center">
+              <span className="text-oro font-manrope uppercase tracking-[0.4em] text-[10px] block mb-3">Casos reais</span>
+              <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema">
+                Resultados reais na <span className="font-cormorant italic text-oro">AM Estética Dental.</span>
+              </h2>
+              <p className="text-crema/45 text-sm mt-3 max-w-xl mx-auto">Clareamento combinado com procedimentos estéticos. Resultados sem filtros.</p>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+              {CASOS.map((foto) => (
+                <div key={foto.src} className="relative aspect-square rounded-2xl overflow-hidden border border-oro/10 group">
+                  <Image src={foto.src} alt={foto.alt} fill sizes="(max-width: 768px) 50vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-carbon/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </div>
+              ))}
+            </div>
+            <div className="mt-8 text-center">
+              <Link href="/casos-antes-y-despues" className="inline-flex items-center gap-2 text-oro/70 hover:text-oro font-manrope text-sm transition-colors">
+                Todos os casos clínicos →
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -161,9 +246,9 @@ export default function ClareamentoDentalPage() {
             <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-8 text-center">Você também pode se interessar</span>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
-                { nombre: "Facetas de porcelana", desc: "Quando clarear sozinho não alcança a mudança que você quer.", href: "/pt/facetas-de-porcelana-buenos-aires" },
+                { nombre: "Facetas de porcelana", desc: "Quando o clareamento sozinho não basta para a mudança que você quer.", href: "/pt/facetas-de-porcelana-buenos-aires" },
                 { nombre: "Design do sorriso", desc: "Planejamento do resultado completo antes de começar.", href: "/pt/design-de-sorriso-buenos-aires" },
-                { nombre: "Turismo odontológico", desc: "Como encaixar o tratamento em uma única viagem.", href: "/pt/turismo-odontologico-buenos-aires" },
+                { nombre: "Turismo odontológico", desc: "Como concentrar o tratamento em uma só viagem.", href: "/pt/turismo-odontologico-buenos-aires" },
               ].map((t) => (
                 <Link key={t.nombre} href={t.href} className="border border-oro/15 rounded-2xl p-6 bg-carbon hover:border-oro/35 transition-colors group">
                   <h3 className="text-crema font-manrope font-medium text-sm mb-2 group-hover:text-oro transition-colors">{t.nombre}</h3>
@@ -183,7 +268,7 @@ export default function ClareamentoDentalPage() {
               cantidad={3}
               eyebrow="Quando o clareamento não basta"
               titulo="Casos que o clareamento não resolve"
-              bajada="Manchas internas, dentes escurecidos por tratamento de canal, erosão do esmalte: nesses casos a cor não se corrige só com clareamento."
+              bajada="Manchas internas, dentes escurecidos após tratamento endodôntico, erosão do esmalte: nesses casos, a cor não se corrige só com clareamento."
             />
           </div>
         </section>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import { DatosLentes, PuntosLentes } from "@/components/idiomas-tratamientos/DetallesLentes";
 import SeoFaq from "@/components/seo/SeoFaq";
 import Contacto from "@/components/Contacto";
 import CasosBanda from "@/components/CasosBanda";
@@ -135,6 +136,7 @@ export default function UltraThinVeneersPage() {
                 Traveling from abroad? →
               </Link>
             </div>
+            <DatosLentes lang="en" />
           </div>
         </section>
 
@@ -154,6 +156,7 @@ export default function UltraThinVeneersPage() {
                 If you need large changes in volume, bite correction or significant repositioning, a conventional veneer — or even prior treatment with aligners — will probably serve you better. We will tell you which one applies to you.
               </p>
             </div>
+            <PuntosLentes lang="en" />
           </div>
         </section>
 
@@ -216,9 +219,10 @@ export default function UltraThinVeneersPage() {
         <section className="py-16 px-6 md:px-12 bg-carbon-soft border-t border-oro/10">
           <div className="max-w-4xl mx-auto">
             <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-8 text-center">You may also be interested in</span>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[
                 { nombre: "Porcelain Veneers", desc: "When the case needs a bigger change in shape, volume or position.", href: "/en/porcelain-veneers-buenos-aires" },
+                { nombre: "Minimal-prep veneers", desc: "How little tooth preparation a case can really need.", href: "/carillas-sin-desgaste" },
                 { nombre: "Smile Design", desc: "How we plan the full result before touching a tooth.", href: "/en/smile-design-buenos-aires" },
                 { nombre: "Before & After", desc: "Real documented cases by Dr. Ariel Merino.", href: "/en/before-after" },
               ].map((t) => (

@@ -1,4 +1,4 @@
-// Traducción editorial de titular y extracto de las notas destacadas en la home
+// Traducción editorial de notas destacadas y usadas en las páginas de tratamientos
 // (DESTACADAS_IDS de src/components/Prensa.tsx). Los artículos originales siguen
 // en español: el enlace, el medio y la fecha no cambian.
 //
@@ -16,6 +16,11 @@ export const HOME_PRESS_TRANSLATIONS: Record<
     Record<string, HomePressTranslation>
 > = {
     en: {
+        "lanacion-regeneracion": {
+            titular: "Japanese researchers advance a treatment that might regrow teeth",
+            extracto: "La Nación consulted Dr. Merino on an experimental Japanese drug that blocks the USAG-1 gene.",
+            cita: "All indications suggest the drug will be similar to a vaccine administered intravenously",
+        },
         "lanacion-guia-alimentaria": {
             titular: "The impact of the new US dietary guidelines on oral health",
             extracto:
@@ -49,6 +54,11 @@ export const HOME_PRESS_TRANSLATIONS: Record<
         },
     },
     pt: {
+        "lanacion-regeneracion": {
+            titular: "Cientistas japoneses avançam em um tratamento que pode regenerar dentes",
+            extracto: "O jornal La Nación consultou o Dr. Merino sobre um medicamento experimental japonês que bloqueia o gene USAG-1.",
+            cita: "Tudo indica que o medicamento será semelhante a uma vacina administrada por via intravenosa",
+        },
         "lanacion-guia-alimentaria": {
             titular: "O impacto da nova diretriz alimentar dos Estados Unidos na saúde bucal",
             extracto:
@@ -81,6 +91,11 @@ export const HOME_PRESS_TRANSLATIONS: Record<
         },
     },
     ru: {
+        "lanacion-regeneracion": {
+            titular: "Японские учёные продвинулись в разработке метода, который может восстановить зубы",
+            extracto: "La Nación проконсультировалась с доктором Мерино об экспериментальном японском препарате, блокирующем ген USAG-1.",
+            cita: "Всё указывает на то, что препарат будет похож на вакцину, которую вводят внутривенно",
+        },
         "lanacion-guia-alimentaria": {
             titular: "Влияние новых американских рекомендаций по питанию на здоровье полости рта",
             extracto:

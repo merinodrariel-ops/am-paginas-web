@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import FichaCarillas from "@/components/idiomas-tratamientos/FichaCarillas";
+import GuiasCarillas from "@/components/idiomas-tratamientos/GuiasCarillas";
+import TarjetasRelacionadas from "@/components/idiomas-tratamientos/TarjetasRelacionadas";
+import { RELACIONADOS_CARILLAS } from "@/components/idiomas-tratamientos/relacionados";
 import SeoFaq from "@/components/seo/SeoFaq";
 import { hreflangFor } from "@/lib/i18n-routes";
 import { ANIOS_TRAYECTORIA } from "@/lib/trayectoria";
@@ -28,8 +32,8 @@ export const metadata: Metadata = {
 
 const faqItems = [
     {
-        pregunta: "Сколько стоят керамические виниры в Буэнос-Айресе?",
-        respuesta: "Инвестиция зависит от материала (керамика или композит), количества зубов и исходного состояния зубного ряда. В AM Estética Dental мы работаем в USD и предлагаем собственную рассрочку. Точную сумму для вашего случая определяет первичная консультация. Большинство пациентов ценят скорость: собственная лаборатория позволяет выдать финальный результат за несколько дней.",
+        pregunta: "Какова инвестиция в керамические виниры в Буэнос-Айресе?",
+        respuesta: "Инвестиция зависит от материала (керамика или композит), количества зубов и исходного состояния зубного ряда. В AM Estética Dental мы работаем в USD и предлагаем собственную рассрочку. Точную сумму для вашего случая определяет первичная консультация. Большинство пациентов ценят скорость: собственная лаборатория позволяет завершить случай ориентировочно за 2–3 сеанса.",
     },
     {
         pregunta: "Виниры повреждают или стачивают зубы?",
@@ -44,12 +48,20 @@ const faqItems = [
         respuesta: "Весь процесс завершается за 2–3 сеанса в течение 2–4 недель. На первом сеансе мы цифрово моделируем вашу улыбку и показываем предварительный результат. Только после вашего одобрения переходим к подготовке и установке. Для пациентов из других стран мы сжимаем это в одну поездку продолжительностью 10–14 дней.",
     },
     {
-        pregunta: "Что такое ультраниры (виниры без обточки)?",
+        pregunta: "Что такое ультратонкие виниры (линзы)?",
         respuesta: "Ультраниры — очень тонкие керамические накладки толщиной около 0,3 мм, которые крепятся к зубу с минимальной обточкой эмали. Это самый консервативный вариант, он показан, когда зуб здоров, а вы хотите улучшить только цвет или форму поверхности. Даже при этой методике обычно требуется минимальная подготовка — мы лучше скажем вам это заранее, чем пообещаем обратное.",
     },
     {
         pregunta: "Сколько служат керамические виниры?",
         respuesta: "При правильном уходе керамические виниры служат 10–20 лет. Важно не грызть твёрдые предметы, носить капу, если вы скрипите зубами, и поддерживать регулярную гигиену полости рта.",
+    },
+    {
+        pregunta: "Где можно сделать виниры в Буэнос-Айресе?",
+        respuesta: "AM Estética Dental принимает по адресу Camila O'Gorman 412, офис 101, Пуэрто-Мадеро, Буэнос-Айрес. Перед выбором клиники стоит проверить три вещи: с каким материалом работают, своя лаборатория или сторонняя и дают ли примерить дизайн во рту до окончательной фиксации. У нас собственная лаборатория внутри клиники, и во всех случаях с керамикой мы делаем примерку.",
+    },
+    {
+        pregunta: "У вас собственная или сторонняя лаборатория?",
+        respuesta: "Наша лаборатория собственная и находится внутри клиники: керамист работает там же, где вас принимают. У этого два конкретных следствия. Первое - сроки: дизайн улыбки завершается ориентировочно за 2–3 сеанса, а не за месяцы, которые обычно уходят на согласование с внешней лабораторией. Второе - контроль деталей: если на примерке нужно исправить оттенок или край, это делают в тот же день, а не со следующей поставкой.",
     },
 ];
 
@@ -143,6 +155,8 @@ export default function RuPorcelainVeneersPage() {
                     </div>
                 </section>
 
+                <FichaCarillas lang="ru" />
+
                 {/* ── ДЛЯ КОГО ── */}
                 <section className="py-24 px-6 md:px-12 bg-carbon-soft border-y border-oro/10">
                     <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
@@ -192,7 +206,7 @@ export default function RuPorcelainVeneersPage() {
                                     duracion: "10–20 лет",
                                 },
                                 {
-                                    tipo: "Ультраниры (виниры без обточки)",
+                                    tipo: "Ультратонкие виниры (линзы)",
                                     descripcion: "Очень тонкие керамические накладки (около 0,3 мм) с минимальной обточкой эмали. Самый консервативный вариант, когда зуб здоров и нужно лишь улучшить поверхность.",
                                     ideal: "Коррекция цвета или формы с минимальным стиранием зуба.",
                                     duracion: "8–15 лет",
@@ -293,29 +307,9 @@ export default function RuPorcelainVeneersPage() {
                     </div>
                 </section>
 
-                {/* ── СВЯЗАННЫЕ ── */}
-                <section className="py-16 px-6 md:px-12">
-                    <div className="max-w-4xl mx-auto">
-                        <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-8 text-center">Вас может заинтересовать</span>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            {[
-                                { nombre: "Стоимость виниров", desc: "Цены в USD за единицу и что на них влияет.", href: "/ru/veneers-cost-buenos-aires" },
-                                { nombre: "Дизайн улыбки", desc: "Как мы планируем весь результат до начала работы.", href: "/ru/smile-design-buenos-aires" },
-                                { nombre: "До и после", desc: "Реальные документированные случаи.", href: "/casos-antes-y-despues" },
-                            ].map((t) => (
-                                <Link
-                                    key={t.nombre}
-                                    href={t.href}
-                                    className="border border-oro/15 rounded-2xl p-6 bg-carbon-soft hover:border-oro/35 transition-colors group"
-                                >
-                                    <h3 className="text-crema font-manrope font-medium text-sm mb-2 group-hover:text-oro transition-colors">{t.nombre}</h3>
-                                    <p className="text-crema/55 font-manrope text-xs leading-relaxed">{t.desc}</p>
-                                    <span className="text-oro/40 group-hover:text-oro transition-colors text-sm mt-3 block">→</span>
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+                <TarjetasRelacionadas lang="ru" tarjetas={RELACIONADOS_CARILLAS.ru} />
+
+                <GuiasCarillas lang="ru" />
 
                 {/* Галерея — реальные случаи */}
                 <section className="py-16 px-6 md:px-12 bg-carbon-soft border-y border-oro/10">

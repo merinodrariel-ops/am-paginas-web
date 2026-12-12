@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import SeoFaq from "@/components/seo/SeoFaq";
 import Contacto from "@/components/Contacto";
 import CasosBanda from "@/components/CasosBanda";
+import GaleriaComparativa from "@/components/idiomas-tratamientos/GaleriaComparativa";
 import { hreflangFor } from "@/lib/i18n-routes";
 
 const CANONICAL = "https://www.amesteticadental.com/en/porcelain-vs-composite-veneers";
@@ -118,6 +119,17 @@ export default function PorcelainVsCompositePage() {
           </div>
         </section>
 
+        <GaleriaComparativa
+          titulo="Real cases,"
+          acento="porcelain and composite."
+          bajada="Real transformations with different materials. See the results and choose with information."
+          fotos={[
+            { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/carillas-sin-ortodoncia/diseno-sonrisa-carillas-labios-frontal-antes-despues-am-estetica-dental", alt: "Smile design with veneers, before and after, frontal lips view, AM Estética Dental" },
+            { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/galeria/caso-carillas-ceramicas-antes-despues-03-am-estetica-dental", alt: "Ceramic veneers before and after, case 03, AM Estética Dental Buenos Aires" },
+            { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/galeria/caso-caries-carillas-diseno-sonrisa-ceramica-am-estetica-dental", alt: "Smile transformation with ceramic veneers on teeth with decay, AM Estética Dental Buenos Aires" },
+          ]}
+        />
+
         <section className="py-24 px-6 md:px-12">
           <div className="max-w-3xl mx-auto">
             <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6 text-center">Frequently asked questions</span>
@@ -137,6 +149,8 @@ export default function PorcelainVsCompositePage() {
                 { nombre: "Porcelain Veneers", desc: "The full treatment explained.", href: "/en/porcelain-veneers-buenos-aires" },
                 { nombre: "Ultra-Thin Veneers", desc: "The most conservative ceramic option.", href: "/en/ultra-thin-veneers-buenos-aires" },
                 { nombre: "Investment", desc: "USD figures for each treatment.", href: "/en/veneers-cost-buenos-aires" },
+                { nombre: "3D-Printed Composite Veneers", desc: "The ultra-thin composite option (in Spanish).", href: "/carillas-de-resina-impresas-3d" },
+                { nombre: "Case: composite veneers", desc: "Smile design with composite and laser gum contouring (in Spanish).", href: "/casos/carillas-resina-diseno-sonrisa-gingivectomia-laser" },
               ].map((t) => (
                 <Link key={t.nombre} href={t.href} className="border border-oro/15 rounded-2xl p-6 bg-carbon hover:border-oro/35 transition-colors group">
                   <h3 className="text-crema font-manrope font-medium text-sm mb-2 group-hover:text-oro transition-colors">{t.nombre}</h3>
@@ -154,6 +168,7 @@ export default function PorcelainVsCompositePage() {
               lang="en"
               tratamientos={["Ceramic Veneers"]}
               cantidad={3}
+              excluirIds={["caso-08"]}
               titulo="Ceramic, in real cases"
               bajada="Each case file states which ceramic was used and why it was chosen for that mouth."
             />

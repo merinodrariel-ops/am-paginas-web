@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import SeoFaq from "@/components/seo/SeoFaq";
@@ -44,7 +45,12 @@ const faqItems = [
   {
     pregunta: "How many hours a day do I wear the tray?",
     respuesta:
-      "Two to three hours if you use it during the day. In practice, almost every patient simply sleeps with the tray in, since it is simpler and does not interrupt the day.",
+      "Two to three hours if you use it during the day. Your dentist will tell you whether overnight use fits the plan for your case.",
+  },
+  {
+    pregunta: "How long does the result last?",
+    respuesta:
+      "Between 1 and 3 years depending on habits. Coffee, wine, tea and tobacco speed up re-darkening. With maintenance syringes and the same trays, a touch-up is simple.",
   },
   {
     pregunta: "Can whitening be done on veneers or crowns?",
@@ -52,9 +58,14 @@ const faqItems = [
       "No. Whitening only works on natural enamel. Ceramics, composites and crowns do not change colour. If you have existing restorations, we assess this at the initial consultation to coordinate the treatment properly.",
   },
   {
-    pregunta: "Can I do this during a short trip to Buenos Aires?",
+    pregunta: "Does whitening work on fluorosis or tetracycline stains?",
     respuesta:
-      "Yes. The scan and tray fitting take a single visit; you then take the trays and gel kit with you and finish the 7 to 10 days wherever you are. If you are also planning veneers, whitening is usually done first so the final shade can be matched to it.",
+      "These stains respond less well to conventional whitening. In those cases, ceramic veneers or dental contact lenses are usually a better option for achieving the result you want.",
+  },
+  {
+    pregunta: "How much does at-home teeth whitening cost in Buenos Aires?",
+    respuesta:
+      "The investment includes the scan, the two custom trays and the gel syringe kit for the 7 to 10 days of treatment. The exact investment is defined at the initial consultation, based on the diagnosis.",
   },
 ];
 
@@ -82,6 +93,30 @@ const VIDEO_JERINGAS = {
   poster: IMG.jeringas,
 };
 
+const TIPOS = [
+  {
+    titulo: "Scan and custom trays",
+    desc: "We scan your mouth and make two trays — upper and lower — tailored to you, like a suit. No generic pharmacy moulds.",
+    ideal: "The first step, always. Without well-fitted trays there is no even whitening.",
+  },
+  {
+    titulo: "Gel syringes, at home",
+    desc: "We give you syringes with carbamide peroxide gel at 10–16%, a low concentration. You apply it yourself in the trays.",
+    ideal: "Most patients use it while sleeping; it can also be used 2 to 3 hours during the day.",
+  },
+  {
+    titulo: "7 to 10 days of use",
+    desc: "The process is cumulative: each night the gel keeps working. No white-food diet and no restricted meals are needed.",
+    ideal: "Patients who want an even, lasting result with the lowest risk of sensitivity.",
+  },
+];
+
+const CASOS = [
+  { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/carilla-unitaria-incisivo-central-oscurecido/carilla-unitaria-incisivo-central-comparativa-labios-sonrisa-resinas-blanqueamiento-am-estetica-dental", alt: "Lips and smile comparison after whitening and composite resins — AM Estética Dental Buenos Aires" },
+  { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/carilla-unitaria-incisivo-central-oscurecido/carilla-unitaria-incisivo-central-ceramica-resultado-natural-dr-ariel-merino-am-estetica-dental", alt: "Natural result after whitening and a single ceramic veneer — Dr. Ariel Merino, AM Estética Dental" },
+  { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/galeria/caso-carillas-ceramicas-antes-despues-01-am-estetica-dental", alt: "Before and after — ceramic veneers and whitening — AM Estética Dental Buenos Aires" },
+];
+
 export default function TeethWhiteningPage() {
   return (
     <>
@@ -89,9 +124,10 @@ export default function TeethWhiteningPage() {
       <Navbar />
       <main className="bg-carbon text-crema font-manrope">
 
-        <section className="relative min-h-[70dvh] flex items-center px-6 md:px-12 pt-32 pb-20">
+        <section className="relative min-h-[70dvh] flex items-center px-6 md:px-12 pt-36 pb-20 overflow-hidden">
           <div className="absolute right-[-5%] top-[20%] w-[500px] h-[500px] rounded-full bg-oro/6 blur-[130px] pointer-events-none" />
-          <div className="max-w-4xl mx-auto w-full">
+          <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-2">
+            <div>
             <span className="text-oro uppercase tracking-[0.4em] text-xs block mb-8">Buenos Aires · Puerto Madero</span>
             <h1 className="text-5xl md:text-6xl font-light text-crema leading-[1.02] mb-7">
               At-Home Whitening<br />
@@ -103,6 +139,20 @@ export default function TeethWhiteningPage() {
             <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-oro text-carbon px-8 py-4 rounded-full font-semibold text-base hover:bg-oro/90 transition-[color,background-color,border-color,opacity,box-shadow,transform,filter]">
               Ask about whitening →
             </a>
+            </div>
+            <figure className="relative aspect-square overflow-hidden rounded-2xl border border-oro/15 bg-carbon/50">
+              <Image
+                src={IMG.cubeta}
+                alt="Custom tray for supervised at-home whitening at AM Estética Dental in Puerto Madero"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+              <figcaption className="absolute bottom-4 left-4 rounded-full border border-oro/30 bg-carbon/80 px-3 py-1.5 text-xs text-oro">
+                Custom whitening tray · AM Estética Dental
+              </figcaption>
+            </figure>
           </div>
         </section>
 
@@ -115,6 +165,15 @@ export default function TeethWhiteningPage() {
             <p className="text-crema/60 text-sm leading-relaxed mb-12 max-w-2xl">
               We do not offer in-office whitening (LED or laser, done in one session) — we do not recommend it: the high gel concentration raises the risk of sensitivity, enamel damage and gum irritation. Our method is like having someone clean your house 24/7 for 7 to 10 days, instead of a 20-minute clean.
             </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+              {TIPOS.map((t) => (
+                <div key={t.titulo} className="border border-oro/15 rounded-2xl p-6 bg-carbon">
+                  <h3 className="font-semibold text-crema text-sm mb-3">{t.titulo}</h3>
+                  <p className="text-crema/60 text-xs leading-relaxed mb-4">{t.desc}</p>
+                  <p className="text-oro/60 text-[10px] uppercase tracking-widest">{t.ideal}</p>
+                </div>
+              ))}
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
               <div className="relative aspect-square rounded-2xl overflow-hidden border border-oro/15 bg-carbon-soft">
                 <video
@@ -135,6 +194,7 @@ export default function TeethWhiteningPage() {
                 />
               </div>
             </div>
+            <p className="text-crema/30 text-xs mb-8">Tray and gel syringes of 10–16% carbamide peroxide. Reference illustration.</p>
             <div className="border border-oro/15 rounded-2xl p-8 max-w-md bg-carbon">
               <p className="text-oro text-[9px] uppercase tracking-widest mb-2">At-home whitening</p>
               <p className="text-crema/70 text-sm leading-relaxed mb-4">Scan + custom upper and lower trays + gel syringe kit for 7 to 10 days · follow-up check included.</p>
@@ -153,6 +213,31 @@ export default function TeethWhiteningPage() {
               <span className="font-cormorant italic text-oro">teeth whitening</span>
             </h2>
             <SeoFaq items={faqItems} />
+          </div>
+        </section>
+
+        <section className="py-24 px-6 md:px-12 bg-carbon-soft border-t border-oro/10">
+          <div className="max-w-6xl mx-auto">
+            <div className="mb-10 text-center">
+              <span className="text-oro font-manrope uppercase tracking-[0.4em] text-[10px] block mb-3">Real cases</span>
+              <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema">
+                Real transformations <span className="font-cormorant italic text-oro">at AM Estética Dental.</span>
+              </h2>
+              <p className="text-crema/45 text-sm mt-3 max-w-xl mx-auto">Teeth whitening combined with aesthetic enhancement treatments. Results without filters.</p>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+              {CASOS.map((foto) => (
+                <div key={foto.src} className="relative aspect-square rounded-2xl overflow-hidden border border-oro/10 group">
+                  <Image src={foto.src} alt={foto.alt} fill sizes="(max-width: 768px) 50vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-carbon/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </div>
+              ))}
+            </div>
+            <div className="mt-8 text-center">
+              <Link href="/en/before-after" className="inline-flex items-center gap-2 text-oro/70 hover:text-oro font-manrope text-sm transition-colors">
+                View all clinical cases →
+              </Link>
+            </div>
           </div>
         </section>
 

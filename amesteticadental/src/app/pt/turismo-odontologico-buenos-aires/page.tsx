@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import PrensaTurismo from "@/components/idiomas-tratamientos/PrensaTurismo";
+import GaleriaTurismo from "@/components/idiomas-tratamientos/GaleriaTurismo";
+import TarjetasRelacionadas from "@/components/idiomas-tratamientos/TarjetasRelacionadas";
 import SeoFaq from "@/components/seo/SeoFaq";
 import { hreflangFor } from "@/lib/i18n-routes";
 import { ANIOS_TRAYECTORIA, ANIOS_LABEL_PT } from "@/lib/trayectoria";
@@ -28,8 +30,8 @@ export const metadata: Metadata = {
 
 const faqItems = [
   {
-    pregunta: "Quanto custam as facetas de porcelana em Buenos Aires?",
-    respuesta: "Trabalhamos em USD e oferecemos financiamento próprio. O orçamento exato depende do número de dentes e da complexidade do seu caso, definidos na avaliação inicial. O que a maioria dos pacientes internacionais valoriza não é o preço — é obter um resultado natural em uma única viagem graças ao nosso laboratório próprio.",
+    pregunta: "Qual é o investimento em facetas de porcelana em Buenos Aires?",
+    respuesta: "Trabalhamos em USD e oferecemos financiamento próprio. O investimento exato depende do número de dentes e da complexidade do seu caso, definidos na avaliação inicial. O que a maioria dos pacientes internacionais valoriza não é o valor, é obter um resultado natural em uma única viagem graças ao nosso laboratório próprio.",
   },
   {
     pregunta: "Quanto tempo preciso ficar em Buenos Aires para o tratamento?",
@@ -41,7 +43,7 @@ const faqItems = [
   },
   {
     pregunta: "É seguro colocar facetas na Argentina? E se houver algum problema depois?",
-    respuesta: "A AM Estética Dental usa os mesmos materiais e protocolos de clínicas premium da Europa e dos Estados Unidos: porcelana IPS e.max e feldspática de laboratórios certificados. Cada caso tem acompanhamento e garantia. Se você for paciente internacional e surgir algum problema depois que voltar para casa, resolvemos de forma coordenada, com documentação clínica completa.",
+    respuesta: "A AM Estética Dental usa os mesmos materiais e protocolos de clínicas premium da Europa e dos Estados Unidos: porcelana IPS e.max e feldspática, produzidas no nosso próprio laboratório, dentro da clínica. Cada caso tem acompanhamento e garantia. Se você for paciente internacional e surgir algum problema depois que voltar para casa, resolvemos de forma coordenada, com documentação clínica completa.",
   },
   {
     pregunta: "Posso fazer minhas facetas e também conhecer Buenos Aires?",
@@ -49,7 +51,7 @@ const faqItems = [
   },
   {
     pregunta: "Vocês atendem pacientes dos Estados Unidos, Europa, México, Colômbia ou Chile?",
-    respuesta: "Sim. Atendemos regularmente pacientes dos Estados Unidos, Espanha, México, Colômbia, Chile e Uruguai. O Dr. Merino atendeu pacientes internacionais que viajaram especificamente pela combinação de qualidade clínica, custo e experiência em Buenos Aires. Há coordenação em inglês disponível.",
+    respuesta: "Sim. Atendemos regularmente pacientes dos Estados Unidos, Espanha, México, Colômbia, Chile e Uruguai. O Dr. Merino atendeu pacientes internacionais que viajaram especificamente pela combinação de qualidade clínica e experiência em Buenos Aires. Há coordenação em inglês disponível.",
   },
 ];
 
@@ -136,7 +138,7 @@ export default function TurismoOdontologicoPage() {
                 Fale pelo WhatsApp →
               </a>
               <Link
-                href="/"
+                href="/pt"
                 className="inline-flex items-center gap-2 text-crema/55 font-manrope text-sm hover:text-crema transition-colors pt-3 sm:pt-4"
               >
                 ← Site principal
@@ -202,11 +204,11 @@ export default function TurismoOdontologicoPage() {
           <div className="max-w-4xl mx-auto">
             <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">Por que os pacientes viajam</span>
             <h2 className="text-3xl md:text-4xl font-manrope font-light text-crema leading-tight mb-4">
-              A grande vantagem não é o preço.{" "}
+              A grande vantagem não é o investimento.{" "}
               <span className="font-cormorant italic text-oro">É o tempo.</span>
             </h2>
             <p className="text-crema/60 font-manrope text-base mb-12 max-w-2xl">
-              Nossos pacientes não vêm atrás do orçamento mais baixo. Vêm porque o nosso laboratório próprio nos permite fazer em uma viagem o que leva meses em outros lugares — com resultados naturais e minimamente invasivos. Para um profissional com agenda cheia, o tempo é o custo real.
+              Nossos pacientes não vêm atrás do menor investimento. Vêm porque o nosso laboratório próprio nos permite fazer em uma viagem o que leva meses em outros lugares — com resultados naturais e minimamente invasivos. Para um profissional com agenda cheia, o tempo é o custo real.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {REASONS.map((r) => (
@@ -343,6 +345,8 @@ export default function TurismoOdontologicoPage() {
           </div>
         </section>
 
+                <PrensaTurismo lang="pt" />
+
         {/* ── FAQ ── */}
         <section className="py-24 px-6 md:px-12">
           <div className="max-w-3xl mx-auto">
@@ -355,35 +359,9 @@ export default function TurismoOdontologicoPage() {
           </div>
         </section>
 
-        {/* ── CASOS REAIS ── */}
-        <section className="py-16 px-6 md:px-12 bg-carbon-soft border-y border-oro/10">
-          <div className="max-w-6xl mx-auto">
-            <div className="mb-10">
-              <span className="text-oro font-manrope uppercase tracking-[0.4em] text-[10px] block mb-3">Casos reais</span>
-              <h2 className="text-2xl font-manrope font-light text-crema">
-                Resultados que viajam <span className="font-cormorant italic text-oro">de Buenos Aires para o mundo.</span>
-              </h2>
-              <p className="text-crema/45 font-manrope text-sm mt-3 max-w-xl">Pacientes internacionais que escolheram a AM Estética Dental em Puerto Madero. Transformações reais, sem filtros.</p>
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-              {[
-                { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/agenesia-dental/caso-agenesia-dental-antes-despues-rostro-fondo-blanco-portada-transformacion-completa-dr-ariel-merino-am-estetica-dental", alt: "Transformação dental completa — retrato antes e depois — Dr. Ariel Merino AM Estética Dental" },
-                { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/diseno-sonrisa-plano-quebrado-carillas-ceramicas-paciente-italia-milan/diseno-sonrisa-plano-quebrado-carillas-ceramicas-antes-despues-portada-paciente-italia-milan-dr-ariel-merino-am-estetica-dental", alt: "Design de sorriso com facetas de porcelana — paciente da Itália — Dr. Ariel Merino AM Estética Dental" },
-                { src: "https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/casos/galeria/caso-extremo-carillas-veneers-03-dr-ariel-merino-am-estetica-dental", alt: "Caso extremo de facetas — Dr. Ariel Merino AM Estética Dental" },
-              ].map((foto) => (
-                <div key={foto.src} className="relative aspect-square rounded-2xl overflow-hidden border border-oro/10 group">
-                  <Image src={foto.src} alt={foto.alt} fill sizes="(max-width: 768px) 50vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-700" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-carbon/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </div>
-              ))}
-            </div>
-            <div className="mt-8 text-center">
-              <Link href="/casos-antes-y-despues" className="inline-flex items-center gap-2 text-oro/70 hover:text-oro font-manrope text-sm transition-colors">
-                Ver todos os casos clínicos →
-              </Link>
-            </div>
-          </div>
-        </section>
+                <TarjetasRelacionadas lang="pt" fondo tarjetas={[["Facetas de porcelana", "O tratamento mais pedido. Durabilidade, naturalidade e resultado definitivo.", "/carillas-dentales"], ["Investimento em facetas", "O que define o valor: material, número de dentes e complexidade.", "/precio-carillas-dentales-buenos-aires"], ["Design digital do sorriso", "Como funciona o planejamento antes de começar.", "/diseno-de-sonrisa"]]} />
+
+                <GaleriaTurismo lang="pt" />
 
         {/* ── CTA FINAL ── */}
         <section className="py-28 px-6 md:px-12 text-center relative overflow-hidden">

@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import FichaCarillas from "@/components/idiomas-tratamientos/FichaCarillas";
+import GuiasCarillas from "@/components/idiomas-tratamientos/GuiasCarillas";
+import TarjetasRelacionadas from "@/components/idiomas-tratamientos/TarjetasRelacionadas";
+import { RELACIONADOS_CARILLAS } from "@/components/idiomas-tratamientos/relacionados";
 import SeoFaq from "@/components/seo/SeoFaq";
 import { hreflangFor } from "@/lib/i18n-routes";
 import { ANIOS_TRAYECTORIA } from "@/lib/trayectoria";
@@ -28,8 +32,8 @@ export const metadata: Metadata = {
 
 const faqItems = [
     {
-        pregunta: "How much do porcelain veneers cost in Buenos Aires?",
-        respuesta: "The price depends on the material (porcelain or composite), the number of teeth and the starting condition of your dentition. At AM Estética Dental we price in USD and offer in-house financing. The initial assessment defines the exact quote for your case. What most patients value is the speed: our own laboratory lets us deliver the final result in days.",
+        pregunta: "What is the investment for porcelain veneers in Buenos Aires?",
+        respuesta: "The investment depends on the material (porcelain or composite), the number of teeth and the starting condition of your dentition. At AM Estética Dental we work in USD and offer in-house financing. The initial assessment defines the exact quote for your case. What most patients value is the timing: our own laboratory lets us complete the case in an estimated 2 to 3 sessions.",
     },
     {
         pregunta: "Do veneers damage or wear down your teeth?",
@@ -37,7 +41,7 @@ const faqItems = [
     },
     {
         pregunta: "What's the difference between porcelain and composite veneers?",
-        respuesta: "Porcelain veneers last longer (10 to 20 years), imitate natural enamel better and resist staining. Composite veneers cost less and are done in a single session, but last 5 to 7 years. The choice depends on your case, budget and aesthetic goal.",
+        respuesta: "Porcelain veneers last longer (10 to 20 years), imitate natural enamel better and resist staining. Composite veneers require a smaller investment and are done in a single session, but last 5 to 7 years. The choice depends on your case, budget and aesthetic goal.",
     },
     {
         pregunta: "How long does the veneer process take?",
@@ -50,6 +54,14 @@ const faqItems = [
     {
         pregunta: "How long do porcelain veneers last?",
         respuesta: "With proper care, porcelain veneers last 10 to 20 years. It's important to avoid biting hard objects, wear a night guard if you grind your teeth, and keep up routine dental hygiene.",
+    },
+    {
+        pregunta: "Where can I get dental veneers in Buenos Aires?",
+        respuesta: "AM Estética Dental is at Camila O'Gorman 412, Office 101, Puerto Madero, Buenos Aires. Before choosing a clinic, check three things: which material they use, whether the laboratory is their own or outsourced, and whether they let you try the design in your mouth before final bonding. We work with our own laboratory inside the clinic and do an in-mouth try-in in every porcelain case.",
+    },
+    {
+        pregunta: "Do you work with your own or an outsourced laboratory?",
+        respuesta: "Our laboratory is our own and works inside the clinic: the ceramist is in the same place where you are treated. This has two concrete effects. First, timing: a smile design is completed in an estimated 2 to 3 sessions instead of the months it usually takes to coordinate with an outside lab. Second, control of detail: if a shade or an edge needs correcting at the try-in, it is corrected that same day and not in the next shipment.",
     },
 ];
 
@@ -109,7 +121,7 @@ export default function PorcelainVeneersPage() {
                             <span className="font-cormorant italic text-oro">in Buenos Aires</span>
                         </h1>
                         <p className="text-crema/68 font-manrope text-lg md:text-xl font-light leading-relaxed max-w-2xl mb-10">
-                            Porcelain, composite and ultra-thin contact-lens veneers. We change the color, shape and symmetry of your smile with minimally invasive techniques — and our own in-house lab means natural results in days, not months.
+                            Porcelain, composite and ultra-thin contact-lens veneers. We change the color, shape and symmetry of your smile with minimally invasive techniques — and our own in-house lab means natural results in an estimated 2 to 3 sessions, not months.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 items-start">
                             <a
@@ -142,6 +154,8 @@ export default function PorcelainVeneersPage() {
                         </div>
                     </div>
                 </section>
+
+                <FichaCarillas lang="en" />
 
                 {/* ── WHO IT'S FOR ── */}
                 <section className="py-24 px-6 md:px-12 bg-carbon-soft border-y border-oro/10">
@@ -199,7 +213,7 @@ export default function PorcelainVeneersPage() {
                                 },
                                 {
                                     tipo: "Composite Veneers",
-                                    descripcion: "Done in a single session with high-quality composite resin. Lower cost, immediate result. They require periodic maintenance.",
+                                    descripcion: "Done in a single session with high-quality composite resin. Smaller investment, immediate result. They require periodic maintenance.",
                                     ideal: "Targeted corrections with a lower investment.",
                                     duracion: "5–7 years",
                                 },
@@ -293,28 +307,9 @@ export default function PorcelainVeneersPage() {
                     </div>
                 </section>
 
-                {/* ── RELATED ── */}
-                <section className="py-16 px-6 md:px-12">
-                    <div className="max-w-4xl mx-auto">
-                        <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-8 text-center">You may also be interested in</span>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            {[
-                                { nombre: "Dental Tourism in Argentina", desc: "How international patients get their veneers done in a single trip to Buenos Aires.", href: "/en/dental-tourism-argentina" },
-                                { nombre: "Real Before & After Cases", desc: "Documented smile transformations by Dr. Ariel Merino.", href: "/casos-antes-y-despues" },
-                            ].map((t) => (
-                                <Link
-                                    key={t.nombre}
-                                    href={t.href}
-                                    className="border border-oro/15 rounded-2xl p-6 bg-carbon-soft hover:border-oro/35 transition-colors group"
-                                >
-                                    <h3 className="text-crema font-manrope font-medium text-sm mb-2 group-hover:text-oro transition-colors">{t.nombre}</h3>
-                                    <p className="text-crema/55 font-manrope text-xs leading-relaxed">{t.desc}</p>
-                                    <span className="text-oro/40 group-hover:text-oro transition-colors text-sm mt-3 block">→</span>
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+                <TarjetasRelacionadas lang="en" tarjetas={RELACIONADOS_CARILLAS.en} />
+
+                <GuiasCarillas lang="en" />
 
                 {/* Gallery — real cases */}
                 <section className="py-16 px-6 md:px-12 bg-carbon-soft border-y border-oro/10">
@@ -339,7 +334,7 @@ export default function PorcelainVeneersPage() {
                             ))}
                         </div>
                         <div className="mt-8 text-center">
-                            <Link href="/casos-antes-y-despues" className="inline-flex items-center gap-2 text-oro/70 hover:text-oro font-manrope text-sm transition-colors">
+                            <Link href="/en/before-after" className="inline-flex items-center gap-2 text-oro/70 hover:text-oro font-manrope text-sm transition-colors">
                                 See all clinical cases →
                             </Link>
                         </div>
