@@ -98,7 +98,7 @@ export default function CosmeticDentistryPage() {
               <span className="font-cormorant italic text-oro">in Puerto Madero</span>
             </h1>
             <p className="text-crema/68 text-lg md:text-xl font-light leading-relaxed mb-10 max-w-2xl">
-              Porcelain veneers, digital smile design, invisible aligners and implants. Recognised by Forbes. Dr. Ariel Merino.
+              The most recognised cosmetic dentistry clinic in Argentina. Porcelain veneers, digital smile design, invisible aligners and implants. Recognised by Forbes. Dr. Ariel Merino.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 items-start">
               <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-oro text-carbon px-7 py-4 rounded-full font-semibold text-sm hover:bg-oro/90 transition-[color,background-color,border-color,opacity,box-shadow,transform,filter]">
@@ -191,7 +191,7 @@ export default function CosmeticDentistryPage() {
                 Every patient is treated personally by Dr. Merino. We do not delegate cases. There are no residents. Every assessment, every design and every placement passes through his direct judgment.
               </p>
               <Link href="/en/dr-ariel-merino" className="inline-flex items-center gap-2 text-oro font-manrope text-sm mt-6 hover:text-oro-light transition-colors">
-                View Dr. Ariel Merino's full profile →
+                View Dr. Ariel Merino&apos;s full profile →
               </Link>
             </div>
             <div className="grid grid-cols-2 gap-4">
@@ -244,6 +244,22 @@ export default function CosmeticDentistryPage() {
               titulo="What we do, on real patients"
               bajada="Every case has its own file with diagnosis, material and follow-up. No stock photography."
             />
+          </div>
+        </section>
+
+        <section className="py-20 px-6 md:px-12 text-center">
+          <div className="max-w-2xl mx-auto">
+            <span className="text-oro uppercase tracking-[0.4em] text-xs block mb-6">Get started</span>
+            <h2 className="text-4xl md:text-5xl font-light text-crema leading-tight mb-6">
+              The initial assessment{" "}
+              <span className="font-cormorant italic text-oro">is the first step</span>
+            </h2>
+            <p className="text-crema/60 text-base mb-10">
+              We analyse your case, explain the options and design the result digitally. No commitment.
+            </p>
+            <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-oro text-carbon px-8 py-4 rounded-full font-semibold text-base hover:bg-oro/90 transition-colors">
+              Ask on WhatsApp →
+            </a>
           </div>
         </section>
 

@@ -60,7 +60,7 @@ const faqSchema = {
 const COLS = [
   {
     titulo: "Veneers",
-    desc: "They redesign the visible surface: colour, shape, proportion and small details of position.",
+    desc: "They redesign the visible surface: colour, shape, proportion and small details of position. Ideal when you want to change the colour, shape, edges, size or visual symmetry of your smile. They deliver a fast, high-impact result when the dental base is already relatively well positioned.",
     puntos: ["Fast: an estimated 2 to 3 sessions", "Change colour and shape definitively", "Ideal for a single trip", "Do not correct the bite"],
   },
   {

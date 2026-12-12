@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import MencionLaNacion from "@/components/MencionLaNacion";
 import { hreflangFor } from "@/lib/i18n-routes";
 import Contacto from "@/components/Contacto";
 import CasosBanda from "@/components/CasosBanda";
@@ -98,10 +99,10 @@ export default function DoVeneersDamageTeethPage() {
                             Do veneers damage your teeth?
                         </h1>
                         <p className="text-crema/65 font-manrope text-lg font-light leading-relaxed">
-                            The honest answer is more nuanced than either side of the internet will tell you — and it starts with admitting that some preparation is usually needed.
+                            The honest answer is more nuanced than either side of the internet will tell you — and it starts with admitting that some preparation is usually needed. It is the question we hear most before someone decides, and it makes sense to ask it. Here we answer it straight, with the real clinical explanation: no marketing and no needless fears.
                         </p>
                         <p className="text-crema/30 font-manrope text-xs mt-8">
-                            By Dr. Ariel Merino · AM Estética Dental, Puerto Madero, Buenos Aires · <time dateTime="2026-07-29">Jul 29, 2026</time>
+                            By Dr. Ariel Merino · <MencionLaNacion lang="en" /> · AM Estética Dental, Puerto Madero, Buenos Aires · <time dateTime="2026-07-29">Jul 29, 2026</time>
                         </p>
                     </div>
                 </section>

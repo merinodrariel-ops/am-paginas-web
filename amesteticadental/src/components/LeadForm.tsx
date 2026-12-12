@@ -25,6 +25,7 @@ const FORM_COPY = {
     messagePh: "Contanos qué necesitás...",
     sending: "Enviando...",
     submit: "Enviar consulta",
+    consent: "Al enviar aceptás que te contactemos por email o WhatsApp.",
   },
   en: {
     received: "Received",
@@ -41,6 +42,7 @@ const FORM_COPY = {
     messagePh: "Tell us what you need...",
     sending: "Sending...",
     submit: "Send enquiry",
+    consent: "By submitting, you agree to be contacted by email or WhatsApp.",
   },
 } as const;
 
@@ -233,7 +235,7 @@ export default function LeadForm({ defaultTreatment, context, lang = "es" }: Pro
       </button>
 
       <p className="text-crema/40 text-xs text-center">
-        Al enviar aceptás que te contactemos por email o WhatsApp.
+        {c.consent}
       </p>
     </form>
   );

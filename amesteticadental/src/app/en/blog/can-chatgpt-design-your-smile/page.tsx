@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Contacto from "@/components/Contacto";
+import MencionLaNacion from "@/components/MencionLaNacion";
 import { hreflangFor } from "@/lib/i18n-routes";
 
 const CANONICAL = "https://www.amesteticadental.com/en/blog/can-chatgpt-design-your-smile";
@@ -126,6 +127,7 @@ export default function CanChatGptDesignYourSmilePage() {
                         </p>
                         <div className="flex items-center gap-6 text-crema/35 font-manrope text-xs">
                             <span>Dr. Ariel Merino</span>
+                            <MencionLaNacion lang="en" />
                             <span>·</span>
                             <span>Puerto Madero, Buenos Aires</span>
                             <span>·</span>
@@ -193,7 +195,7 @@ export default function CanChatGptDesignYourSmilePage() {
                                 The patient who arrives through AI comes in holding a phone. They uploaded a photograph of themselves and asked to see how they would look with whiter, straighter, more even teeth. And they have already seen the result. Not a celebrity&rsquo;s smile: <strong className="text-crema font-medium">their own, corrected</strong>.
                             </p>
                             <p className="text-crema/70 font-manrope text-base leading-relaxed">
-                                So the question is no longer &ldquo;what can be done?&rdquo; but &ldquo;can this be done?&rdquo; They also arrive speaking differently — proportion, symmetry, midline, brightness. Vocabulary that did not appear in a first consultation two years ago.
+                                So the question is no longer &ldquo;what can be done?&rdquo; but &ldquo;can this be done?&rdquo; They also arrive speaking differently — proportion, symmetry, midline, brightness. AI worked as a first round of aesthetic literacy.
                             </p>
                         </section>
 
@@ -283,7 +285,7 @@ export default function CanChatGptDesignYourSmilePage() {
                                 When the image is of a model, you know it is someone else. When it is of yourself, it becomes far harder to let go of. The answer is not to fight the technology: it is to treat it as a starting point rather than a promise.
                             </p>
                             <p className="text-crema/70 font-manrope text-base leading-relaxed">
-                                The clinic also has its own AI smile simulator, available at <Link href="/en/smile-simulator" className="text-oro hover:text-oro-light underline underline-offset-2">our smile simulator page</Link>. Like any simulation, it is a starting point for the conversation. The result is reviewed in a clinical consultation before any plan is made.
+                                The clinic also has its own AI smile simulator, available at <Link href="/en/smile-simulator" className="text-oro hover:text-oro-light underline underline-offset-2">our smile simulator page</Link>. It does what a generic assistant does, but within dental criteria and with the consultation on the other side to check it. Like any simulation, it is a starting point for the conversation. The result is reviewed in a clinical consultation before any plan is made.
                             </p>
                         </section>
 
@@ -342,6 +344,8 @@ export default function CanChatGptDesignYourSmilePage() {
                         <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">Keep reading</span>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {[
+                                { nombre: "AI smile simulator", desc: "Upload a photo and try an indicative simulation.", href: "/en/smile-simulator" },
+                                { nombre: "Porcelain veneers", desc: "Treatment, process and what to expect.", href: "/en/porcelain-veneers-buenos-aires" },
                                 { nombre: "Smile design", desc: "The full process, from first photograph to final ceramics.", href: "/en/smile-design-buenos-aires" },
                                 { nombre: "Do veneers damage your teeth?", desc: "The honest answer about enamel preparation.", href: "/en/blog/do-veneers-damage-your-teeth" },
                                 { nombre: "Natural smile vs. Hollywood", desc: "Why the most natural result is not the most perfect one.", href: "/blog/sonrisa-natural-vs-hollywood" },

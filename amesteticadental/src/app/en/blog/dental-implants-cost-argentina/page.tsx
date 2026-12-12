@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import MencionLaNacion from "@/components/MencionLaNacion";
 import { hreflangFor } from "@/lib/i18n-routes";
 import Image from "next/image";
 import Contacto from "@/components/Contacto";
@@ -138,7 +139,7 @@ export default function DentalImplantsCostArgentinaPage() {
                             The honest answer is a range, and the range only means something once you know what it covers. Here is what a finished tooth costs in {ANIO}, and what to check in any quote.
                         </p>
                         <p className="text-crema/30 font-manrope text-xs mt-8">
-                            By Dr. Ariel Merino · AM Estética Dental, Puerto Madero, Buenos Aires · <time dateTime="2026-09-21">Sep 21, 2026</time>
+                            By Dr. Ariel Merino · <MencionLaNacion lang="en" /> · AM Estética Dental, Puerto Madero, Buenos Aires · <time dateTime="2026-09-21">Sep 21, 2026</time>
                         </p>
                     </div>
                 </section>
@@ -155,13 +156,18 @@ export default function DentalImplantsCostArgentinaPage() {
                             />
                         </div>
                         <figcaption className="mt-3 text-xs leading-relaxed text-crema/45">
-                            A finished implant restoration has three parts. When you compare estimates, check that each component is included. Illustrative image.
+                            A finished implant restoration has three parts. When you compare estimates, check that each component is included. When one quote looks like half of another, something is almost always missing. Illustrative image.
                         </figcaption>
                     </figure>
                 </section>
 
                 <article className="px-6 md:px-12 pb-20">
                     <div className="max-w-3xl mx-auto space-y-12">
+                        <section>
+                            <p className="text-crema/72 font-manrope text-base leading-relaxed">&ldquo;How much is an implant?&rdquo; is the question we are asked most, and the hardest to answer with a single number. Not because there is anything to hide, but because different things fit under the word &ldquo;implant&rdquo;: sometimes the price includes the crown and sometimes not, sometimes a bone graft is needed and sometimes not. This guide explains what determines the price in the Argentine market, so you can read any quote with judgement.</p>
+                            <p className="text-crema/72 font-manrope text-base leading-relaxed">If you want the Neodent® and Straumann® values with the instalment simulator, see the <Link href="/en/dental-implants-cost-buenos-aires" className="text-oro hover:text-oro-light underline underline-offset-2">official dental implant investment page in Buenos Aires</Link>.</p>
+                        </section>
+
                         <section>
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-5 leading-snug">The figures</h2>
                             <p className="text-crema/72 font-manrope text-base leading-relaxed">There are two options and nothing else. The Neodent® implant starts at USD 1,500; the Straumann®, made in Switzerland, starts at USD 2,000. Either figure is the complete surgery — it already covers the extraction if the tooth is still there, the bone graft the site needs, and the membrane for the soft tissue when it is indicated.</p>
@@ -188,6 +194,11 @@ export default function DentalImplantsCostArgentinaPage() {
                         </section>
 
                         <section>
+                            <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-5 leading-snug">Planning and technology</h2>
+                            <p className="text-crema/72 font-manrope text-base leading-relaxed">A well-planned implant starts with a clinical diagnosis and the right studies for the case. When indicated, a CT scan allows the exact position to be planned in 3D before surgery, and it is requested separately from a diagnostic centre. That guided planning adds precision and predictability.</p>
+                        </section>
+
+                        <section>
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-5 leading-snug">Which implants we use</h2>
                             <p className="text-crema/72 font-manrope text-base leading-relaxed">We work with Straumann Group systems. Straumann is manufactured in Switzerland and is the most recognised implant brand in the world, with the longest track record and the strongest scientific backing. Neodent is a Brazilian brand the group acquired and now builds to its own standards, and it offers excellent value inside the premium range. In the occasional case where the exact size is not in stock, an equivalent-tier national implant is used — always discussed with you beforehand.</p>
                             <p className="text-crema/72 font-manrope text-base leading-relaxed">Straumann starts at USD 2,000 and Neodent at USD 1,500. Which one suits your case is decided at the assessment, not in a price list.</p>
@@ -203,10 +214,10 @@ export default function DentalImplantsCostArgentinaPage() {
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-6 leading-snug">The reference figures at a glance</h2>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {[
-                                    { v: "From USD 1,500", l: "Phase 1: implant placement (Neodent®). Straumann® starts at USD 2,000." },
-                                    { v: "From USD 1,500", l: "Phase 2: crown, placed 2 to 3 months after the implant has integrated." },
-                                    { v: "From USD 3,000", l: "Finished, chewing tooth in total, with Neodent®. Straumann® from USD 3,500." },
-                                    { v: "On assessment", l: "Full-arch rehabilitation (All-on-4 or All-on-6). Quoted only after a clinical assessment." },
+                                    { v: "From USD 1,500", l: "Phase 1: implant placement (Neodent®). Straumann® starts at USD 2,000. Complete surgery, including extraction, bone filling and membrane if the case needs them. Screw: permanent." },
+                                    { v: "From USD 1,500", l: "Phase 2: crown, placed 2 to 3 months after the implant has integrated. Biomimetic ceramic or zirconia. Crown: 15 to 20 years." },
+                                    { v: "From USD 3,000", l: "Finished, chewing tooth in total, with Neodent®. Straumann® from USD 3,500. Screw: permanent. Crown: 15 to 20 years. The range depends on the implant and the crown chosen." },
+                                    { v: "On assessment", l: "Full-arch rehabilitation (All-on-4 or All-on-6). Quoted only after a clinical assessment. A complete fixed arch on 4 or 6 implants, planned as one comprehensive case, not tooth by tooth." },
                                 ].map((c) => (
                                     <div key={c.v + c.l} className="border border-oro/15 rounded-xl p-5 bg-carbon-soft">
                                         <div className="text-oro font-manrope font-semibold text-lg mb-1 leading-tight">{c.v}</div>
@@ -219,6 +230,7 @@ export default function DentalImplantsCostArgentinaPage() {
                         <section>
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-5 leading-snug">The comparison that misleads</h2>
                             <p className="text-crema/72 font-manrope text-base leading-relaxed">Two implant quotes can look a world apart because they are not describing the same thing. A single implant is three parts: the titanium screw in the bone, the abutment that connects it, and the crown you see. A quote for the screw alone and a quote for all three parts are not comparable, even though both carry the word &ldquo;implant&rdquo;.</p>
+                            <p className="text-crema/72 font-manrope text-base leading-relaxed">Before you decide, ask what each one includes: it is very common for the cheaper one to be the screw alone, and once the abutment and the crown are added it ends up costing the same or more. An implant that does not include the crown is not a finished implant: it is a part without a tooth.</p>
                             <figure className="my-6">
                                 <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-oro/12 bg-carbon">
                                     <Image
@@ -230,7 +242,7 @@ export default function DentalImplantsCostArgentinaPage() {
                                     />
                                 </div>
                                 <figcaption className="mt-3 font-manrope text-xs leading-relaxed text-crema/35">
-                                    The screw, the abutment and the crown. Illustration.
+                                    The screw, the abutment and the crown. The screw alone is not a tooth: without the abutment and the crown there is nothing to chew with. Illustration.
                                 </figcaption>
                             </figure>
                             <p className="text-crema/72 font-manrope text-base leading-relaxed">When you compare, compare the finished result against the finished result: one tooth, in place and working, with every stage included.</p>
@@ -250,7 +262,7 @@ export default function DentalImplantsCostArgentinaPage() {
                             Want a figure for your specific case?
                         </h2>
                         <p className="text-crema/60 font-manrope text-sm mb-8 max-w-lg mx-auto">
-                            Send us photos and any recent X-rays, and we will come back with a preliminary assessment and an estimated investment before you plan anything.
+                            Send us photos and any recent X-rays, and we will come back with a preliminary assessment and an estimated investment before you plan anything. If you already have recent X-rays or studies you can bring them, but they are not required for the first visit. If your case needs a CT scan, it is prescribed separately before planning is completed.
                         </p>
                         <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-oro text-carbon px-8 py-4 rounded-full font-manrope font-semibold text-base hover:bg-oro-light transition-[color,background-color,border-color,opacity,box-shadow,transform,filter]">
                             Ask on WhatsApp →
@@ -265,6 +277,10 @@ export default function DentalImplantsCostArgentinaPage() {
                             {[
                                 { nombre: "Dental implants cost", desc: "The full breakdown by stage, and what each one includes.", href: "/en/dental-implants-cost-buenos-aires" },
                                 { nombre: "Dental tourism", desc: "How international patients plan the trip.", href: "/en/dental-tourism-argentina" },
+                                { nombre: "Dental implants in the front teeth (in Spanish)", desc: "Gum aesthetics, immediate temporary and zirconia abutments on visible teeth.", href: "/blog/implante-dental-sector-anterior-estetica-y-perfil-de-emergencia" },
+                                { nombre: "Dental implants in Buenos Aires", desc: "The treatment step by step, materials and 3D planning.", href: "/en/dental-implants-buenos-aires" },
+                                { nombre: "How much do veneers cost in Argentina?", desc: "The veneer price guide, with the same logic.", href: "/en/blog/veneers-cost-argentina" },
+                                { nombre: "Dentist in Puerto Madero (in Spanish)", desc: "Meet the clinic, Dr. Merino and how to get here.", href: "/dentista-puerto-madero" },
                             ].map((t) => (
                                 <Link key={t.href} href={t.href} className="border border-oro/15 rounded-2xl p-6 bg-carbon-soft hover:border-oro/35 transition-colors group">
                                     <h3 className="text-crema font-manrope font-medium text-sm mb-2 group-hover:text-oro transition-colors">{t.nombre}</h3>

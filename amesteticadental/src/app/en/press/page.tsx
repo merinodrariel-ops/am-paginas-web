@@ -96,6 +96,12 @@ export default function PressEnPage() {
                             <p className="text-crema/75 font-manrope text-base leading-relaxed">
                                 Dr. Ariel Merino is an Argentine cosmetic dentist who qualified at the Universidad Católica de La Plata in {ANIO_TITULO} and has spent those {ANIOS_TRAYECTORIA} years almost exclusively on high-complexity cosmetic dentistry. He is the founder and clinical director of AM Estética Dental in Puerto Madero, Buenos Aires — the only dental clinic in Argentina featured by Forbes Argentina. He specialises in porcelain veneers, digital smile design and aesthetic rehabilitation, has taught on international veneer programmes at the University of Pennsylvania School of Dental Medicine, and was chosen to design the smile of a Miss Universe. He speaks at industry congresses on artificial intelligence and digital planning applied to cosmetic dentistry.
                             </p>
+                            <p className="text-crema/75 font-manrope text-base leading-relaxed mt-4">
+                                With {ANIOS_TRAYECTORIA} years of experience dedicated almost exclusively to cosmetic dentistry, Dr. Ariel Merino has positioned himself as one of the leading references in digital smile design in South America. AM Estética Dental is a boutique clinic in the exclusive Puerto Madero district of Buenos Aires.
+                            </p>
+                            <p className="text-crema/75 font-manrope text-base leading-relaxed mt-4">
+                                A pioneer in adopting 100% digital protocols and 3D scanning technology, he focuses on naturalness, durability and preserving tooth structure through feldspathic porcelain veneers. His view of dentistry as a meeting point between health and art has led to recognition from prestigious publications such as Forbes Argentina, and brings him patients from across the continent seeking high-end dental tourism.
+                            </p>
                         </div>
                     </div>
                 </section>

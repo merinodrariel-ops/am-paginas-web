@@ -294,6 +294,7 @@ export default function DesignDeSorrisoPage() {
                             {[
                                 { label: "Facetas de porcelana", href: "/pt/facetas-de-porcelana-buenos-aires", desc: "Porcelana, resina e lentes ultrafinas." },
                                 { label: "Turismo odontológico na Argentina", href: "/pt/turismo-odontologico-buenos-aires", desc: "Faça o tratamento em uma única viagem a Buenos Aires." },
+                                { label: "Alinhadores invisíveis", href: "/alineadores-invisibles", desc: "Ortodontia sem braquetes visíveis (em espanhol)." },
                                 { label: "Mock-up dental na boca", href: "/blog/mock-up-dental-prueba-sonrisa-antes-de-carillas", desc: "Como testar seu design antes de tocar em um dente." },
                                 { label: "Gengivectomia estética", href: "/blog/gingivectomia-estetica-sonrisa-gingival-carillas", desc: "Nivelamento da gengiva e tempos reais de cicatrização." },
                                 { label: "Por que o sorriso perfeito é um erro", href: "/blog/la-sonrisa-perfecta-es-un-error", desc: "Critério clínico sobre naturalidade e assimetria controlada." },

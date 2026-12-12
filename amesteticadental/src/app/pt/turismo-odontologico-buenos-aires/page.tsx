@@ -323,7 +323,7 @@ export default function TurismoOdontologicoPage() {
                 <span className="font-cormorant italic text-oro">Dentista Estético</span>
               </h2>
               <p className="text-crema/70 font-manrope text-base leading-relaxed mb-6">
-                {ANIOS_TRAYECTORIA} anos de odontologia, dedicados quase exclusivamente à odontologia estética. A única clínica odontológica da Argentina destacada pela Forbes. Já atendeu pacientes dos Estados Unidos, Espanha, México, Colômbia e Chile.
+                {ANIOS_TRAYECTORIA} anos de odontologia, dedicados quase exclusivamente à odontologia estética. A única clínica odontológica da Argentina destacada pela Forbes. Já atendeu pacientes do México, da Colômbia, do Chile, da Espanha e da comunidade latino-americana dos Estados Unidos.
               </p>
               <p className="text-crema/70 font-manrope text-base leading-relaxed">
                 Cada caso é avaliado pessoalmente. O Dr. Merino não delega o design nem a colagem a terceiros — o paciente internacional trabalha diretamente com o especialista do início ao fim.

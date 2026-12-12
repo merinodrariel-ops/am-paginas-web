@@ -45,7 +45,7 @@ const faqItems = [
   {
     pregunta: "Quantas horas por dia preciso usar a moldeira?",
     respuesta:
-      "Duas a três horas, se você usar durante o dia. O dentista orienta se o uso noturno é adequado ao seu plano.",
+      "Duas a três horas, se você usar durante o dia. Na prática, quase todos os pacientes (99,9%) preferem simplesmente dormir com a moldeira, porque é mais simples e não interrompe a rotina.",
   },
   {
     pregunta: "Quanto tempo dura o resultado do clareamento?",
@@ -133,11 +133,22 @@ export default function PtClareamentoPage() {
               Clareamento caseiro<br />
               <span className="font-cormorant italic text-oro">no seu ritmo</span>
             </h1>
-            <p className="text-crema/68 text-lg md:text-xl font-light leading-relaxed mb-10 max-w-2xl">
-              Sem luzes e sem pressa na cadeira. Moldeiras personalizadas para as arcadas superior e inferior, gel de baixa concentração e 7 a 10 dias em casa, com acompanhamento do Dr. Ariel Merino em Puerto Madero.
+            <p className="text-crema/68 text-lg md:text-xl font-light leading-relaxed mb-4 max-w-2xl">
+              Sem luzes e sem pressa na cadeira. Moldeiras personalizadas para as arcadas superior e inferior, gel de baixa concentração e 7 a 10 dias em casa, com acompanhamento do Dr. Ariel Merino em Puerto Madero, Buenos Aires.
             </p>
+            <div className="flex items-center gap-4 mb-8 p-4 border border-oro/20 rounded-xl">
+              <div>
+                <p className="text-oro font-semibold text-2xl font-cormorant italic">7–10 dias</p>
+                <p className="text-crema/50 text-sm">de uso · resultado progressivo</p>
+              </div>
+              <div className="w-px h-12 bg-oro/20" />
+              <div>
+                <p className="text-oro font-semibold text-2xl font-cormorant italic">Sem dieta branca</p>
+                <p className="text-crema/50 text-sm">você continua comendo normalmente</p>
+              </div>
+            </div>
             <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-oro text-carbon px-8 py-4 rounded-full font-semibold text-base hover:bg-oro/90 transition-[color,background-color,border-color,opacity,box-shadow,transform,filter]">
-              Saiba sobre o clareamento →
+              Consultar o valor para o meu caso →
             </a>
             </div>
             <figure className="relative aspect-square overflow-hidden rounded-2xl border border-oro/15 bg-carbon/50">
@@ -160,10 +171,10 @@ export default function PtClareamentoPage() {
           <div className="max-w-4xl mx-auto">
             <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">Como funciona</span>
             <h2 className="text-3xl md:text-4xl font-manrope font-light text-crema leading-tight mb-6">
-              Por que em casa e não no consultório
+              Como funciona o <span className="font-cormorant italic text-oro">clareamento caseiro</span>
             </h2>
             <p className="text-crema/60 text-sm leading-relaxed mb-12 max-w-2xl">
-              Não oferecemos nem recomendamos o clareamento em consultório (LED ou laser, em uma única sessão): a alta concentração do gel aumenta o risco de sensibilidade, dano ao esmalte e irritação gengival. Nosso método funciona como uma limpeza feita 24 horas por dia durante 7 a 10 dias, em vez de uma faxina de 20 minutos.
+              Não oferecemos nem recomendamos o clareamento em consultório (LED ou laser, em uma única sessão): a alta concentração do gel aumenta o risco de sensibilidade, dano ao esmalte e irritação gengival. Usamos o método caseiro: funciona como uma limpeza feita 24 horas por dia durante 7 a 10 dias, em vez de uma faxina de 20 minutos.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
               {TIPOS.map((t) => (
@@ -195,6 +206,10 @@ export default function PtClareamentoPage() {
               </div>
             </div>
             <p className="text-crema/30 text-xs mb-8">Moldeira e seringas com gel à base de peróxido de carbamida de 10 a 16%. Ilustração.</p>
+            <h2 className="text-2xl font-light text-crema mb-4">
+              Quanto custa o <span className="font-cormorant italic text-oro">clareamento dental caseiro?</span>
+            </h2>
+            <p className="text-crema/55 text-sm mb-10 max-w-xl">O investimento inclui o escaneamento, as duas moldeiras sob medida (superior e inferior) e as seringas de gel para os 7 a 10 dias de tratamento. O investimento exato é definido na consulta, conforme o diagnóstico.</p>
             <div className="border border-oro/15 rounded-2xl p-8 max-w-md bg-carbon">
               <p className="text-oro text-[9px] uppercase tracking-widest mb-2">Clareamento caseiro</p>
               <p className="text-crema/70 text-sm leading-relaxed mb-4">Escaneamento + moldeiras personalizadas para as arcadas superior e inferior + kit de seringas com gel para 7 a 10 dias · controle incluído.</p>
@@ -239,6 +254,15 @@ export default function PtClareamentoPage() {
               </Link>
             </div>
           </div>
+        </section>
+
+        <section className="px-6 py-16 text-center border-t border-oro/10">
+          <h2 className="font-light text-3xl text-crema mb-4">Moldeiras sob medida. Você escolhe quando usá-las.</h2>
+          <p className="text-crema/50 text-base mb-8 max-w-sm mx-auto">Fale conosco pelo WhatsApp e marcamos o seu horário em Puerto Madero para o escaneamento.</p>
+          <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-oro text-carbon px-10 py-5 rounded-full font-semibold text-lg hover:bg-oro/90 transition-[color,background-color,border-color,opacity,box-shadow,transform,filter]">
+            Agende o seu clareamento caseiro →
+          </a>
+          <p className="text-crema/25 text-xs mt-4">Camila O&apos;Gorman 412, Puerto Madero · Buenos Aires</p>
         </section>
 
         <section className="py-16 px-6 md:px-12 bg-carbon-soft border-t border-oro/10">

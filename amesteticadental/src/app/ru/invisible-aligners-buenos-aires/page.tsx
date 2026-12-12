@@ -124,8 +124,9 @@ const STEPS = [
   { n: "01", t: "Первичная консультация", d: "Клинический анализ и рентгеновские снимки. Мы определяем, являются ли элайнеры лучшим вариантом для вашего случая." },
   { n: "02", t: "3D-сканирование", d: "Делаем цифровой скан зубов. Никаких гипсовых слепков, никакого дискомфорта." },
   { n: "03", t: "Цифровой план", d: "Мы проектируем каждое движение и показываем ожидаемый результат. Вы утверждаете его до начала изготовления." },
-  { n: "04", t: "Лечение", d: "Вы носите элайнеры 22 часа в сутки и меняете их по плану, с периодическими осмотрами." },
-  { n: "05", t: "Ретенция", d: "Когда движение завершено, мы планируем ретенцию, чтобы результат оставался стабильным во времени." },
+  { n: "04", t: "Изготовление", d: "После вашего одобрения изготавливают все элайнеры по плану. Первый набор вы получаете на следующем приёме." },
+  { n: "05", t: "Наблюдение", d: "Периодические осмотры, чтобы проверить прогресс и выдать следующие наборы. Всё по цифровому плану." },
+  { n: "06", t: "Финальный результат", d: "По завершении плана мы оцениваем результат и определяем ретенцию, чтобы сохранить его со временем." },
 ];
 
 export default function RuInvisibleAlignersPage() {
@@ -267,8 +268,8 @@ export default function RuInvisibleAlignersPage() {
           <div className="max-w-4xl mx-auto">
             <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">Почему элайнеры</span>
             <h2 className="text-3xl md:text-4xl font-manrope font-light text-crema leading-tight mb-14">
-              Перемещать зубы{" "}
-              <span className="font-cormorant italic text-oro">так, что никто не заметит</span>
+              Незаметная ортодонтия{" "}
+              <span className="font-cormorant italic text-oro">без компромиссов</span>
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {WHY.map((w) => (
@@ -370,6 +371,8 @@ export default function RuInvisibleAlignersPage() {
             <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-8 text-center">Вас может заинтересовать</span>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
+                { nombre: "AM Aligners", desc: "Наша система прозрачных элайнеров с клиническим подходом и наблюдением на месте.", href: "/ru/invisible-aligners-buenos-aires" },
+                { nombre: "3D-элайнеры с памятью формы", desc: "Как прямая 3D-печать обеспечивает постоянное усилие и уменьшает число аттачей (на испанском).", href: "/blog/alineadores-con-memoria-de-forma" },
                 { nombre: "Керамические виниры", desc: "Когда задача — изменить форму и цвет, а не положение.", href: "/ru/porcelain-veneers-buenos-aires" },
                 { nombre: "Дизайн улыбки", desc: "Как мы планируем весь результат до начала.", href: "/ru/smile-design-buenos-aires" },
                 { nombre: "До и после", desc: "Реальные задокументированные случаи, включая комбинированное лечение.", href: "/casos-antes-y-despues" },

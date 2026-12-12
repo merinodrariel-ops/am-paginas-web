@@ -135,6 +135,12 @@ export default function UltraThinVeneersPage() {
               >
                 Traveling from abroad? →
               </Link>
+              <Link
+                href="/en/porcelain-veneers-buenos-aires"
+                className="inline-flex items-center gap-2 text-crema/55 font-manrope text-sm hover:text-crema transition-colors pt-3 sm:pt-4"
+              >
+                ← See porcelain veneers
+              </Link>
             </div>
             <DatosLentes lang="en" />
           </div>

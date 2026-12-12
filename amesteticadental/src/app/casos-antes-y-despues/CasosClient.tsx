@@ -19,6 +19,25 @@ const FILTROS_EN: Record<string, string> = {
     "Rehabilitación": "Full Rehab",
 };
 
+// Los casos en inglés llegan con las categorías ya traducidas: sin este puente,
+// los filtros en español no encuentran nada y desaparecen de /en/before-after.
+const CATEGORIAS_EN: Partial<Record<Categoria, string[]>> = {
+    "Diseño de sonrisa": ["Smile design"],
+    "Carillas de porcelana": ["Porcelain veneers"],
+    "Lentes de contacto dental": ["Ultra-thin veneers"],
+    "Bruxismo": ["Bruxism"],
+    "Alineadores": ["Aligners"],
+    "Implantes": ["Implants"],
+    "Agenesia": ["Agenesis"],
+    "Gingivectomía láser": ["Gum contouring", "Laser gingivectomy"],
+    "Rehabilitación oral": ["Full rehabilitation", "Oral rehabilitation"],
+};
+
+function tieneCategoria(caso: Caso, categoria: Categoria): boolean {
+    const nombres: string[] = [categoria, ...(CATEGORIAS_EN[categoria] ?? [])];
+    return (caso.categorias as string[]).some((c) => nombres.includes(c));
+}
+
 const UI = {
     es: {
         eyebrow: "Antes y después reales",
@@ -36,7 +55,7 @@ const UI = {
         eyebrow: "Real before & afters",
         h1a: "Documented",
         h1b: "clinical cases.",
-        lead: "Every before & after in this gallery is a real, documented case: diagnosis, technique, timeline, photos and follow-up. No stock images, no filters.",
+        lead: "The before & after gallery is organised by real case: diagnosis, technique, duration, photos and follow-up. No stock images, no filters.",
         empty: "No published cases in this category yet.",
         featured: "Featured",
         viewCase: "View full case",
@@ -68,7 +87,7 @@ export default function CasosClient({ todos, fijos = [], lang = "es" }: { todos:
 
     const casos = filtro === "Todos"
         ? todos
-        : todos.filter((c) => c.categorias.includes(filtro as Categoria));
+        : todos.filter((c) => tieneCategoria(c, filtro));
 
     return (
         <main className="bg-carbon min-h-screen pt-32 pb-32 px-4 font-manrope">
@@ -93,7 +112,7 @@ export default function CasosClient({ todos, fijos = [], lang = "es" }: { todos:
                     {FILTROS.map((f) => {
                         const count = f.value === "Todos"
                             ? todos.length
-                            : todos.filter((c) => c.categorias.includes(f.value as Categoria)).length;
+                            : todos.filter((c) => tieneCategoria(c, f.value as Categoria)).length;
                         if (count === 0 && f.value !== "Todos") return null;
                         const active = filtro === f.value;
                         return (

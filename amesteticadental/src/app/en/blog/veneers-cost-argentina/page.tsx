@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
+import MencionLaNacion from "@/components/MencionLaNacion";
 import { hreflangFor } from "@/lib/i18n-routes";
 import Contacto from "@/components/Contacto";
 import CasosBanda from "@/components/CasosBanda";
@@ -162,10 +163,10 @@ export default function VeneersCostArgentinaPage() {
                             How much do veneers cost in Argentina?
                         </h1>
                         <p className="text-crema/65 font-manrope text-lg font-light leading-relaxed">
-                            Real figures in USD for {ANIO}, what actually moves the number, and an honest note on why patients fly here.
+                            Real figures in USD for {ANIO}, what actually moves the number, and an honest note on why patients fly here. Why one veneer can cost three times another, and how to read a quote so you know what you are actually buying.
                         </p>
                         <p className="text-crema/30 font-manrope text-xs mt-8">
-                            By Dr. Ariel Merino · AM Estética Dental, Puerto Madero, Buenos Aires · <time dateTime="2026-07-29">Jul 29, 2026</time>
+                            By Dr. Ariel Merino · <MencionLaNacion lang="en" /> · AM Estética Dental, Puerto Madero, Buenos Aires · <time dateTime="2026-07-29">Jul 29, 2026</time>
                         </p>
                     </div>
                 </section>
@@ -320,6 +321,10 @@ export default function VeneersCostArgentinaPage() {
                                 { nombre: "Dental tourism", desc: "How to complete treatment in a single trip.", href: "/en/dental-tourism-argentina" },
                                 { nombre: "How long do porcelain veneers last?", desc: "10 to 20 years with the right care.", href: "/en/blog/how-long-do-porcelain-veneers-last" },
                                 { nombre: "Dental implants cost in Argentina", desc: "The implant price guide, with the same logic.", href: "/en/blog/dental-implants-cost-argentina" },
+                                { nombre: "Dental mock-up: try it in your mouth first (in Spanish)", desc: "How you approve your smile before any preparation starts.", href: "/blog/mock-up-dental-prueba-sonrisa-antes-de-carillas" },
+                                { nombre: "Porcelain veneers and bruxism (in Spanish)", desc: "How they cope with clenching, and the role of a rigid night guard.", href: "/blog/carillas-de-porcelana-con-bruxismo-mitos-y-cuidados" },
+                                { nombre: "Porcelain vs composite veneers", desc: "Real differences in material, aesthetics and durability.", href: "/en/porcelain-vs-composite-veneers" },
+                                { nombre: "Real case: composite veneers and smile design (in Spanish)", desc: "10 composite veneers and laser gingivectomy in a young patient.", href: "/casos/carillas-resina-diseno-sonrisa-gingivectomia-laser" },
                             ].map((t) => (
                                 <Link key={t.href} href={t.href} className="border border-oro/15 rounded-2xl p-6 bg-carbon-soft hover:border-oro/35 transition-colors group">
                                     <h3 className="text-crema font-manrope font-medium text-sm mb-2 group-hover:text-oro transition-colors">{t.nombre}</h3>

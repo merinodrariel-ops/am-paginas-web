@@ -45,7 +45,7 @@ const faqItems = [
   {
     pregunta: "Сколько часов в день нужно носить капу?",
     respuesta:
-      "Два–три часа, если вы используете её днём. Врач подскажет, подходит ли ночное использование капы в вашем случае.",
+      "Два–три часа, если вы используете её днём. На практике почти все пациенты (99,9%) предпочитают просто спать в капе: так проще и не нарушается привычный распорядок.",
   },
   {
     pregunta: "Сколько длится результат отбеливания?",
@@ -133,11 +133,22 @@ export default function RuTeethWhiteningPage() {
               Домашнее отбеливание<br />
               <span className="font-cormorant italic text-oro">в вашем ритме</span>
             </h1>
-            <p className="text-crema/68 text-lg md:text-xl font-light leading-relaxed mb-10 max-w-2xl">
-              Без ламп и без спешки в кресле. Индивидуальные капы для верхней и нижней челюсти, гель низкой концентрации, 7–10 дней дома — под наблюдением Dr. Ariel Merino в Пуэрто-Мадеро.
+            <p className="text-crema/68 text-lg md:text-xl font-light leading-relaxed mb-4 max-w-2xl">
+              Без ламп и без спешки в кресле. Индивидуальные капы для верхней и нижней челюсти, гель низкой концентрации, 7–10 дней дома — под наблюдением Dr. Ariel Merino в Пуэрто-Мадеро, Буэнос-Айрес.
             </p>
+            <div className="flex items-center gap-4 mb-8 p-4 border border-oro/20 rounded-xl">
+              <div>
+                <p className="text-oro font-semibold text-2xl font-cormorant italic">7–10 дней</p>
+                <p className="text-crema/50 text-sm">применения · постепенный результат</p>
+              </div>
+              <div className="w-px h-12 bg-oro/20" />
+              <div>
+                <p className="text-oro font-semibold text-2xl font-cormorant italic">Без «белой диеты»</p>
+                <p className="text-crema/50 text-sm">вы едите как обычно</p>
+              </div>
+            </div>
             <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-oro text-carbon px-8 py-4 rounded-full font-semibold text-base hover:bg-oro/90 transition-[color,background-color,border-color,opacity,box-shadow,transform,filter]">
-              Узнать об отбеливании →
+              Узнать стоимость для моего случая →
             </a>
             </div>
             <figure className="relative aspect-square overflow-hidden rounded-2xl border border-oro/15 bg-carbon/50">
@@ -160,10 +171,10 @@ export default function RuTeethWhiteningPage() {
           <div className="max-w-4xl mx-auto">
             <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">Как это работает</span>
             <h2 className="text-3xl md:text-4xl font-manrope font-light text-crema leading-tight mb-6">
-              Почему дома, а не в клинике
+              Как работает <span className="font-cormorant italic text-oro">домашнее отбеливание</span>
             </h2>
             <p className="text-crema/60 text-sm leading-relaxed mb-12 max-w-2xl">
-              Мы не предлагаем отбеливание в кресле (LED или лазер, за одну сессию) — и не рекомендуем его: высокая концентрация геля повышает риск чувствительности, повреждения эмали и раздражения дёсен. Наш метод — это как если бы кто-то убирал ваш дом 24 часа в сутки в течение 7–10 дней, вместо 20-минутной уборки.
+              Мы не предлагаем отбеливание в кресле (LED или лазер, за одну сессию) — и не рекомендуем его: высокая концентрация геля повышает риск чувствительности, повреждения эмали и раздражения дёсен. Мы используем домашний метод: это как если бы кто-то убирал ваш дом 24 часа в сутки в течение 7–10 дней, вместо 20-минутной уборки.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
               {TIPOS.map((t) => (
@@ -195,6 +206,10 @@ export default function RuTeethWhiteningPage() {
               </div>
             </div>
             <p className="text-crema/30 text-xs mb-8">Капа и шприцы с гелем на основе карбамид пероксида 10–16%. Иллюстрация.</p>
+            <h2 className="text-2xl font-light text-crema mb-4">
+              Сколько стоит <span className="font-cormorant italic text-oro">домашнее отбеливание зубов?</span>
+            </h2>
+            <p className="text-crema/55 text-sm mb-10 max-w-xl">В стоимость входят сканирование, две индивидуальные капы (для верхней и нижней челюсти) и шприцы с гелем на 7–10 дней лечения. Точная стоимость определяется на консультации, по результатам диагностики.</p>
             <div className="border border-oro/15 rounded-2xl p-8 max-w-md bg-carbon">
               <p className="text-oro text-[9px] uppercase tracking-widest mb-2">Домашнее отбеливание</p>
               <p className="text-crema/70 text-sm leading-relaxed mb-4">Сканирование + индивидуальные капы для верхней и нижней челюсти + набор шприцов с гелем на 7–10 дней · контрольный осмотр включён.</p>
@@ -239,6 +254,15 @@ export default function RuTeethWhiteningPage() {
               </Link>
             </div>
           </div>
+        </section>
+
+        <section className="px-6 py-16 text-center border-t border-oro/10">
+          <h2 className="font-light text-3xl text-crema mb-4">Индивидуальные капы. Вы сами выбираете, когда их носить.</h2>
+          <p className="text-crema/50 text-base mb-8 max-w-sm mx-auto">Напишите нам в WhatsApp, и мы назначим вам визит в Пуэрто-Мадеро для сканирования.</p>
+          <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-oro text-carbon px-10 py-5 rounded-full font-semibold text-lg hover:bg-oro/90 transition-[color,background-color,border-color,opacity,box-shadow,transform,filter]">
+            Записаться на домашнее отбеливание →
+          </a>
+          <p className="text-crema/25 text-xs mt-4">Camila O&apos;Gorman 412, Puerto Madero · Buenos Aires</p>
         </section>
 
         <section className="py-16 px-6 md:px-12 bg-carbon-soft border-t border-oro/10">

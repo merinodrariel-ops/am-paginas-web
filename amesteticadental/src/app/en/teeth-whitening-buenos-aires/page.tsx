@@ -45,7 +45,7 @@ const faqItems = [
   {
     pregunta: "How many hours a day do I wear the tray?",
     respuesta:
-      "Two to three hours if you use it during the day. Your dentist will tell you whether overnight use fits the plan for your case.",
+      "Two to three hours if you use it during the day. In practice, almost all patients (99.9%) simply prefer to sleep with the tray in, because it is easier and does not interrupt their routine.",
   },
   {
     pregunta: "How long does the result last?",
@@ -133,11 +133,22 @@ export default function TeethWhiteningPage() {
               At-Home Whitening<br />
               <span className="font-cormorant italic text-oro">at your own pace</span>
             </h1>
-            <p className="text-crema/68 text-lg md:text-xl font-light leading-relaxed mb-10 max-w-2xl">
-              No lights, no rushed chairside session. Custom trays for your upper and lower arch, low-concentration gel, 7 to 10 days at home — supervised by Dr. Ariel Merino in Puerto Madero.
+            <p className="text-crema/68 text-lg md:text-xl font-light leading-relaxed mb-4 max-w-2xl">
+              No lights, no rushed chairside session. Custom trays for your upper and lower arch, low-concentration gel, 7 to 10 days at home — supervised by Dr. Ariel Merino in Puerto Madero, Buenos Aires.
             </p>
+            <div className="flex items-center gap-4 mb-8 p-4 border border-oro/20 rounded-xl">
+              <div>
+                <p className="text-oro font-semibold text-2xl font-cormorant italic">7–10 days</p>
+                <p className="text-crema/50 text-sm">of use · gradual result</p>
+              </div>
+              <div className="w-px h-12 bg-oro/20" />
+              <div>
+                <p className="text-oro font-semibold text-2xl font-cormorant italic">No white-food diet</p>
+                <p className="text-crema/50 text-sm">you keep eating normally</p>
+              </div>
+            </div>
             <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-oro text-carbon px-8 py-4 rounded-full font-semibold text-base hover:bg-oro/90 transition-[color,background-color,border-color,opacity,box-shadow,transform,filter]">
-              Ask about whitening →
+              Ask about pricing for my case →
             </a>
             </div>
             <figure className="relative aspect-square overflow-hidden rounded-2xl border border-oro/15 bg-carbon/50">
@@ -160,10 +171,10 @@ export default function TeethWhiteningPage() {
           <div className="max-w-4xl mx-auto">
             <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">How it works</span>
             <h2 className="text-3xl md:text-4xl font-manrope font-light text-crema leading-tight mb-6">
-              Why <span className="font-cormorant italic text-oro">at-home, not in-office</span>
+              How <span className="font-cormorant italic text-oro">at-home whitening</span> works
             </h2>
             <p className="text-crema/60 text-sm leading-relaxed mb-12 max-w-2xl">
-              We do not offer in-office whitening (LED or laser, done in one session) — we do not recommend it: the high gel concentration raises the risk of sensitivity, enamel damage and gum irritation. Our method is like having someone clean your house 24/7 for 7 to 10 days, instead of a 20-minute clean.
+              We do not offer in-office whitening (LED or laser, done in one session) — we do not recommend it: the high gel concentration raises the risk of sensitivity, enamel damage and gum irritation. We use the at-home method: it is like having someone clean your house 24/7 for 7 to 10 days, instead of a 20-minute clean.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
               {TIPOS.map((t) => (
@@ -195,6 +206,10 @@ export default function TeethWhiteningPage() {
               </div>
             </div>
             <p className="text-crema/30 text-xs mb-8">Tray and gel syringes of 10–16% carbamide peroxide. Reference illustration.</p>
+            <h2 className="text-2xl font-light text-crema mb-4">
+              How much does <span className="font-cormorant italic text-oro">at-home teeth whitening cost?</span>
+            </h2>
+            <p className="text-crema/55 text-sm mb-10 max-w-xl">The investment includes the scan, the two custom trays (upper and lower) and the gel syringes for the 7 to 10 days of treatment. The exact investment is defined at the consultation, based on the diagnosis.</p>
             <div className="border border-oro/15 rounded-2xl p-8 max-w-md bg-carbon">
               <p className="text-oro text-[9px] uppercase tracking-widest mb-2">At-home whitening</p>
               <p className="text-crema/70 text-sm leading-relaxed mb-4">Scan + custom upper and lower trays + gel syringe kit for 7 to 10 days · follow-up check included.</p>
@@ -239,6 +254,15 @@ export default function TeethWhiteningPage() {
               </Link>
             </div>
           </div>
+        </section>
+
+        <section className="px-6 py-16 text-center border-t border-oro/10">
+          <h2 className="font-light text-3xl text-crema mb-4">Custom trays. You choose when to use them.</h2>
+          <p className="text-crema/50 text-base mb-8 max-w-sm mx-auto">Message us on WhatsApp and we will arrange your appointment in Puerto Madero for the scan.</p>
+          <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-oro text-carbon px-10 py-5 rounded-full font-semibold text-lg hover:bg-oro/90 transition-[color,background-color,border-color,opacity,box-shadow,transform,filter]">
+            Book your at-home whitening →
+          </a>
+          <p className="text-crema/25 text-xs mt-4">Camila O&apos;Gorman 412, Puerto Madero · Buenos Aires</p>
         </section>
 
         <section className="py-16 px-6 md:px-12 bg-carbon-soft border-t border-oro/10">

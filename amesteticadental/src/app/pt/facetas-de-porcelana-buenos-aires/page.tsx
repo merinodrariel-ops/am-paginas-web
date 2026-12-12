@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const faqItems = [
     {
         pregunta: "Qual é o investimento em facetas de porcelana em Buenos Aires?",
-        respuesta: "O investimento depende do material (porcelana ou resina), do número de dentes e da condição inicial da sua dentição. Na AM Estética Dental trabalhamos em USD e oferecemos financiamento próprio. A avaliação inicial define o orçamento exato do seu caso. O que a maioria dos pacientes valoriza é a rapidez: nosso laboratório próprio permite concluir o caso em um prazo estimado de 2 a 3 sessões.",
+        respuesta: "O investimento depende do material (porcelana ou resina), do número de dentes e da condição inicial da sua dentição. Na AM Estética Dental trabalhamos em USD e oferecemos financiamento próprio a 18% ao ano. A avaliação inicial define o orçamento exato do seu caso. O que a maioria dos pacientes valoriza é a rapidez: nosso laboratório próprio permite concluir o caso em um prazo estimado de 2 a 3 sessões.",
     },
     {
         pregunta: "As facetas desgastam ou danificam os dentes?",
@@ -121,7 +121,7 @@ export default function FacetasDePorcelanaPage() {
                             <span className="font-cormorant italic text-oro">em Buenos Aires</span>
                         </h1>
                         <p className="text-crema/68 font-manrope text-lg md:text-xl font-light leading-relaxed max-w-2xl mb-10">
-                            Facetas de porcelana, de resina e lentes ultrafinas de contato. Mudamos a cor, o formato e a simetria do seu sorriso com técnicas minimamente invasivas — e o nosso laboratório próprio garante resultados naturais em um prazo estimado de 2 a 3 sessões, não em meses.
+                            Uma faceta dental é uma lâmina fina de porcelana ou resina colada na face visível do dente para corrigir sua cor, forma ou tamanho. As de porcelana duram de 10 a 20 anos; as de resina, de 5 a 7. Na AM Estética Dental nós as fabricamos em nosso laboratório próprio, dentro da clínica de Puerto Madero: por isso um caso é concluído em 2 a 3 sessões e não em meses.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 items-start">
                             <a

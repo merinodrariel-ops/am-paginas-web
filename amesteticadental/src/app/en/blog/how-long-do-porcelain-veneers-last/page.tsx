@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import MencionLaNacion from "@/components/MencionLaNacion";
 import { hreflangFor } from "@/lib/i18n-routes";
 import Contacto from "@/components/Contacto";
 import CasosBanda from "@/components/CasosBanda";
@@ -129,10 +130,10 @@ export default function HowLongVeneersLastPage() {
                             How long do porcelain veneers last?
                         </h1>
                         <p className="text-crema/65 font-manrope text-lg font-light leading-relaxed">
-                            Ten to twenty years with the right care — but the range depends on three things most patients are never told about.
+                            Ten to twenty years with the right care — but the range depends on three things most patients are never told about. It depends on the material, on how they were placed and on a few habits you can control. Here we explain it all.
                         </p>
                         <p className="text-crema/30 font-manrope text-xs mt-8">
-                            By Dr. Ariel Merino · AM Estética Dental, Puerto Madero, Buenos Aires · <time dateTime="2026-07-29">Jul 29, 2026</time>
+                            By Dr. Ariel Merino · <MencionLaNacion lang="en" /> · AM Estética Dental, Puerto Madero, Buenos Aires · <time dateTime="2026-07-29">Jul 29, 2026</time>
                         </p>
                     </div>
                 </section>
@@ -283,6 +284,7 @@ export default function HowLongVeneersLastPage() {
                                 { nombre: "Porcelain vs composite", desc: "Durability, naturalness and investment compared.", href: "/en/porcelain-vs-composite-veneers" },
                                 { nombre: "Disilicate vs feldspathic porcelain", desc: "The material is what defines the lifespan.", href: "/blog/carillas-disilicato-vs-porcelana-feldespatica" },
                                 { nombre: "How many sessions do veneers take?", desc: "The appointment plan, step by step.", href: "/blog/cuantas-sesiones-se-necesitan-para-las-carillas" },
+                                { nombre: "Dyson electric toothbrush: a dentist's view (in Spanish)", desc: "How to look after veneers day to day.", href: "/blog/cepillo-electrico-dyson-opinion-odontologo" },
                             ].map((t) => (
                                 <Link key={t.href} href={t.href} className="border border-oro/15 rounded-2xl p-6 bg-carbon-soft hover:border-oro/35 transition-colors group">
                                     <h3 className="text-crema font-manrope font-medium text-sm mb-2 group-hover:text-oro transition-colors">{t.nombre}</h3>

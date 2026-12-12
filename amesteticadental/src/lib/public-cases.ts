@@ -109,6 +109,8 @@ function stripBrandSuffix(text: string | undefined | null): string | undefined {
 
 function stripPricing(text: string | undefined | null): string | undefined {
   if (!text) return text ?? undefined;
+  // Algunas traducciones se guardaron con el salto de línea escrito como "\n".
+  text = text.replace(/\\n/g, "\n");
   if (!MONEY_RE.test(text)) return text;
 
   const cleaned = text

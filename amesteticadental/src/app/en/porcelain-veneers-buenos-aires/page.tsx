@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const faqItems = [
     {
         pregunta: "What is the investment for porcelain veneers in Buenos Aires?",
-        respuesta: "The investment depends on the material (porcelain or composite), the number of teeth and the starting condition of your dentition. At AM Estética Dental we work in USD and offer in-house financing. The initial assessment defines the exact quote for your case. What most patients value is the timing: our own laboratory lets us complete the case in an estimated 2 to 3 sessions.",
+        respuesta: "The investment depends on the material (porcelain or composite), the number of teeth and the starting condition of your dentition. At AM Estética Dental we work in USD and offer in-house financing at 18% per year. The initial assessment defines the exact quote for your case. What most patients value is the timing: our own laboratory lets us complete the case in an estimated 2 to 3 sessions.",
     },
     {
         pregunta: "Do veneers damage or wear down your teeth?",
@@ -121,7 +121,7 @@ export default function PorcelainVeneersPage() {
                             <span className="font-cormorant italic text-oro">in Buenos Aires</span>
                         </h1>
                         <p className="text-crema/68 font-manrope text-lg md:text-xl font-light leading-relaxed max-w-2xl mb-10">
-                            Porcelain, composite and ultra-thin contact-lens veneers. We change the color, shape and symmetry of your smile with minimally invasive techniques — and our own in-house lab means natural results in an estimated 2 to 3 sessions, not months.
+                            A dental veneer is a thin sheet of porcelain or composite resin bonded to the visible face of the tooth to correct its color, shape or size. Porcelain veneers last 10 to 20 years; composite ones, 5 to 7. At AM Estética Dental we make them in our own laboratory, inside the Puerto Madero clinic: that is why a case is completed in 2 to 3 sessions and not in months.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 items-start">
                             <a
@@ -161,7 +161,7 @@ export default function PorcelainVeneersPage() {
                 <section className="py-24 px-6 md:px-12 bg-carbon-soft border-y border-oro/10">
                     <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
                         <div>
-                            <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">Who they're for</span>
+                            <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">Who they&apos;re for</span>
                             <h2 className="text-3xl md:text-4xl font-manrope font-light text-crema leading-tight mb-6">
                                 Veneers for those who want{" "}
                                 <span className="font-cormorant italic text-oro">a definitive change</span>

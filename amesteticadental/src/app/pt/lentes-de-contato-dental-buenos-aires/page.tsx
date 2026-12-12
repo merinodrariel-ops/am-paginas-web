@@ -135,6 +135,12 @@ export default function LentesDeContatoPage() {
               >
                 Vem de outro país? →
               </Link>
+              <Link
+                href="/pt/facetas-de-porcelana-buenos-aires"
+                className="inline-flex items-center gap-2 text-crema/55 font-manrope text-sm hover:text-crema transition-colors pt-3 sm:pt-4"
+              >
+                ← Ver facetas de porcelana
+              </Link>
             </div>
             <DatosLentes lang="pt" />
           </div>

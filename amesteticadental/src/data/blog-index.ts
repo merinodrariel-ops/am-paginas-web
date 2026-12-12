@@ -314,7 +314,7 @@ export const ARTICLE_COPY_EN: Record<string, ArticleCopy> = {
     },
     "como-blanquear-los-dientes-sin-danar-el-esmalte": {
         titulo: "How to protect your enamel when whitening your teeth",
-        descripcion: "How at-home whitening with custom trays works, why we use it and how to look after your enamel during treatment.",
+        descripcion: "How at-home whitening with custom trays works, why we do not recommend in-office whitening and how to look after your enamel during treatment.",
         categoria: "Whitening",
         alt: "Darkened tooth after root canal treatment restored with a veneer",
     },

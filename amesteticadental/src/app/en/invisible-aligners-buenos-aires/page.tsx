@@ -124,8 +124,9 @@ const STEPS = [
   { n: "01", t: "Initial assessment", d: "Clinical analysis and X-rays. We determine whether aligners are the best option for your case." },
   { n: "02", t: "3D scanning", d: "We take a digital scan of your teeth. No plaster moulds, no discomfort." },
   { n: "03", t: "Digital plan", d: "We design every movement and show you the expected result. You approve it before manufacturing begins." },
-  { n: "04", t: "Treatment", d: "You wear the aligners 22 hours a day and change them according to plan, with periodic check-ups." },
-  { n: "05", t: "Retention", d: "Once the movement is complete, we plan retention so the result stays stable over time." },
+  { n: "04", t: "Manufacturing", d: "With your approval, all the aligners in the plan are manufactured. You receive the first set at the next session." },
+  { n: "05", t: "Follow-up", d: "Periodic check-ups to verify progress and give you the next sets. Everything based on the digital plan." },
+  { n: "06", t: "Final result", d: "When the plan is complete, we evaluate the result and define the retention to maintain it over time." },
 ];
 
 export default function InvisibleAlignersPage() {
@@ -267,8 +268,8 @@ export default function InvisibleAlignersPage() {
           <div className="max-w-4xl mx-auto">
             <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">Why aligners</span>
             <h2 className="text-3xl md:text-4xl font-manrope font-light text-crema leading-tight mb-14">
-              Moving teeth{" "}
-              <span className="font-cormorant italic text-oro">without anyone noticing</span>
+              Invisible orthodontics,{" "}
+              <span className="font-cormorant italic text-oro">without compromise</span>
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {WHY.map((w) => (
@@ -370,6 +371,8 @@ export default function InvisibleAlignersPage() {
             <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-8 text-center">You may also be interested in</span>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
+                { nombre: "AM Aligners", desc: "Our invisible aligner system with a clinical approach and local follow-up.", href: "/en/invisible-aligners-buenos-aires" },
+                { nombre: "3D shape-memory aligners", desc: "How direct 3D printing achieves continuous force and reduces attachments (in Spanish).", href: "/blog/alineadores-con-memoria-de-forma" },
                 { nombre: "Porcelain Veneers", desc: "When the goal is changing shape and colour, not position.", href: "/en/porcelain-veneers-buenos-aires" },
                 { nombre: "Smile Design", desc: "How we plan the whole result before starting.", href: "/en/smile-design-buenos-aires" },
                 { nombre: "Before & After", desc: "Real documented cases, including combined treatments.", href: "/en/before-after" },

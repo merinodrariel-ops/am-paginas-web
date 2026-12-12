@@ -293,6 +293,7 @@ export default function RuSmileDesignPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {[
                                 { label: "Керамические виниры", href: "/ru/porcelain-veneers-buenos-aires", desc: "Керамические, композитные и ультраниры." },
+                                { label: "Прозрачные элайнеры", href: "/ru/invisible-aligners-buenos-aires", desc: "Ортодонтия без видимых брекетов." },
                                 { label: "Стоматологический туризм в Аргентине", href: "/turismo-dental", desc: "Лечение за одну поездку в Буэнос-Айрес." },
                                 { label: "Мок-ап во рту", href: "/blog/mock-up-dental-prueba-sonrisa-antes-de-carillas", desc: "Как проверить дизайн до работы с зубом." },
                                 { label: "Эстетическая гингивэктомия", href: "/blog/gingivectomia-estetica-sonrisa-gingival-carillas", desc: "Выравнивание дёсен и реальные сроки заживления." },

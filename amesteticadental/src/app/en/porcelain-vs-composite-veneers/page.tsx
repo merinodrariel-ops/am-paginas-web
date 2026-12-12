@@ -61,12 +61,12 @@ const COLS = [
   {
     titulo: "Porcelain veneers",
     desc: "The gold standard when the goal is a definitive, stable transformation.",
-    puntos: ["10 to 20 years of usable life", "Best imitation of enamel translucency", "Highly stain-resistant", "Made in our in-house laboratory"],
+    puntos: ["10 to 20 years of usable life", "Best imitation of enamel translucency", "Highly stain-resistant", "Made in our in-house laboratory", "More refined finish", "Ideal for premium cases and complete transformations"],
   },
   {
     titulo: "Composite veneers",
     desc: "A more conservative entry point, useful for targeted or shorter-term goals.",
-    puntos: ["5 to 7 years of usable life", "Lower initial investment", "Completed in fewer sessions", "Requires periodic maintenance and polishing"],
+    puntos: ["5 to 7 years of usable life", "Lower initial investment", "Completed in fewer sessions", "Requires periodic maintenance and polishing", "Faster resolution", "Good option for targeted adjustments"],
   },
 ];
 
