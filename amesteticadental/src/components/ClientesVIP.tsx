@@ -46,14 +46,14 @@ const CLIENTES_EN = [
 
 const CLIENT_COPY = {
     pt: [
-        { nombre: "Miss Universo Argentina", descripcion: "O Dr. Merino foi escolhido para desenhar o sorriso da representante argentina no concurso internacional.", categoria: "Personalidade pública" },
-        { nombre: "Miss Universo Uruguai", descripcion: "A representante do Uruguai também confiou na equipe para planejar e realizar o design do sorriso com o mesmo padrão de precisão.", categoria: "Personalidade pública" },
-        { nombre: "King of the Congo", descripcion: "Fundadores de uma reconhecida marca argentina de moda premium. O resultado acompanhou o padrão de exigência do seu trabalho.", categoria: "Empresários" },
+        { nombre: "Miss Universo Argentina", descripcion: "O Dr. Merino foi escolhido para desenhar o sorriso da representante argentina no certame mais importante do mundo.", categoria: "Personalidade pública" },
+        { nombre: "Miss Universo Uruguai", descripcion: "Confiança estendida ao certame do Uruguai. Sorriso desenhado e executado com o mesmo critério de precisão milimétrica.", categoria: "Personalidade pública" },
+        { nombre: "King of the Congo", descripcion: "Fundadores de uma das marcas de vestuário premium mais reconhecidas da Argentina. Resultados que acompanham um perfil de alta exigência.", categoria: "Empresários" },
     ],
     ru: [
-        { nombre: "Мисс Вселенная Аргентина", descripcion: "Доктора Мерино выбрали для разработки дизайна улыбки представительницы Аргентины на международном конкурсе.", categoria: "Публичная персона" },
-        { nombre: "Мисс Вселенная Уругвай", descripcion: "Представительница Уругвая также доверила нашей команде дизайн улыбки. Мы применили тот же подход к точности планирования и лечения.", categoria: "Публичная персона" },
-        { nombre: "King of the Congo", descripcion: "Основатели известного аргентинского бренда премиальной одежды. Результат соответствовал требованиям их публичной работы.", categoria: "Предприниматели" },
+        { nombre: "Мисс Вселенная Аргентина", descripcion: "Доктора Мерино выбрали для разработки дизайна улыбки представительницы Аргентины на самом важном конкурсе в мире.", categoria: "Публичная персона" },
+        { nombre: "Мисс Вселенная Уругвай", descripcion: "Доверие распространилось и на конкурс Уругвая. Улыбка спроектирована и выполнена с тем же критерием миллиметровой точности.", categoria: "Публичная персона" },
+        { nombre: "King of the Congo", descripcion: "Основатели одного из самых известных в Аргентине брендов премиальной одежды. Результаты, соответствующие профилю с высокими требованиями.", categoria: "Предприниматели" },
     ],
 };
 

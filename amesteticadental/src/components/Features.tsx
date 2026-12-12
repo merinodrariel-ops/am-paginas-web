@@ -51,7 +51,7 @@ const tecnologiasEn = [
     {
         numero: "03",
         titulo: "In-House CAD/CAM Laboratory",
-        descripcion: "Veneers and crowns are designed digitally and milled on precision machines, in our own lab. Zero margin for human error in manufacturing — and no waiting on third parties.",
+        descripcion: "Veneers and crowns are designed digitally and milled on precision machines. Zero margin for human error in manufacturing.",
         detalle: "e.max and Vita Suprinity — the high-strength ceramics used by the best laboratories in the world.",
     },
     {
@@ -93,7 +93,7 @@ const UI = {
         eyebrow: "Clinical technology",
         h2a: "The process that makes",
         h2b: "the result possible",
-        lead: "Clinical talent alone is not enough. Behind every case there is a chain of technology — including our own laboratory — that removes error and guarantees the result.",
+        lead: "Clinical talent alone is not enough. Behind every case there is a chain of technology that removes error and guarantees the result.",
         cta: "Ask on WhatsApp",
         wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Hi!%20I'd%20like%20to%20know%20more%20about%20the%20technology%20at%20AM%20Est%C3%A9tica%20Dental.",
         secondary: "See the Clinic & Technology",

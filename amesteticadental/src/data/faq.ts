@@ -62,7 +62,7 @@ export const faqDataEn = [
     },
     {
         pregunta: "Are invisible aligners suitable for any case?",
-        respuesta: "Invisible aligners solve most orthodontic cases, from mild corrections to moderately complex ones. At the consultation we assess your specific case and tell you whether aligners are the best option for you.",
+        respuesta: "Invisible aligners solve most orthodontic cases, from mild corrections to moderate-to-complex cases. At the consultation we assess your specific case and tell you whether aligners are the best option for you.",
     },
     {
         pregunta: "How does financing work?",
@@ -152,7 +152,7 @@ const faqDataRu = [
     },
     {
         pregunta: "Подходят ли невидимые элайнеры в любом случае?",
-        respuesta: "Невидимые элайнеры решают большинство ортодонтических задач — от лёгких исправлений до умеренно сложных случаев. На консультации мы оцениваем именно ваш случай и говорим, являются ли элайнеры лучшим вариантом.",
+        respuesta: "Невидимые элайнеры решают большинство ортодонтических задач — от лёгких исправлений до случаев средней и высокой сложности. На консультации мы оцениваем именно ваш случай и говорим, являются ли элайнеры лучшим вариантом.",
     },
     {
         pregunta: "Как работает финансирование?",

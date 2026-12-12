@@ -46,7 +46,7 @@ const diferenciadores = [
 const diferenciadoresEn = [
     {
         titulo: "Signed results",
-        descripcion: "Every photo we publish carries the @drarielmerino watermark. These are not anonymous results from a generic clinic — they are cases with a name and a clinician who takes public responsibility for them.",
+        descripcion: "Every photo we publish carries the @drarielmerino watermark. These are not anonymous results from a generic clinic — they are cases with a first name, a surname and an accountable clinician. No competitor takes on that public responsibility.",
         icono: "✦",
     },
     {

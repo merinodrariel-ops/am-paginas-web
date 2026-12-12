@@ -31,8 +31,8 @@ const COPY = {
     },
     en: {
         eyebrow: "Puerto Madero, Buenos Aires",
-        h2a: "Your smile deserves",
-        h2b: "a name of its own.",
+        h2a: "Your smile has",
+        h2b: "a first and last name.",
         lead: "Every treatment starts with an initial assessment where we understand exactly what you want to achieve and define the right plan for your case.",
         scarcity: "Limited schedule · Only 4 initial assessments available this month",
         waCta: "Request an assessment on WhatsApp",
