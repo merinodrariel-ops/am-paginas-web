@@ -9,6 +9,7 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import CometButton from "./CometButton";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { localizedPath } from "@/lib/i18n-routes";
 
 const NAV_LINKS = [
     { label: "Simulador IA", href: "/sonrisa" },
@@ -48,6 +49,10 @@ const NAV_LINKS_EN = [
     { label: "Investment",     href: "/en/veneers-cost-buenos-aires" },
     { label: "Reviews",        href: "/en/reviews" },
     { label: "Blog",           href: "/en/blog" },
+    { label: "Treatments", href: "/en#tratamientos" },
+    { label: "Financing", href: "/financiacion" },
+    { label: "Technology", href: "/en#tecnologia" },
+    { label: "FAQ", href: "/en#faq" },
 ];
 
 const FEATURED_LINKS_EN = [
@@ -64,11 +69,15 @@ const NAV_LINKS_PT = [
     { label: "Início",              href: "/pt" },
     { label: "Lentes de Contato",   href: "/pt/lentes-de-contato-dental-buenos-aires" },
     { label: "Facetas de Porcelana", href: "/pt/facetas-de-porcelana-buenos-aires" },
-    { label: "Preço",               href: "/pt/preco-facetas-dentarias-buenos-aires" },
+    { label: "Investimento",               href: "/pt/preco-facetas-dentarias-buenos-aires" },
     { label: "Design de Sorriso",   href: "/pt/design-de-sorriso-buenos-aires" },
     { label: "Implantes",           href: "/pt/implantes-dentarios-buenos-aires" },
     { label: "Turismo Odontológico", href: "/pt/turismo-odontologico-buenos-aires" },
     { label: "Clareamento",         href: "/pt/clareamento-dental-buenos-aires" },
+    { label: "Tratamentos", href: "/pt#tratamientos" },
+    { label: "Clínica", href: "/clinica" },
+    { label: "Depoimentos", href: "/pt#testimonios" },
+    { label: "Perguntas frequentes", href: "/pt#faq" },
 ];
 
 const FEATURED_LINKS_PT = [
@@ -77,7 +86,7 @@ const FEATURED_LINKS_PT = [
     { label: "Design de Sorriso",   href: "/pt/design-de-sorriso-buenos-aires" },
     { label: "Implantes",           href: "/pt/implantes-dentarios-buenos-aires" },
     { label: "Turismo Odontológico", href: "/pt/turismo-odontologico-buenos-aires" },
-    { label: "Preço",               href: "/pt/preco-facetas-dentarias-buenos-aires" },
+    { label: "Investimento",               href: "/pt/preco-facetas-dentarias-buenos-aires" },
 ];
 
 // Menú en ruso (ru) para las páginas /ru. URL en inglés, texto en cirílico.
@@ -90,6 +99,10 @@ const NAV_LINKS_RU = [
     { label: "Дизайн улыбки",        href: "/ru/smile-design-buenos-aires" },
     { label: "Отбеливание зубов",    href: "/ru/teeth-whitening-buenos-aires" },
     { label: "Элайнеры",             href: "/ru/invisible-aligners-buenos-aires" },
+    { label: "Лечение", href: "/ru#tratamientos" },
+    { label: "Клиника", href: "/clinica" },
+    { label: "Отзывы", href: "/ru#testimonios" },
+    { label: "Частые вопросы", href: "/ru#faq" },
 ];
 
 const FEATURED_LINKS_RU = [
@@ -221,7 +234,7 @@ export default function Navbar() {
             >
                 {/* Logo */}
                 <div className="flex-none">
-                    <Link href="/" className="inline-block">
+                    <Link href={localizedPath("/", locale)} className="inline-block">
                         <Image
                             src="/logo.png"
                             alt="AM Estética Dental"
@@ -234,7 +247,7 @@ export default function Navbar() {
                 </div>
 
                 {/* Links — hidden on mobile */}
-                <div className="hidden lg:flex flex-1 justify-center gap-5 items-center text-[12px] font-medium tracking-wide font-manrope">
+                <div className="hidden lg:flex min-w-0 flex-1 flex-wrap justify-center gap-x-4 gap-y-1 px-3 items-center text-[12px] font-medium tracking-wide font-manrope">
                     {navLinks.map((l) => (
                         <Link
                             key={l.label}
@@ -268,7 +281,7 @@ export default function Navbar() {
                 </div>
             </nav>
 
-            <div className="hidden lg:flex items-center gap-2 mt-3 px-4 py-2 rounded-full border border-oro/10 bg-carbon/72 backdrop-blur-md text-[11px] font-manrope uppercase tracking-[0.22em] text-crema/45">
+            <div className="hidden lg:flex max-w-full flex-wrap justify-center items-center gap-2 mt-3 px-4 py-2 rounded-full border border-oro/10 bg-carbon/72 backdrop-blur-md text-[11px] font-manrope uppercase tracking-[0.22em] text-crema/45">
                 <span className="text-oro/65">{t.explore}</span>
                 {featuredLinks.map((item) => (
                     <Link
@@ -283,7 +296,7 @@ export default function Navbar() {
 
             {/* ── Mobile dropdown */}
             {mobileOpen && (
-                <div className="lg:hidden w-full max-w-5xl mt-2 rounded-2xl bg-carbon/97 border border-oro/15 backdrop-blur-md overflow-hidden">
+                <div className="lg:hidden w-full max-w-5xl mt-2 rounded-2xl bg-carbon/97 border border-oro/15 backdrop-blur-md max-h-[calc(100dvh-6rem)] overflow-y-auto">
                     <div className="flex flex-col py-4">
                         {navLinks.map((l) => (
                             <Link

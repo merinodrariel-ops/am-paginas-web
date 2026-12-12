@@ -1,11 +1,13 @@
 "use client";
 
+import type { SiteLocale } from "@/lib/i18n-routes";
+
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CometButton from "./CometButton";
-import { ANIOS_LABEL, ANIOS_LABEL_EN } from "@/lib/trayectoria";
+import { ANIOS_LABEL, ANIOS_LABEL_EN, ANIOS_LABEL_PT, ANIOS_LABEL_RU } from "@/lib/trayectoria";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -56,11 +58,11 @@ const COPY = {
     eyebrow: "AM Estética Dental · Puerto Madero, Buenos Aires",
     h1a: "Veneers, Smile Design",
     h1b: "and Natural Cosmetic Dentistry.",
-    lead: "Porcelain veneers, ultra-thin veneers and digital smile design for natural results in Puerto Madero. Our own in-house laboratory means a complete transformation in days, not months.",
+    lead: "Porcelain veneers, ultra-thin veneers and digital smile design for natural results in Puerto Madero. In-house laboratory, 3D planning and an approach for patients who value precision, time and discretion.",
     cta: "Request an initial assessment",
     wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Hi!%20I'd%20like%20to%20request%20an%20initial%20assessment.",
     secondary: "See main treatments",
-    secondaryHref: "#treatments",
+    secondaryHref: "#tratamientos",
     scarcity: "Limited availability · Only 4 initial assessments left this month",
     stats: [
       { v: "4.9★", l: "Google" },
@@ -69,9 +71,35 @@ const COPY = {
     ],
     scroll: "Discover",
   },
+  pt: {
+    eyebrow: "AM Estética Dental · Puerto Madero",
+    h1a: "Facetas e Design de Sorriso",
+    h1b: "com estética natural.",
+    lead: "Facetas de porcelana, lentes de contato dental e design digital do sorriso para resultados naturais em Puerto Madero. Laboratório próprio, planejamento 3D e um padrão pensado para quem valoriza precisão, tempo e discrição.",
+    cta: "Solicitar avaliação inicial",
+    wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20inicial.",
+    secondary: "Ver os principais tratamentos",
+    scarcity: "Agenda limitada · Apenas 4 avaliações iniciais disponíveis neste mês",
+    scroll: "Descobrir",
+    secondaryHref: "#tratamientos",
+    stats: [{ v: "4.9★", l: "Google" }, { v: "Forbes", l: "Argentina" }, { v: ANIOS_LABEL_PT, l: "de experiência" }],
+  },
+  ru: {
+    eyebrow: "AM Estética Dental · Пуэрто-Мадеро",
+    h1a: "Виниры и дизайн улыбки",
+    h1b: "с естественным результатом.",
+    lead: "Керамические виниры, ультратонкие накладки и цифровой дизайн улыбки в Пуэрто-Мадеро. Собственная лаборатория, 3D-планирование и подход для тех, кто ценит точность, время и конфиденциальность.",
+    cta: "Записаться на первичную консультацию",
+    wa: "https://api.whatsapp.com/send?phone=5491170219298&text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E.",
+    secondary: "Посмотреть основные услуги",
+    scarcity: "В этом месяце осталось 4 места для первичных консультаций",
+    scroll: "Подробнее",
+    secondaryHref: "#tratamientos",
+    stats: [{ v: "4.9★", l: "Google" }, { v: "Forbes", l: "Argentina" }, { v: ANIOS_LABEL_RU, l: "опыта" }],
+  },
 } as const;
 
-export default function Hero({ lang = "es" }: { lang?: "es" | "en" }) {
+export default function Hero({ lang = "es" }: { lang?: SiteLocale }) {
   const t = COPY[lang];
   const sectionRef   = useRef<HTMLElement>(null);
   const headlineRef  = useRef<HTMLHeadingElement>(null);

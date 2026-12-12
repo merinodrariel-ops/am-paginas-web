@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { faqData, faqDataEn } from "@/data/faq";
+import { useId, useState } from "react";
+import { HOME_FAQ } from "@/data/faq";
+import type { SiteLocale } from "@/lib/i18n-routes";
 
 const UI = {
     es: {
@@ -22,11 +23,30 @@ const UI = {
         ctaBtn: "Message us on WhatsApp →",
         wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Hi!%20I%20have%20a%20question%20about...",
     },
+    pt: {
+        eyebrow: "Perguntas frequentes",
+        h2a: "Dúvidas sobre facetas,",
+        h2b: "alinhadores e design do sorriso",
+        lead: "Respondemos às perguntas que nem sempre são feitas em voz alta.",
+        ctaQ: "Tem uma dúvida que não está aqui?",
+        ctaBtn: "Fale conosco pelo WhatsApp →",
+        wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre...",
+    },
+    ru: {
+        eyebrow: "Частые вопросы",
+        h2a: "О винирах, элайнерах",
+        h2b: "и дизайне улыбки",
+        lead: "Отвечаем на вопросы, которые не всегда решаются задать.",
+        ctaQ: "У вас остались вопросы?",
+        ctaBtn: "Напишите нам в WhatsApp →",
+        wa: "https://api.whatsapp.com/send?phone=5491170219298&text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81...",
+    },
 } as const;
 
-export default function FAQ({ lang = "es" }: { lang?: "es" | "en" }) {
+export default function FAQ({ lang = "es" }: { lang?: SiteLocale }) {
     const ui = UI[lang];
-    const items = lang === "en" ? faqDataEn : faqData;
+    const items = HOME_FAQ[lang];
+    const id = useId();
     const [abierto, setAbierto] = useState<number | null>(0);
 
     return (
@@ -57,6 +77,8 @@ export default function FAQ({ lang = "es" }: { lang?: "es" | "en" }) {
                             }`}
                         >
                             <button
+                                aria-expanded={abierto === i}
+                                aria-controls={`${id}-${i}`}
                                 onClick={() => setAbierto(abierto === i ? null : i)}
                                 className="w-full text-left px-6 py-5 flex items-center justify-between gap-4"
                             >
@@ -68,14 +90,12 @@ export default function FAQ({ lang = "es" }: { lang?: "es" | "en" }) {
                                 </span>
                             </button>
 
-                            {abierto === i && (
-                                <div className="px-6 pb-6">
-                                    <div className="h-px bg-oro/10 mb-5" />
-                                    <p className="text-crema-muted font-manrope text-sm leading-relaxed">
-                                        {faq.respuesta}
-                                    </p>
-                                </div>
-                            )}
+                            <div id={`${id}-${i}`} hidden={abierto !== i} className="px-6 pb-6">
+                                <div className="h-px bg-oro/10 mb-5" />
+                                <p className="text-crema-muted font-manrope text-sm leading-relaxed">
+                                    {faq.respuesta}
+                                </p>
+                            </div>
                         </div>
                     ))}
                 </div>

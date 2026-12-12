@@ -23,12 +23,12 @@ const IMAGEN = {
   },
 } as const;
 
-export default function MapaSedes({ destacar = "montevideo" }: { destacar?: "montevideo" | "buenos-aires" }) {
+export default function MapaSedes({ destacar = "montevideo", alt }: { destacar?: "montevideo" | "buenos-aires"; alt?: string }) {
   const imagen = destacar === "montevideo" ? IMAGEN.uy : IMAGEN.ar;
 
   return (
     <figure className="m-0 overflow-hidden border border-oro/15">
-      <Image className="block h-auto w-full" src={imagen.src} alt={imagen.alt} width={1014} height={570} sizes="(max-width: 800px) 100vw, 1180px" />
+      <Image className="block h-auto w-full" src={imagen.src} alt={alt ?? imagen.alt} width={1014} height={570} sizes="(max-width: 800px) 100vw, 1180px" />
     </figure>
   );
 }

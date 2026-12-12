@@ -61,6 +61,15 @@ export const RU_BY_ES: Record<string, string> = {
   "/alineadores-invisibles": "/ru/invisible-aligners-buenos-aires",
 };
 
+export type SiteLocale = "es" | "en" | "pt" | "ru";
+
+const TRANSLATIONS_BY_LOCALE = { es: {}, en: EN_BY_ES, pt: PT_BY_ES, ru: RU_BY_ES };
+
+export function localizedPath(esPath: string, locale: SiteLocale): string {
+  const routes: Record<string, string> = TRANSLATIONS_BY_LOCALE[locale];
+  return routes[esPath] ?? esPath;
+}
+
 export const ES_BY_EN: Record<string, string> = Object.fromEntries(
   Object.entries(EN_BY_ES).map(([es, en]) => [en, es]),
 );

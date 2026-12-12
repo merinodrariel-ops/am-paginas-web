@@ -1,5 +1,7 @@
 "use client";
 
+import type { SiteLocale } from "@/lib/i18n-routes";
+
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
@@ -32,6 +34,7 @@ function LaurelBranch({ flip = false }: { flip?: boolean }) {
 
 const UI = {
     es: {
+        eyebrow: "Reconocimiento & Autoridad",
         forbesA: "La única clínica odontológica de Argentina",
         forbesB: "reconocida por Forbes.",
         forbesLead: "No es un premio de industria. Es reconocimiento editorial en el medio de negocios más exigente del mundo por el impacto real que generamos en la vida de nuestros pacientes.",
@@ -43,6 +46,7 @@ const UI = {
         ],
     },
     en: {
+        eyebrow: "Recognition and authority",
         forbesA: "The only dental clinic in Argentina",
         forbesB: "featured by Forbes.",
         forbesLead: "This is not an industry award. It is editorial recognition from the most demanding business publication in the world, for the real impact we create in our patients' lives.",
@@ -53,9 +57,33 @@ const UI = {
             { number: "100%", label: "Real cases", sub: "No stock, no filters" },
         ],
     },
+    pt: {
+        eyebrow: "Reconhecimento e autoridade",
+        forbesA: "AM Estética Dental",
+        forbesB: "nas páginas da Forbes.",
+        forbesLead: "A publicação é um reconhecimento editorial pelo trabalho da clínica e pelo impacto que o tratamento tem para nossos pacientes.",
+        forbesCta: "Ler a matéria na Forbes →",
+        stats: [
+            { number: String(ANIOS_TRAYECTORIA), label: "anos em odontologia estética", sub: "Dr. Ariel Merino" },
+            { number: "Miss Universo", label: "Sorriso em destaque", sub: "Concurso internacional" },
+            { number: "100%", label: "Casos reais", sub: "Fotos clínicas" },
+        ],
+    },
+    ru: {
+        eyebrow: "Признание и репутация",
+        forbesA: "AM Estética Dental",
+        forbesB: "на страницах Forbes.",
+        forbesLead: "Это редакционная публикация о работе клиники и о том, что лечение меняет для наших пациентов.",
+        forbesCta: "Читать статью Forbes →",
+        stats: [
+            { number: String(ANIOS_TRAYECTORIA), label: "лет в эстетической стоматологии", sub: "Доктор Ариэль Мерино" },
+            { number: "Мисс Вселенная", label: "Дизайн улыбки", sub: "Международный конкурс" },
+            { number: "100%", label: "Реальные случаи", sub: "Клинические фотографии" },
+        ],
+    },
 } as const;
 
-export default function Autoridad({ lang = "es" }: { lang?: "es" | "en" }) {
+export default function Autoridad({ lang = "es" }: { lang?: SiteLocale }) {
     const ui = UI[lang];
     const statsRef = useRef<HTMLDivElement>(null);
     const cardsRef = useRef<HTMLDivElement>(null);
@@ -110,7 +138,7 @@ export default function Autoridad({ lang = "es" }: { lang?: "es" | "en" }) {
             <div className="mx-auto max-w-6xl">
                 <div className="mb-16 text-center">
                     <span className="font-manrope text-xs uppercase tracking-[0.4em] text-oro">
-                        Reconocimiento & Autoridad
+                        {ui.eyebrow}
                     </span>
                 </div>
 

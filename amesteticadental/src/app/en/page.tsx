@@ -1,20 +1,5 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Casos from "@/components/Casos";
-import Testimonios from "@/components/Testimonios";
-import Autoridad from "@/components/Autoridad";
-import Prensa from "@/components/Prensa";
-import DrMerino from "@/components/DrMerino";
-import Tratamientos from "@/components/Tratamientos";
-import Features from "@/components/Features";
-import Clinica from "@/components/Clinica";
-import PorQueAM from "@/components/PorQueAM";
-import ClientesVIP from "@/components/ClientesVIP";
-import FAQ from "@/components/FAQ";
-import Contacto from "@/components/Contacto";
-import BreadcrumbsSchema from "@/components/seo/BreadcrumbsSchema";
-import { faqDataEn } from "@/data/faq";
+import HomePage from "@/components/HomePage";
 import { hreflangFor } from "@/lib/i18n-routes";
 
 const CANONICAL = "https://www.amesteticadental.com/en";
@@ -49,17 +34,7 @@ export const metadata: Metadata = {
   },
 };
 
-const faqSchemaEn = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqDataEn.map((faq) => ({
-    "@type": "Question",
-    name: faq.pregunta,
-    acceptedAnswer: { "@type": "Answer", text: faq.respuesta },
-  })),
-};
-
-const clinicSchemaEn = {
+const dentistSchema = {
   "@context": "https://schema.org",
   "@type": "Dentist",
   name: "AM Estética Dental",
@@ -89,59 +64,5 @@ const clinicSchemaEn = {
 };
 
 export default function EnglishHome() {
-  return (
-    <main className="flex min-h-screen flex-col">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaEn).replace(/</g, "\\u003c") }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicSchemaEn).replace(/</g, "\\u003c") }}
-      />
-      <BreadcrumbsSchema items={[{ name: "Home", item: "/en" }]} />
-      <Navbar />
-
-      {/* 1. HERO */}
-      <Hero lang="en" />
-
-      {/* 2. CASES — real patients first */}
-      <Casos lang="en" />
-
-      {/* 3. DR. MERINO — who is behind the cases (E-E-A-T) */}
-      <DrMerino lang="en" />
-
-      {/* 4. TESTIMONIALS — videos and Google Reviews */}
-      <Testimonios lang="en" />
-
-      {/* 5. THE CLINIC — Puerto Madero, real photos and location */}
-      <Clinica lang="en" />
-
-      {/* 6. TECHNOLOGY & IN-HOUSE LAB */}
-      <Features lang="en" />
-
-      {/* 7. TREATMENTS — compact, after the clinic */}
-      <div id="treatments">
-        <Tratamientos lang="en" />
-      </div>
-
-      {/* 8. AUTHORITY — Forbes (Google is already in Testimonials) */}
-      <Autoridad lang="en" />
-
-      {/* 9. WHY AM — explicit differentiation */}
-      <PorQueAM lang="en" />
-
-      {/* 10. PRESS */}
-      <Prensa lang="en" />
-
-      {/* 11. NOTABLE PATIENTS */}
-      <ClientesVIP lang="en" />
-
-      {/* 12. FAQ */}
-      <FAQ lang="en" />
-
-      {/* 13. CONTACT */}
-      <Contacto lang="en" />
-    </main>
-  );
+  return <HomePage lang="en" dentistSchema={dentistSchema} />;
 }

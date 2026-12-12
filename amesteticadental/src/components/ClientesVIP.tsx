@@ -1,3 +1,4 @@
+import type { SiteLocale } from "@/lib/i18n-routes";
 // Clientes y figuras públicas que eligieron AM Estética Dental
 // Prueba social de alto impacto para el segmento premium
 
@@ -43,6 +44,19 @@ const CLIENTES_EN = [
     },
 ];
 
+const CLIENT_COPY = {
+    pt: [
+        { nombre: "Miss Universo Argentina", descripcion: "O Dr. Merino foi escolhido para desenhar o sorriso da representante argentina no concurso internacional.", categoria: "Personalidade pública" },
+        { nombre: "Miss Universo Uruguai", descripcion: "A representante do Uruguai também confiou na equipe para planejar e realizar o design do sorriso com o mesmo padrão de precisão.", categoria: "Personalidade pública" },
+        { nombre: "King of the Congo", descripcion: "Fundadores de uma reconhecida marca argentina de moda premium. O resultado acompanhou o padrão de exigência do seu trabalho.", categoria: "Empresários" },
+    ],
+    ru: [
+        { nombre: "Мисс Вселенная Аргентина", descripcion: "Доктора Мерино выбрали для разработки дизайна улыбки представительницы Аргентины на международном конкурсе.", categoria: "Публичная персона" },
+        { nombre: "Мисс Вселенная Уругвай", descripcion: "Представительница Уругвая также доверила нашей команде дизайн улыбки. Мы применили тот же подход к точности планирования и лечения.", categoria: "Публичная персона" },
+        { nombre: "King of the Congo", descripcion: "Основатели известного аргентинского бренда премиальной одежды. Результат соответствовал требованиям их публичной работы.", categoria: "Предприниматели" },
+    ],
+};
+
 const UI = {
     es: {
         eyebrow: "Quienes nos eligen",
@@ -56,11 +70,24 @@ const UI = {
         h2b: "who trusted AM",
         note: "Out of discretion, we never publish names without authorization. The cases mentioned here have express consent.",
     },
+    pt: {
+        eyebrow: "Quem nos escolhe",
+        h2a: "Personalidades e líderes",
+        h2b: "que confiaram na AM",
+        note: "Por discrição, só divulgamos nomes com autorização. Os casos citados contam com consentimento expresso.",
+    },
+    ru: {
+        eyebrow: "Кто нас выбирает",
+        h2a: "Публичные люди и лидеры,",
+        h2b: "которые доверились AM",
+        note: "Мы публикуем имена только с разрешения. На упоминание этих случаев получено явное согласие.",
+    },
 } as const;
 
-export default function ClientesVIP({ lang = "es" }: { lang?: "es" | "en" }) {
+export default function ClientesVIP({ lang = "es" }: { lang?: SiteLocale }) {
     const ui = UI[lang];
-    const clientes = lang === "en" ? CLIENTES_EN : CLIENTES_DESTACADOS;
+    const clientes = lang === "es" ? CLIENTES_DESTACADOS : lang === "en" ? CLIENTES_EN
+        : CLIENTES_DESTACADOS.map((item, index) => ({ ...item, ...CLIENT_COPY[lang][index] }));
     return (
         <section className="py-24 px-6 md:px-12 bg-carbon border-t border-oro/10">
             <div className="max-w-4xl mx-auto">

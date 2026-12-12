@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedPath, type SiteLocale } from "@/lib/i18n-routes";
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -60,6 +62,21 @@ const tecnologiasEn = [
     },
 ];
 
+const TECHNOLOGY_COPY = {
+    pt: [
+        { titulo: "Scanner intraoral digital", descripcion: "O scanner registra a geometria da boca sem moldagem com pasta, com precisão de até 10 micrômetros em menos de 3 minutos.", detalle: "Scanner intraoral iTero Element 5D." },
+        { titulo: "Design de sorriso em 3D", descripcion: "Você vê o projeto do sorriso na tela antes de qualquer intervenção. Fazemos os ajustes em conjunto e iniciamos o tratamento após a aprovação.", detalle: "Protocolo DSD (Digital Smile Design)." },
+        { titulo: "Laboratório CAD/CAM próprio", descripcion: "Facetas e coroas são projetadas digitalmente e fabricadas em fresadoras de precisão no nosso laboratório.", detalle: "Cerâmicas de alta resistência e.max e Vita Suprinity." },
+        { titulo: "Protocolo de fotografia clínica", descripcion: "Documentamos cada caso com fotografias clínicas antes, durante e depois. São os registros que acompanham os resultados apresentados por @drarielmerino.", detalle: "As fotos apoiam a análise biomecânica e documentam as decisões clínicas." },
+    ],
+    ru: [
+        { titulo: "Цифровой внутриротовой сканер", descripcion: "Сканер записывает геометрию полости рта без слепочной массы с точностью до 10 микрон менее чем за 3 минуты.", detalle: "Внутриротовой сканер iTero Element 5D." },
+        { titulo: "3D-дизайн улыбки", descripcion: "Вы видите проект улыбки на экране до вмешательства. Мы вместе вносим поправки и начинаем лечение после согласования.", detalle: "Методика DSD (Digital Smile Design)." },
+        { titulo: "Собственная лаборатория CAD/CAM", descripcion: "Виниры и коронки проектируют в цифровом виде и изготавливают на высокоточных фрезерных станках в нашей лаборатории.", detalle: "Высокопрочная керамика e.max и Vita Suprinity." },
+        { titulo: "Протокол клинической фотографии", descripcion: "Каждый случай фотографируем до, во время и после лечения. По этим снимкам @drarielmerino представляет результаты.", detalle: "Снимки помогают провести биомеханический анализ и документировать клинические решения." },
+    ],
+};
+
 const UI = {
     es: {
         eyebrow: "Tecnología clínica",
@@ -69,7 +86,6 @@ const UI = {
         cta: "Consultar por WhatsApp",
         wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Hola!%20Quiero%20conocer%20m%C3%A1s%20sobre%20la%20tecnolog%C3%ADa%20de%20AM%20Est%C3%A9tica%20Dental.",
         secondary: "Ver Clínica y Tecnología",
-        secondaryHref: "/clinica",
         visualCaption: "Diseñando tu sonrisa en 3D",
         visualAlt: "Diseño de sonrisa digital en 3D con escaneo de precisión — AM Estética Dental, Puerto Madero, Buenos Aires",
     },
@@ -81,15 +97,37 @@ const UI = {
         cta: "Ask on WhatsApp",
         wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Hi!%20I'd%20like%20to%20know%20more%20about%20the%20technology%20at%20AM%20Est%C3%A9tica%20Dental.",
         secondary: "See the Clinic & Technology",
-        secondaryHref: "/en/clinic",
         visualCaption: "Designing your smile in 3D",
         visualAlt: "Digital 3D smile design with precision scanning — AM Estética Dental, Puerto Madero, Buenos Aires",
     },
+    pt: {
+        eyebrow: "Tecnologia clínica",
+        h2a: "O processo que torna",
+        h2b: "o resultado possível",
+        lead: "Além da experiência clínica, cada caso conta com uma sequência de tecnologias e com o laboratório próprio para aumentar a precisão em cada etapa.",
+        cta: "Consultar pelo WhatsApp",
+        wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20a%20tecnologia%20da%20AM%20Est%C3%A9tica%20Dental.",
+        secondary: "Conhecer a clínica e a tecnologia",
+        visualCaption: "Planejamento do seu sorriso em 3D",
+        visualAlt: "Design digital do sorriso em 3D com escaneamento de precisão na AM Estética Dental, Puerto Madero",
+    },
+    ru: {
+        eyebrow: "Технологии клиники",
+        h2a: "Как мы работаем",
+        h2b: "над результатом",
+        lead: "Клинический опыт дополняют цифровые технологии и собственная лаборатория. Они помогают повысить точность на каждом этапе лечения.",
+        cta: "Написать в WhatsApp",
+        wa: "https://api.whatsapp.com/send?phone=5491170219298&text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B5%20%D0%BE%20%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%D1%85%20AM%20Est%C3%A9tica%20Dental.",
+        secondary: "Клиника и технологии",
+        visualCaption: "Проектируем вашу улыбку в 3D",
+        visualAlt: "Цифровой дизайн улыбки и точное 3D-сканирование в AM Estética Dental, Пуэрто-Мадеро",
+    },
 } as const;
 
-export default function Features({ lang = "es" }: { lang?: "es" | "en" }) {
+export default function Features({ lang = "es" }: { lang?: SiteLocale }) {
     const ui = UI[lang];
-    const items = lang === "en" ? tecnologiasEn : tecnologias;
+    const items = lang === "es" ? tecnologias : lang === "en" ? tecnologiasEn
+        : tecnologias.map((item, index) => ({ ...item, ...TECHNOLOGY_COPY[lang][index] }));
     return (
         <section id="tecnologia" className="py-32 px-4 bg-carbon relative z-10">
 
@@ -181,7 +219,7 @@ export default function Features({ lang = "es" }: { lang?: "es" | "en" }) {
                         <span>→</span>
                     </a>
                     <Link
-                        href={ui.secondaryHref}
+                        href={localizedPath("/clinica", lang)}
                         className="inline-flex items-center justify-center gap-2 border border-crema/25 text-crema px-8 py-4 rounded-full font-manrope font-medium text-sm hover:bg-crema/5 transition-[color,background-color,border-color,opacity,box-shadow,transform,filter]"
                     >
                         {ui.secondary}

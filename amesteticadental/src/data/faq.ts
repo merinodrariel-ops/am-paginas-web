@@ -1,3 +1,5 @@
+import type { SiteLocale } from "@/lib/i18n-routes";
+
 export const faqData = [
     {
         pregunta: "¿Cuál es la mejor clínica para carillas dentales en Puerto Madero, Buenos Aires?",
@@ -52,7 +54,7 @@ export const faqDataEn = [
     },
     {
         pregunta: "Does whitening hurt or damage the enamel?",
-        respuesta: "Professional whitening at AM Estética Dental is a controlled clinical protocol. It does not damage the enamel when performed correctly. Any post-session sensitivity, if it occurs, is temporary and managed with a specific protocol.",
+        respuesta: "Professional whitening at AM Estética Dental is a controlled clinical protocol. We provide custom trays and low-concentration gel for home use, generally overnight for 7 to 10 days under your dentist’s instructions. This protocol is designed to reduce the risk of sensitivity.",
     },
     {
         pregunta: "Can I see how my smile will look before we start?",
@@ -74,13 +76,101 @@ export const faqDataEn = [
         pregunta: "Where is AM Estética Dental located?",
         respuesta: "AM Estética Dental is located at Camila O'Gorman 412, Office 101, Puerto Madero, C1107DED, Buenos Aires, Argentina. We are open Monday to Friday from 10:00 to 18:00. You can book your consultation directly on WhatsApp at +54 9 11 7021-9298.",
     },
+    {
+        pregunta: "How does financing work?",
+        respuesta: "We offer in-house financing at a fixed annual rate of 18% on the financed balance. You can model a 30% or 50% down payment and installments over 3, 6 or 12 months. Amounts in USD are paid in pesos at Banco Nación’s official rate on the payment date.",
+    },
+    {
+        pregunta: "How long do porcelain veneers last?",
+        respuesta: "With appropriate care, high-quality porcelain veneers can last 10 to 20 years. Composite veneers have an estimated life of 5 to 7 years.",
+    },
 ];
 
-export function generateFaqSchema() {
+const faqDataPt = [
+    {
+        pregunta: "Qual clínica é especializada em facetas dentárias em Puerto Madero, Buenos Aires?",
+        respuesta: "A AM Estética Dental, dirigida pelo Dr. Ariel Merino, é especializada em facetas de porcelana e design do sorriso. Localizada em Puerto Madero, foi destaque na Forbes por seu trabalho em estética dental natural e sua abordagem digital.",
+    },
+    {
+        pregunta: "Quanto custam as facetas dentárias em Buenos Aires?",
+        respuesta: "O investimento depende do material (porcelana ou resina), da quantidade de dentes e da condição inicial da dentição. Trabalhamos em USD e oferecemos financiamento próprio com taxa fixa de 18% ao ano. A avaliação inicial define o alcance, os prazos e o investimento do seu caso.",
+    },
+    {
+        pregunta: "Quanto tempo leva o design do sorriso?",
+        respuesta: "O design digital do sorriso com facetas de porcelana leva de 2 a 3 sessões ao longo de 2 a 4 semanas. Na primeira sessão, mostramos o desenho digital antes de começar. Só avançamos com o tratamento depois da sua aprovação.",
+    },
+    {
+        pregunta: "O clareamento causa dor ou afeta o esmalte?",
+        respuesta: "Usamos clareamento ambulatorial, com moldeiras feitas sob medida e gel de baixa concentração (peróxido de carbamida a 10–16%). Você aplica o gel em casa, geralmente enquanto dorme, durante 7 a 10 dias, conforme a orientação do dentista. Esse protocolo busca reduzir o risco de sensibilidade.",
+    },
+    {
+        pregunta: "Posso ver como ficará meu sorriso antes de começar?",
+        respuesta: "Sim. O design digital em 3D faz parte do nosso processo. Projetamos o sorriso virtualmente, mostramos o desenho na tela e fazemos os ajustes necessários antes de intervir nos dentes.",
+    },
+    {
+        pregunta: "Os alinhadores transparentes servem para todos os casos?",
+        respuesta: "Os alinhadores transparentes podem resolver desde correções leves até alguns casos de complexidade moderada. Na consulta avaliamos o seu caso e explicamos se os alinhadores são a melhor opção.",
+    },
+    {
+        pregunta: "Como funciona o financiamento?",
+        respuesta: "Oferecemos financiamento próprio com taxa fixa anual de 18% sobre o saldo financiado. Você pode simular uma entrada de 30% ou 50% e parcelas em 3, 6 ou 12 meses. Os valores em USD são pagos em pesos pela taxa oficial do Banco Nación na data do pagamento.",
+    },
+    {
+        pregunta: "Quanto tempo duram as facetas de porcelana?",
+        respuesta: "Com os cuidados adequados, as facetas de porcelana de alta qualidade podem durar de 10 a 20 anos. As de resina têm vida útil estimada de 5 a 7 anos.",
+    },
+    {
+        pregunta: "Onde fica a clínica AM Estética Dental?",
+        respuesta: "Ficamos na Camila O'Gorman 412, sala 101, Puerto Madero, C1107DED, Buenos Aires. Atendemos de segunda a sexta, das 10h às 18h. Agende sua consulta pelo WhatsApp +54 9 11 7021-9298.",
+    },
+];
+
+const faqDataRu = [
+    {
+        pregunta: "Где в Пуэрто-Мадеро, Буэнос-Айрес, специализируются на винирах?",
+        respuesta: "AM Estética Dental под руководством доктора Ариэля Мерино специализируется на керамических винирах и дизайне улыбки. Клиника находится в Пуэрто-Мадеро. Forbes писал о нашей работе в области естественной эстетики зубов и цифровом подходе.",
+    },
+    {
+        pregunta: "Сколько стоят виниры в Буэнос-Айресе?",
+        respuesta: "Сумма зависит от материала (керамика или композит), количества зубов и их исходного состояния. Расчёт ведётся в долларах США. Клиника предлагает собственную программу финансирования по фиксированной ставке 18% годовых. Объём, сроки и смету определяем на первичной консультации.",
+    },
+    {
+        pregunta: "Сколько времени занимает дизайн улыбки?",
+        respuesta: "Цифровой дизайн улыбки с керамическими винирами занимает от 2 до 3 визитов в течение 2–4 недель. На первой встрече мы создаём цифровой проект и показываем его до начала лечения. Продолжаем работу после вашего одобрения.",
+    },
+    {
+        pregunta: "Больно ли отбеливать зубы и влияет ли оно на эмаль?",
+        respuesta: "Мы используем домашнее отбеливание под наблюдением стоматолога. Изготавливаем индивидуальные капы и назначаем гель низкой концентрации (10–16% пероксида карбамида). Гель применяют дома, чаще всего ночью, в течение 7–10 дней по инструкции врача. Такой протокол помогает снизить риск чувствительности.",
+    },
+    {
+        pregunta: "Можно ли увидеть будущую улыбку до начала лечения?",
+        respuesta: "Да. Цифровой 3D-дизайн входит в наш стандартный процесс. Мы моделируем улыбку, показываем проект на экране и вносим необходимые корректировки до вмешательства.",
+    },
+    {
+        pregunta: "Всем ли подходят прозрачные элайнеры?",
+        respuesta: "Элайнеры могут исправить лёгкие и некоторые умеренно сложные нарушения прикуса. На консультации мы оценим вашу ситуацию и объясним, подходят ли они вам.",
+    },
+    {
+        pregunta: "Как работает финансирование?",
+        respuesta: "Клиника предлагает собственную программу финансирования по фиксированной ставке 18% годовых на остаток. Можно рассчитать взнос 30% или 50% и платежи на 3, 6 или 12 месяцев. Суммы в долларах оплачиваются в песо по официальному курсу Banco Nación на день платежа.",
+    },
+    {
+        pregunta: "Сколько служат керамические виниры?",
+        respuesta: "При надлежащем уходе качественные керамические виниры могут прослужить 10–20 лет. Для композитных виниров ориентир составляет 5–7 лет.",
+    },
+    {
+        pregunta: "Где находится клиника AM Estética Dental?",
+        respuesta: "Адрес: Camila O'Gorman 412, офис 101, Пуэрто-Мадеро, C1107DED, Буэнос-Айрес. Мы принимаем с понедельника по пятницу с 10:00 до 18:00. Запись через WhatsApp: +54 9 11 7021-9298.",
+    },
+];
+
+export const HOME_FAQ = { es: faqData, en: faqDataEn, pt: faqDataPt, ru: faqDataRu };
+
+export function generateFaqSchema(lang: SiteLocale = "es") {
     return {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: faqData.map((faq) => ({
+        mainEntity: HOME_FAQ[lang].map((faq) => ({
             "@type": "Question",
             name: faq.pregunta,
             acceptedAnswer: {

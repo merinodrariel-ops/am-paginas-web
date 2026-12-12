@@ -1,5 +1,7 @@
 "use client";
 
+import type { SiteLocale } from "@/lib/i18n-routes";
+
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -48,8 +50,8 @@ const diferenciadoresEn = [
         icono: "✦",
     },
     {
-        titulo: "Our own laboratory, inside the clinic",
-        descripcion: "We do not outsource fabrication. Designing and milling in-house is what lets us compress a full smile transformation into a single 10–14 day trip instead of months of back-and-forth with an external lab.",
+        titulo: "In-house financing calculator",
+        descripcion: "Estimate your investment before your visit. The fixed annual rate is 18%. Amounts are calculated in USD, with payment in pesos at the official Banco Nación exchange rate.",
         icono: "◆",
     },
     {
@@ -74,6 +76,25 @@ const diferenciadoresEn = [
     },
 ];
 
+const DIFFERENTIATOR_COPY = {
+    pt: [
+        { titulo: "Resultados assinados", descripcion: "As fotos que publicamos levam a marca @drarielmerino e identificam o profissional responsável por cada caso apresentado." },
+        { titulo: "Simulador de financiamento", descripcion: "Você pode estimar o investimento antes da consulta. A taxa fixa é de 18% ao ano, com valores em USD e pagamento em pesos ao câmbio oficial do Banco Nación." },
+        { titulo: "Nossa sede em Puerto Madero", descripcion: "Estamos na Camila O’Gorman 412, sala 101. O endereço reflete o padrão de infraestrutura, equipamentos e atendimento da clínica." },
+        { titulo: "Forbes e Miss Universo", descripcion: "A Forbes publicou uma matéria sobre a AM Estética Dental, e nossa equipe desenhou o sorriso de uma representante do Miss Universo." },
+        { titulo: "Tecnologia 3D antes de intervir", descripcion: "Planejamos o sorriso digitalmente e mostramos o projeto antes de começar. Você pode pedir ajustes e avançamos quando aprovar o desenho." },
+        { titulo: "Escaneamento sem moldagem tradicional", descripcion: "O scanner intraoral digital registra a boca sem pasta de moldagem. O processo foi pensado para tornar a visita mais confortável." },
+    ],
+    ru: [
+        { titulo: "Результаты с подписью врача", descripcion: "Фотографии, которые мы публикуем, подписаны @drarielmerino. За каждый представленный случай отвечает конкретный врач." },
+        { titulo: "Калькулятор финансирования", descripcion: "До консультации можно оценить сумму расходов. Фиксированная ставка составляет 18% годовых. Расчёт в долларах, оплата в песо по официальному курсу Banco Nación." },
+        { titulo: "Наша клиника в Пуэрто-Мадеро", descripcion: "Мы находимся по адресу Camila O’Gorman 412, офис 101. Этот район задаёт стандарт инфраструктуры, оснащения и обслуживания." },
+        { titulo: "Forbes и «Мисс Вселенная»", descripcion: "Forbes писал об AM Estética Dental. Наша команда разработала дизайн улыбки для участницы конкурса «Мисс Вселенная»." },
+        { titulo: "3D-планирование до вмешательства", descripcion: "Мы моделируем улыбку и показываем проект до начала лечения. Вы можете предложить изменения, и мы приступаем после согласования." },
+        { titulo: "Сканирование без традиционных слепков", descripcion: "Цифровой внутриротовой сканер позволяет получить данные без слепочной массы. Это помогает сделать визит комфортнее." },
+    ],
+};
+
 const UI = {
     es: {
         eyebrow: "Por qué AM Estética Dental",
@@ -91,11 +112,28 @@ const UI = {
         cta: "Book your initial assessment",
         wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Hi!%20I'd%20like%20to%20know%20more%20about%20AM%20Est%C3%A9tica%20Dental.",
     },
+    pt: {
+        eyebrow: "Por que escolher a AM Estética Dental",
+        h2a: "Buenos Aires tem muitas clínicas.",
+        h2b: "Conheça nosso padrão em Puerto Madero.",
+        lead: "Nosso foco é o resultado clínico e o tempo de quem nos procura. O planejamento, a fabricação própria e o atendimento individual permitem cuidar de cada etapa.",
+        cta: "Agendar avaliação inicial",
+        wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20melhor%20a%20AM%20Est%C3%A9tica%20Dental.",
+    },
+    ru: {
+        eyebrow: "Почему AM Estética Dental",
+        h2a: "В Буэнос-Айресе много клиник.",
+        h2b: "Познакомьтесь с нашим подходом в Пуэрто-Мадеро.",
+        lead: "Мы ценим клинический результат и время пациента. Планирование, собственная лаборатория и индивидуальный подход помогают контролировать каждый этап.",
+        cta: "Записаться на первичную консультацию",
+        wa: "https://api.whatsapp.com/send?phone=5491170219298&text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B5%20%D0%BE%D0%B1%20AM%20Est%C3%A9tica%20Dental.",
+    },
 } as const;
 
-export default function PorQueAM({ lang = "es" }: { lang?: "es" | "en" }) {
+export default function PorQueAM({ lang = "es" }: { lang?: SiteLocale }) {
     const ui = UI[lang];
-    const items = lang === "en" ? diferenciadoresEn : diferenciadores;
+    const items = lang === "es" ? diferenciadores : lang === "en" ? diferenciadoresEn
+        : diferenciadores.map((item, index) => ({ ...item, ...DIFFERENTIATOR_COPY[lang][index] }));
     const sectionRef = useRef<HTMLElement>(null);
     const headingRef = useRef<HTMLDivElement>(null);
     const gridRef = useRef<HTMLDivElement>(null);

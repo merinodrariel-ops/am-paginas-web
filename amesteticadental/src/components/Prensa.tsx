@@ -1,7 +1,10 @@
+import { localizedPath, type SiteLocale } from "@/lib/i18n-routes";
 // Sección de presencia en medios — E-E-A-T signal alto para SEO
 // Fuentes verificadas de apariciones reales del Dr. Ariel Merino
 
 import Image from "next/image";
+import Link from "next/link";
+import { HOME_PRESS_TRANSLATIONS } from "@/lib/home-press-translations";
 import { NOTAS_PRENSA, type NotaPrensa } from "@/lib/prensa";
 
 // Logos estilizados que capturan la identidad tipográfica de cada medio
@@ -94,8 +97,7 @@ const NOTAS_DESTACADAS: NotaPrensa[] = DESTACADAS_IDS
     .map((id) => NOTAS_PRENSA.find((n) => n.id === id))
     .filter((n): n is NotaPrensa => Boolean(n));
 
-// Los titulares y medios NO se traducen: son publicaciones reales en español.
-// Solo se traduce el chrome (encabezados y etiquetas de la UI).
+// Las tarjetas traducen el titular y el resumen. El enlace lleva al original en español.
 const UI = {
     es: {
         eyebrow: "Presencia en medios",
@@ -117,10 +119,31 @@ const UI = {
         consultado: "Expert source",
         todas: "See every appearance →",
     },
+    pt: {
+        eyebrow: "Na imprensa",
+        h2a: "Dr. Merino, uma fonte",
+        h2b: "de referência",
+        lead: "O especialista em odontologia estética participa dos principais meios de comunicação argentinos. As matérias são publicadas em espanhol.",
+        read: "Ler a matéria →",
+        autor: "Artigo assinado pelo Dr. Merino",
+        consultado: "Especialista consultado",
+        todas: "Ver todas as aparições →",
+    },
+    ru: {
+        eyebrow: "В прессе",
+        h2a: "Доктор Мерино",
+        h2b: "как эксперт",
+        lead: "Специалист по эстетической стоматологии выступает в ведущих аргентинских СМИ. Материалы опубликованы на испанском языке.",
+        read: "Читать статью →",
+        autor: "Автор — доктор Мерино",
+        consultado: "Комментарий эксперта",
+        todas: "Все публикации →",
+    },
 } as const;
 
-export default function Prensa({ lang = "es" }: { lang?: "es" | "en" }) {
+export default function Prensa({ lang = "es" }: { lang?: SiteLocale }) {
     const ui = UI[lang];
+    const translations = lang === "es" ? undefined : HOME_PRESS_TRANSLATIONS[lang];
     return (
         <section id="prensa" className="py-24 bg-carbon-soft border-y border-oro/10 overflow-hidden">
 
@@ -168,8 +191,9 @@ export default function Prensa({ lang = "es" }: { lang?: "es" | "en" }) {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {NOTAS_DESTACADAS.map((nota) => (
                         <a
-                            key={nota.titular}
+                            key={translations?.[nota.id]?.titular ?? nota.titular}
                             href={nota.href}
+                            hrefLang="es"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="group border border-oro/12 rounded-2xl p-5 bg-carbon hover:border-oro/28 transition-colors flex flex-col gap-3"
@@ -190,16 +214,21 @@ export default function Prensa({ lang = "es" }: { lang?: "es" | "en" }) {
                                 </span>
                             </div>
                             <h3 className="text-crema/80 font-manrope font-medium text-sm leading-snug group-hover:text-crema transition-colors line-clamp-3">
-                                {nota.titular}
+                                {translations?.[nota.id]?.titular ?? nota.titular}
                             </h3>
                             <p className="text-crema/40 font-manrope text-xs leading-relaxed line-clamp-2 flex-1">
-                                {nota.extracto}
+                                {translations?.[nota.id]?.extracto ?? nota.extracto}
                             </p>
                             <span className="text-oro/40 group-hover:text-oro transition-colors text-sm mt-auto">
                                 {ui.read}
                             </span>
                         </a>
                     ))}
+                </div>
+                <div className="mt-8 text-center">
+                    <Link href={localizedPath("/prensa", lang)} className="text-oro underline underline-offset-4 hover:text-crema">
+                        {ui.todas}
+                    </Link>
                 </div>
             </div>
 

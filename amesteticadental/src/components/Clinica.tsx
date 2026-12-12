@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedPath, type SiteLocale } from "@/lib/i18n-routes";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
@@ -25,35 +27,81 @@ const FOTOS = [
     },
 ];
 
+const PHOTO_ALTS = {
+    "en": [
+        "AM Estética Dental clinic in Puerto Madero",
+        "AM Estética Dental treatment room and equipment",
+        "Interior of AM Estética Dental in Puerto Madero",
+        "AM Estética Dental reception at Camila O’Gorman 412, Office 101"
+    ],
+    "pt": [
+        "Consultório AM Estética Dental em Puerto Madero",
+        "Sala de atendimento e equipamentos da AM Estética Dental",
+        "Interior da AM Estética Dental em Puerto Madero",
+        "Recepção da AM Estética Dental na Camila O’Gorman 412, sala 101"
+    ],
+    "ru": [
+        "Клиника AM Estética Dental в Пуэрто-Мадеро",
+        "Кабинет и оборудование AM Estética Dental",
+        "Интерьер AM Estética Dental в Пуэрто-Мадеро",
+        "Ресепшен AM Estética Dental по адресу Camila O’Gorman 412, офис 101"
+    ]
+};
+
 const UI = {
     es: {
+        office: "Oficina 101",
         eyebrow: "El espacio",
         h2a: "Puerto Madero.",
         h2b: "El estándar que define todo lo demás.",
         lead: "No es solo una dirección. El metro cuadrado más caro de Argentina impone un criterio — en infraestructura, equipamiento y en el tipo de paciente que exige excelencia en todo lo que consume.",
         addr2: "Puerto Madero · Buenos Aires · Argentina",
         cta: "Conocer la Clínica y Tecnología →",
-        ctaHref: "/clinica",
         addrLabel: "Dirección",
         phoneLabel: "Teléfono",
         maps: "Ver en Google Maps →",
     },
     en: {
+        office: "Office 101",
         eyebrow: "The space",
         h2a: "Puerto Madero.",
         h2b: "The standard that defines everything else.",
         lead: "It is not just an address. The most expensive square metre in Argentina sets a standard — in infrastructure, in equipment, and in the kind of patient who demands excellence in everything they choose.",
         addr2: "Puerto Madero · Buenos Aires · Argentina",
         cta: "See the Clinic & Technology →",
-        ctaHref: "/en/clinic",
         addrLabel: "Address",
         phoneLabel: "Phone",
         maps: "View on Google Maps →",
     },
+    pt: {
+        office: "Sala 101",
+        eyebrow: "O espaço",
+        h2a: "Puerto Madero.",
+        h2b: "O padrão que orienta nosso trabalho.",
+        lead: "É mais do que um endereço. A localização em Puerto Madero define um padrão de infraestrutura, equipamentos e atenção aos pacientes que esperam excelência em cada detalhe.",
+        addr2: "Puerto Madero · Buenos Aires · Argentina",
+        cta: "Conhecer a clínica e a tecnologia →",
+        addrLabel: "Endereço",
+        phoneLabel: "Telefone",
+        maps: "Ver no Google Maps →",
+    },
+    ru: {
+        office: "Офис 101",
+        eyebrow: "Пространство клиники",
+        h2a: "Пуэрто-Мадеро.",
+        h2b: "Район, который задаёт стандарт.",
+        lead: "Это больше, чем адрес. Расположение в Пуэрто-Мадеро задаёт стандарт инфраструктуры, оборудования и обслуживания пациентов, которые ценят качество в каждой детали.",
+        addr2: "Пуэрто-Мадеро · Буэнос-Айрес · Аргентина",
+        cta: "Клиника и технологии →",
+        addrLabel: "Адрес",
+        phoneLabel: "Телефон",
+        maps: "Открыть в Google Maps →",
+    },
 } as const;
 
-export default function Clinica({ lang = "es" }: { lang?: "es" | "en" }) {
+export default function Clinica({ lang = "es" }: { lang?: SiteLocale }) {
     const ui = UI[lang];
+    const alts = lang === "es" ? FOTOS.map((foto) => foto.alt) : PHOTO_ALTS[lang];
     const sectionRef = useRef<HTMLElement>(null);
     const headRef = useRef<HTMLDivElement>(null);
     const mosaicRef = useRef<HTMLDivElement>(null);
@@ -115,7 +163,7 @@ export default function Clinica({ lang = "es" }: { lang?: "es" | "en" }) {
                             <div className="w-2 h-2 rounded-full bg-oro mt-1.5 flex-shrink-0" />
                             <div>
                                 <p className="text-crema font-manrope text-sm font-medium">
-                                    Camila O&apos;Gorman 412, Oficina 101
+                                    Camila O&apos;Gorman 412, {ui.office}
                                 </p>
                                 <p className="text-crema/50 font-manrope text-xs mt-0.5 uppercase tracking-widest">
                                     {ui.addr2}
@@ -126,7 +174,7 @@ export default function Clinica({ lang = "es" }: { lang?: "es" | "en" }) {
                         {/* Botón Protagónico */}
                         <div className="pt-2">
                             <Link
-                                href={ui.ctaHref}
+                                href={localizedPath("/clinica", lang)}
                                 className="inline-flex items-center gap-2 bg-oro text-carbon px-6 py-3.5 rounded-full font-semibold text-sm hover:bg-oro/90 transition-[color,background-color,border-color,opacity,box-shadow,transform,filter] shadow-lg hover:shadow-oro/10"
                             >
                                 {ui.cta}
@@ -144,7 +192,7 @@ export default function Clinica({ lang = "es" }: { lang?: "es" | "en" }) {
                     <div className="mosaic-cell col-span-2 lg:col-span-2 row-span-2 relative overflow-hidden rounded-2xl group">
                         <Image
                             src={FOTOS[0].src}
-                            alt={FOTOS[0].alt}
+                            alt={alts[0]}
                             fill
                             sizes="(max-width: 1024px) 100vw, 66vw"
                             className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
@@ -161,7 +209,7 @@ export default function Clinica({ lang = "es" }: { lang?: "es" | "en" }) {
                         >
                             <Image
                                 src={foto.src}
-                                alt={foto.alt}
+                                alt={alts[i + 1]}
                                 fill
                                 sizes="(max-width: 1024px) 50vw, 33vw"
                                 className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"

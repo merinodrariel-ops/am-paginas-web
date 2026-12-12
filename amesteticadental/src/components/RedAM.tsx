@@ -15,6 +15,8 @@ import { usePathname } from "next/navigation";
 const COPY = {
     es: { label: "AM en la región", uy: "AM Uruguay · Montevideo" },
     en: { label: "AM across the region", uy: "AM Uruguay · Montevideo" },
+    pt: { label: "AM na região", uy: "AM Uruguai · Montevidéu" },
+    ru: { label: "AM в регионе", uy: "AM Уругвай · Монтевидео" },
 };
 
 // El link-in-bio de Instagram es un trampolín a WhatsApp, noindex y sin nada
@@ -25,7 +27,8 @@ export default function RedAM() {
     const pathname = usePathname() ?? "/";
     if (RUTAS_SIN_RED.includes(pathname)) return null;
 
-    const t = pathname === "/en" || pathname.startsWith("/en/") ? COPY.en : COPY.es;
+    const prefix = pathname.split("/")[1];
+    const t = prefix === "en" || prefix === "pt" || prefix === "ru" ? COPY[prefix] : COPY.es;
 
     return (
         <div className="border-t border-oro/10 bg-carbon px-6 py-8">

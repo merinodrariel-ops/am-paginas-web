@@ -13,12 +13,22 @@ const COPY = {
     cta: "Book on WhatsApp",
     href: "https://api.whatsapp.com/send?phone=5491170219298&text=Hi!%20I%20came%20from%20the%20AM%20Est%C3%A9tica%20Dental%20website%20and%20would%20like%20to%20request%20an%20initial%20assessment.",
   },
+  pt: {
+    eyebrow: "Avaliação inicial particular",
+    cta: "Agendar pelo WhatsApp",
+    href: "https://api.whatsapp.com/send?phone=5491170219298&text=Ol%C3%A1%21%20Vi%20o%20site%20da%20AM%20Est%C3%A9tica%20Dental%20e%20gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20inicial.",
+  },
+  ru: {
+    eyebrow: "Индивидуальная первичная консультация",
+    cta: "Записаться через WhatsApp",
+    href: "https://api.whatsapp.com/send?phone=5491170219298&text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%AF%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20AM%20Est%C3%A9tica%20Dental%20%D0%B8%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E.",
+  },
 } as const;
 
 export default function StickyMobileCta() {
   const pathname = usePathname() || "/";
-  const isEn = pathname === "/en" || pathname.startsWith("/en/");
-  const t = isEn ? COPY.en : COPY.es;
+  const prefix = pathname.split("/")[1];
+  const t = prefix === "en" || prefix === "pt" || prefix === "ru" ? COPY[prefix] : COPY.es;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-[120] px-4 pb-4 pt-3 lg:hidden pointer-events-none">

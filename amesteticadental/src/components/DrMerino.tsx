@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedPath, type SiteLocale } from "@/lib/i18n-routes";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
@@ -63,9 +65,69 @@ const UI = {
         secondary: "See full profile",
         alt: "Dr. Ariel Merino — Cosmetic Dentist at AM Estética Dental, Puerto Madero, Buenos Aires",
     },
+    pt: {
+        eyebrow: "O especialista",
+        role: "Dentista de estética · Puerto Madero, Buenos Aires",
+        p1a: "",
+        p1b: `${ANIOS_TRAYECTORIA} anos de prática`,
+        p1c: ` desde a graduação em ${ANIO_TITULO}, `,
+        p1d: "dedicados principalmente à odontologia estética",
+        p1e: " de alta complexidade. Em Puerto Madero, seguimos um padrão internacional na prática diária.",
+        p2a: "Entre nossos pacientes estão ",
+        p2b: "profissionais, empresários e personalidades públicas",
+        p2c: ". O concurso Miss Universo confiou no trabalho da equipe e a clínica foi destaque na Forbes Argentina.",
+        p3a: "A abordagem da AM busca ",
+        p3b: "preservar a estrutura dental e obter resultados duradouros",
+        p3c: ". Intervimos apenas na medida necessária e acompanhamos cada caso sob nossa responsabilidade clínica.",
+        forbesTitle: "Forbes Argentina",
+        forbesSub: "Clínica odontológica em destaque",
+        eduTitle: "Formação",
+        edu1: "Cirurgião-dentista · UCALP (2010) · M.N. 34.869",
+        edu2: "Pós-graduação em Reabilitação Oral e Estética · AOA",
+        cta: "Consultar com o Dr. Merino",
+        wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Merino.",
+        secondary: "Ver perfil completo",
+        alt: "Dr. Ariel Merino, cirurgião-dentista da AM Estética Dental em Puerto Madero",
+        creds: [
+            { valor: String(ANIOS_TRAYECTORIA), texto: "anos em odontologia estética" },
+            { valor: "UCALP", texto: `graduação, ${ANIO_TITULO}` },
+            { valor: "Forbes", texto: "Reconhecimento editorial" },
+            { valor: "4.9★", texto: "Nota no Google" },
+        ],
+    },
+    ru: {
+        eyebrow: "Специалист",
+        role: "Стоматолог-эстетист · Пуэрто-Мадеро, Буэнос-Айрес",
+        p1a: "",
+        p1b: `${ANIOS_TRAYECTORIA} лет практики`,
+        p1c: ` после получения диплома в ${ANIO_TITULO} году, `,
+        p1d: "преимущественно в эстетической стоматологии",
+        p1e: ". В Пуэрто-Мадеро доктор работает со сложными случаями и придерживается международных стандартов в повседневной практике.",
+        p2a: "Среди наших пациентов — ",
+        p2b: "профессионалы, предприниматели и публичные люди",
+        p2c: ". Нашей команде доверились участницы конкурса «Мисс Вселенная». О работе клиники писал Forbes Argentina.",
+        p3a: "Подход AM предполагает ",
+        p3b: "бережное отношение к тканям зуба и долгосрочный результат",
+        p3c: ". Мы ограничиваем вмешательство необходимым объёмом и несём клиническую ответственность за каждый случай.",
+        forbesTitle: "Forbes Argentina",
+        forbesSub: "Публикация о клинике",
+        eduTitle: "Образование",
+        edu1: "Стоматолог · UCALP (2010) · лицензия № 34.869",
+        edu2: "Последипломное обучение по реабилитации полости рта и эстетике · AOA",
+        cta: "Консультация доктора Мерино",
+        wa: "https://api.whatsapp.com/send?phone=5491170219298&text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BA%20%D0%B4%D0%BE%D0%BA%D1%82%D0%BE%D1%80%D1%83%20%D0%9C%D0%B5%D1%80%D0%B8%D0%BD%D0%BE.",
+        secondary: "Посмотреть полный профиль",
+        alt: "Доктор Ариэль Мерино, стоматолог AM Estética Dental в Пуэрто-Мадеро",
+        creds: [
+            { valor: String(ANIOS_TRAYECTORIA), texto: "лет в эстетической стоматологии" },
+            { valor: "UCALP", texto: `диплом, ${ANIO_TITULO}` },
+            { valor: "Forbes", texto: "Публикация Forbes" },
+            { valor: "4.9★", texto: "Оценка в Google" },
+        ],
+    },
 } as const;
 
-export default function DrMerino({ lang = "es" }: { lang?: "es" | "en" }) {
+export default function DrMerino({ lang = "es" }: { lang?: SiteLocale }) {
     const ui = UI[lang];
     const sectionRef = useRef<HTMLElement>(null);
     const photoRef = useRef<HTMLDivElement>(null);
@@ -213,7 +275,7 @@ export default function DrMerino({ lang = "es" }: { lang?: "es" | "en" }) {
                                 <span>→</span>
                             </a>
                             <Link
-                                href="/dr-ariel-merino"
+                                href={localizedPath("/dr-ariel-merino", lang)}
                                 className="inline-flex items-center gap-2 text-crema/60 font-manrope text-sm hover:text-crema transition-colors pt-1"
                             >
                                 {ui.secondary}

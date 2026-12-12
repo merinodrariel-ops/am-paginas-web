@@ -1,5 +1,7 @@
 "use client";
 
+import type { SiteLocale } from "@/lib/i18n-routes";
+
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RESENAS } from "@/lib/reviews";
@@ -61,6 +63,23 @@ const testimoniosEscritos = [
     },
 ];
 
+const REVIEW_COPY: Record<"pt" | "ru", { tratamiento: string; texto: string }[]> = {
+    pt: [
+        { tratamiento: "Facetas de resina", texto: "Fui colocar facetas de resina nos dois dentes da frente. Para ser sincera, fiquei muito feliz com o resultado." },
+        { tratamiento: "Experiência geral", texto: "Minha experiência foi ótima, da chegada ao consultório até a saída. O atendimento do Ari e de toda a equipe que trabalha com ele é excelente." },
+        { tratamiento: "Clareamento", texto: "Fazia tempo que eu queria consultar o doutor. Combinamos um clareamento e o trabalho ficou lindo. Estou feliz." },
+        { tratamiento: "Transformação do sorriso", texto: "A única pergunta que me faço hoje é por que não tive coragem antes de me dar esse sorriso que mudou minha vida." },
+        { tratamiento: "Facetas premium", texto: "Nunca senti que estavam tentando me vender algo. Explicaram tudo e o resultado pareceu natural desde o primeiro momento." },
+    ],
+    ru: [
+        { tratamiento: "Композитные виниры", texto: "Мне поставили композитные виниры на два передних зуба. Честно говоря, я очень довольна результатом." },
+        { tratamiento: "Впечатления от посещения", texto: "Всё было отлично с момента, когда я вошёл в клинику, и до ухода. И Ари, и вся его команда замечательно отнеслись ко мне." },
+        { tratamiento: "Отбеливание", texto: "Я давно хотела попасть на консультацию. Мы договорились об отбеливании. Результат получился красивым, я довольна." },
+        { tratamiento: "Преображение улыбки", texto: "Сегодня спрашиваю себя только об одном: почему я раньше не решилась подарить себе эту улыбку, которая изменила мою жизнь?" },
+        { tratamiento: "Виниры премиум-класса", texto: "Я ни разу не почувствовала, что мне что-то пытаются продать. Мне всё объяснили, и результат с первого момента выглядел естественно." },
+    ],
+};
+
 // `loop` es la base de dos archivos propios: `.mp4`, un recorte mudo de ocho
 // segundos del mismo testimonio, y `.jpg`, su primer fotograma. Hacen falta
 // porque YouTube no deja que un embed arranque solo ni aunque este muteado —
@@ -68,11 +87,11 @@ const testimoniosEscritos = [
 // caras congeladas. El clip propio si se reproduce; el click sigue abriendo el
 // testimonio entero, con sonido, desde YouTube.
 const videosTestimonios = [
-    { id: "video-1", youtubeId: "oqcaGGGAs5Y", poster: "/images/testimonios/testimonio-1.jpg", loop: "/videos/testimonios/testimonio-1.mp4", nombre: "Caso real", tratamiento: "Testimonio de paciente" },
-    { id: "video-2", youtubeId: "vlWiV96jQmY", poster: "/images/testimonios/testimonio-2.jpg", loop: "/videos/testimonios/testimonio-2.mp4", nombre: "Caso real", tratamiento: "Testimonio de paciente" },
-    { id: "video-3", youtubeId: "UxmkQbFERcw", poster: "/images/testimonios/testimonio-3.jpg", loop: "/videos/testimonios/testimonio-3.mp4", nombre: "Caso real", tratamiento: "Testimonio de paciente" },
-    { id: "video-4", youtubeId: "DdBeH4XaJUY", poster: "/images/testimonios/testimonio-4.jpg", loop: "/videos/testimonios/testimonio-4.mp4", nombre: "Caso real", tratamiento: "Testimonio de paciente" },
-    { id: "video-5", youtubeId: "bMwbSxNCZIA", poster: "/images/testimonios/testimonio-5.jpg", loop: "/videos/testimonios/testimonio-5.mp4", nombre: "Caso real", tratamiento: "Testimonio de paciente" },
+    { id: "video-1", youtubeId: "oqcaGGGAs5Y", poster: "/images/testimonios/testimonio-1.jpg", loop: "/videos/testimonios/testimonio-1.mp4" },
+    { id: "video-2", youtubeId: "vlWiV96jQmY", poster: "/images/testimonios/testimonio-2.jpg", loop: "/videos/testimonios/testimonio-2.mp4" },
+    { id: "video-3", youtubeId: "UxmkQbFERcw", poster: "/images/testimonios/testimonio-3.jpg", loop: "/videos/testimonios/testimonio-3.mp4" },
+    { id: "video-4", youtubeId: "DdBeH4XaJUY", poster: "/images/testimonios/testimonio-4.jpg", loop: "/videos/testimonios/testimonio-4.mp4" },
+    { id: "video-5", youtubeId: "bMwbSxNCZIA", poster: "/images/testimonios/testimonio-5.jpg", loop: "/videos/testimonios/testimonio-5.mp4" },
 ];
 
 function Stars({ small = false }: { small?: boolean }) {
@@ -93,7 +112,7 @@ function Stars({ small = false }: { small?: boolean }) {
     );
 }
 
-function ReviewCard({ review, featured = false }: { review: (typeof testimoniosEscritos)[0]; featured?: boolean }) {
+function ReviewCard({ review, lang, featured = false }: { review: (typeof testimoniosEscritos)[0]; lang: SiteLocale; featured?: boolean }) {
     return (
         <article
             className={featured
@@ -117,7 +136,7 @@ function ReviewCard({ review, featured = false }: { review: (typeof testimoniosE
                     </div>
                     <div className="inline-flex items-center gap-2 rounded-full border border-white/6 bg-white/3 px-3 py-1 font-manrope text-[10px] uppercase tracking-[0.24em] text-crema/45">
                         <span className="h-1.5 w-1.5 rounded-full bg-oro" />
-                        Google review
+                        {UI[lang].review}
                     </div>
                 </div>
             </div>
@@ -139,7 +158,7 @@ function VideoCard({
 }: {
     video: typeof videosTestimonios[0];
     preview?: boolean;
-    lang?: "es" | "en";
+    lang?: SiteLocale;
     onPlay?: () => void;
 }) {
     const ui = UI[lang];
@@ -245,9 +264,9 @@ function VideoCard({
             </div>
             <div className="pointer-events-none absolute right-0 bottom-0 left-0 p-5">
                 <span className="mb-1 block font-manrope text-xs uppercase tracking-widest text-oro/70">
-                    {video.tratamiento}
+                    {ui.patient}
                 </span>
-                <span className="font-manrope text-sm font-medium text-crema">{video.nombre}</span>
+                <span className="font-manrope text-sm font-medium text-crema">{ui.realCase}</span>
             </div>
         </div>
     );
@@ -278,6 +297,15 @@ const ARRANQUE_MS = 90;
 
 const UI = {
     es: {
+        realCase: "Caso real",
+        patient: "Testimonio de paciente",
+        google: "Google Reviews",
+        googleLink: "Google Maps · Puerto Madero · ver todas →",
+        allReviews: "★ Ver todas las reseñas en Google →",
+        goTo: "Ir al testimonio",
+        review: "Reseña de Google",
+        reviewSection: "Reseñas",
+        verified: RESENAS.esVerificadas,
         eyebrow: "Testimonios",
         h2a: "Pacientes reales,",
         h2b: "en sus propias palabras",
@@ -293,6 +321,15 @@ const UI = {
         note: "",
     },
     en: {
+        realCase: "Real case",
+        patient: "Patient testimonial",
+        google: "Google Reviews",
+        googleLink: "Google Maps · Puerto Madero · see all →",
+        allReviews: "★ Read all Google reviews →",
+        goTo: "Go to testimonial",
+        review: "Google review",
+        reviewSection: "Reviews",
+        verified: RESENAS.enVerified,
         eyebrow: "Testimonials",
         h2a: "Real patients,",
         h2b: "in their own words",
@@ -307,9 +344,57 @@ const UI = {
         next: "Next",
         note: "Written testimonials translated from Spanish. Video testimonials are in Spanish.",
     },
+    pt: {
+        realCase: "Caso real",
+        patient: "Depoimento de paciente",
+        google: "Avaliações no Google",
+        googleLink: "Google Maps · Puerto Madero · ver todas →",
+        allReviews: "★ Ver todas as avaliações no Google →",
+        goTo: "Ir ao depoimento",
+        review: "Avaliação do Google",
+        reviewSection: "Avaliações",
+        verified: RESENAS.ptVerificadas,
+        eyebrow: "Depoimentos",
+        h2a: "Pacientes reais,",
+        h2b: "em suas próprias palavras",
+        h2ca: "O que dizem as pessoas",
+        h2cb: "que já confiaram em nós",
+        play: "Reproduzir depoimento",
+        conSonido: "Ver este depoimento com som",
+        mudo: "Sem som",
+        cerrar: "Fechar vídeo",
+        alt: "Depoimento em vídeo de um paciente da AM Estética Dental",
+        prev: "Anterior",
+        next: "Próximo",
+        note: "Depoimentos escritos traduzidos do espanhol. Os vídeos têm áudio original em espanhol.",
+    },
+    ru: {
+        realCase: "Реальный случай",
+        patient: "Отзыв пациента",
+        google: "Отзывы в Google",
+        googleLink: "Google Maps · Пуэрто-Мадеро · все отзывы →",
+        allReviews: "★ Читать все отзывы в Google →",
+        goTo: "Перейти к отзыву",
+        review: "Отзыв в Google",
+        reviewSection: "Отзывы",
+        verified: RESENAS.ruVerificados,
+        eyebrow: "Отзывы",
+        h2a: "Реальные пациенты",
+        h2b: "рассказывают сами",
+        h2ca: "Что говорят те,",
+        h2cb: "кто уже доверился нам",
+        play: "Воспроизвести отзыв",
+        conSonido: "Посмотреть отзыв со звуком",
+        mudo: "Без звука",
+        cerrar: "Закрыть видео",
+        alt: "Видеоотзыв пациента AM Estética Dental",
+        prev: "Предыдущий",
+        next: "Следующий",
+        note: "Письменные отзывы переведены с испанского. Видео сохраняют испанскую аудиодорожку.",
+    },
 } as const;
 
-function VideoCarousel({ lang = "es" }: { lang?: "es" | "en" }) {
+function VideoCarousel({ lang = "es" }: { lang?: SiteLocale }) {
     const ui = UI[lang];
     const total = videosTestimonios.length;
 
@@ -528,7 +613,7 @@ function VideoCarousel({ lang = "es" }: { lang?: "es" | "en" }) {
                             className={`h-1.5 rounded-full transition-[color,background-color,border-color,opacity,box-shadow,transform,filter] duration-300 ${
                                 i === activo ? "w-6 bg-oro" : "w-1.5 bg-crema/20"
                             }`}
-                            aria-label={`Ir al testimonio ${i + 1}`}
+                            aria-label={`${ui.goTo} ${i + 1}`}
                         />
                     ))}
                 </div>
@@ -561,7 +646,7 @@ function VideoCarousel({ lang = "es" }: { lang?: "es" | "en" }) {
                 <div
                     role="dialog"
                     aria-modal="true"
-                    aria-label={videoActivo.nombre}
+                    aria-label={ui.realCase}
                     className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-carbon/95 backdrop-blur-md p-4 md:p-6 animate-fade-in"
                     onClick={(e) => {
                         if (e.target === e.currentTarget) cerrarModal();
@@ -570,10 +655,10 @@ function VideoCarousel({ lang = "es" }: { lang?: "es" | "en" }) {
                     <div className="flex items-center justify-between w-full max-w-sm md:max-w-md mb-3 px-2">
                         <div>
                             <span className="text-oro uppercase tracking-[0.25em] text-[10px] block mb-0.5">
-                                {videoActivo.tratamiento}
+                                {ui.patient}
                             </span>
                             <p className="text-crema text-base font-medium leading-tight">
-                                {videoActivo.nombre}
+                                {ui.realCase}
                             </p>
                         </div>
                         <button
@@ -593,7 +678,7 @@ function VideoCarousel({ lang = "es" }: { lang?: "es" | "en" }) {
                             src={`https://www.youtube-nocookie.com/embed/${videoActivo.youtubeId}?autoplay=1&rel=0&modestbranding=1&controls=1`}
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowFullScreen
-                            title={videoActivo.nombre}
+                            title={ui.realCase}
                         />
                     </div>
                 </div>
@@ -603,9 +688,10 @@ function VideoCarousel({ lang = "es" }: { lang?: "es" | "en" }) {
 }
 
 
-export default function Testimonios({ lang = "es" }: { lang?: "es" | "en" }) {
+export default function Testimonios({ lang = "es" }: { lang?: SiteLocale }) {
     const ui = UI[lang];
-    const escritos = lang === "en" ? testimoniosEscritosEn : testimoniosEscritos;
+    const escritos = lang === "es" ? testimoniosEscritos : lang === "en" ? testimoniosEscritosEn
+        : testimoniosEscritos.map((review, index) => ({ ...review, ...REVIEW_COPY[lang][index] }));
     const marqueeTrack = useMemo(() => [...escritos, ...escritos], [escritos]);
     const marqueeTrackReverse = useMemo(() => [...escritos].reverse().concat([...escritos].reverse()), [escritos]);
 
@@ -625,6 +711,7 @@ export default function Testimonios({ lang = "es" }: { lang?: "es" | "en" }) {
                     </div>
                     <div className="px-1 md:px-5">
                         <VideoCarousel lang={lang} />
+                        {ui.note && <p className="mt-4 font-manrope text-sm text-crema/60">{ui.note}</p>}
                     </div>
                 </div>
             </section>
@@ -636,7 +723,7 @@ export default function Testimonios({ lang = "es" }: { lang?: "es" | "en" }) {
                     {/* Header */}
                     <div className="mb-14 px-4 md:px-8">
                         <span className="mb-5 inline-flex rounded-full border border-oro/15 bg-oro/8 px-4 py-1.5 font-manrope text-[10px] uppercase tracking-[0.38em] text-oro-light">
-                            Google Reviews
+                            {ui.google}
                         </span>
                         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                             <a
@@ -649,10 +736,10 @@ export default function Testimonios({ lang = "es" }: { lang?: "es" | "en" }) {
                                 <div className="space-y-2 pb-2">
                                     <Stars />
                                     <p className="font-manrope text-sm font-medium text-crema">
-                                        {RESENAS.esVerificadas}
+                                        {ui.verified}
                                     </p>
                                     <p className="font-manrope text-[11px] uppercase tracking-[0.28em] text-crema/40">
-                                        Google Maps · Puerto Madero · ver todas →
+                                        {ui.googleLink}
                                     </p>
                                 </div>
                             </a>
@@ -674,7 +761,7 @@ export default function Testimonios({ lang = "es" }: { lang?: "es" | "en" }) {
                         <div className="reviews-marquee group flex gap-6">
                             <div className="reviews-marquee-track flex min-w-max gap-6 group-hover:[animation-play-state:paused]">
                                 {marqueeTrack.map((review, index) => (
-                                    <ReviewCard key={`${review.nombre}-${index}`} review={review} />
+                                    <ReviewCard key={`${review.nombre}-${index}`} review={review} lang={lang} />
                                 ))}
                             </div>
                         </div>
@@ -691,7 +778,7 @@ export default function Testimonios({ lang = "es" }: { lang?: "es" | "en" }) {
                         <div className="reviews-marquee group flex gap-6">
                             <div className="reviews-marquee-track-reverse flex min-w-max gap-6 group-hover:[animation-play-state:paused]">
                                 {marqueeTrackReverse.map((review, index) => (
-                                    <ReviewCard key={`${review.nombre}-reverse-${index}`} review={review} />
+                                    <ReviewCard key={`${review.nombre}-reverse-${index}`} review={review} lang={lang} />
                                 ))}
                             </div>
                         </div>
@@ -705,7 +792,7 @@ export default function Testimonios({ lang = "es" }: { lang?: "es" | "en" }) {
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 font-manrope text-xs text-crema/35 hover:text-crema/60 transition-colors"
                         >
-                            ★ Ver todas las reseñas en Google →
+                            {ui.allReviews}
                         </a>
                     </div>
                 </div>
