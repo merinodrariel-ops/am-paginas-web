@@ -64,7 +64,7 @@ const faqSchema = {
         },
         {
             "@type": "Question",
-            "name": "Why is there such a price difference between clinics?",
+            "name": "Why is there such a difference in investment between clinics?",
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "The three variables that weigh most are: the material (direct resin versus laboratory ceramic), the dental laboratory (a highly specialised ceramist costs several times more than a generic laboratory) and the experience of the specialist. A very cheap veneer almost always means resin or a low-end laboratory.",
@@ -88,10 +88,10 @@ const faqSchema = {
         },
         {
             "@type": "Question",
-            "name": "Should I choose veneers based on price?",
+            "name": "Should I choose veneers based on the investment alone?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Price matters, but veneers are a treatment that stays in your mouth for 10 to 20 years. The difference in cost between a budget veneer and a premium one, divided by the years of use, is small — and redoing a poorly executed treatment costs more than doing it well the first time.",
+                "text": "The investment matters, but veneers are a treatment that stays in your mouth for 10 to 20 years. The difference in cost between a budget veneer and a premium one, divided by the years of use, is small — and redoing a poorly executed treatment costs more than doing it well the first time.",
             },
         },
     ],
@@ -108,7 +108,7 @@ const RANGOS = [
         material: "Ceramic veneers (disilicate / feldspathic)",
         rango: "Wide market range · USD 1,000 – 1,500 in premium clinics",
         duracion: "10 – 20 years",
-        nota: "Made by a ceramist in a dental laboratory. Here the laboratory explains much of the price difference.",
+        nota: "Made by a ceramist in a dental laboratory. Here the laboratory explains much of the difference in investment.",
     },
     {
         material: "Dental contact lenses (0.2–0.3 mm)",
@@ -122,7 +122,7 @@ const FACTORES = [
     {
         n: "01",
         titulo: "The material",
-        texto: "A resin veneer and a lithium disilicate one are not the same product at different prices: they are different products. Resin is sculpted on the spot and lasts 5 to 7 years. Laboratory ceramic mimics the translucency of natural enamel, does not change colour, and lasts 10 to 20 years. When you compare quotes, the first thing to confirm is which material they are talking about.",
+        texto: "A resin veneer and a lithium disilicate one are not the same product at different values: they are different products. Resin is sculpted on the spot and lasts 5 to 7 years. Laboratory ceramic mimics the translucency of natural enamel, does not change colour, and lasts 10 to 20 years. When you compare quotes, the first thing to confirm is which material they are talking about.",
     },
     {
         n: "02",
@@ -137,7 +137,7 @@ const FACTORES = [
     {
         n: "04",
         titulo: "The number of pieces",
-        texto: "The price per veneer drops only slightly in volume, but the total depends on how many pieces your smile needs: there are cases of 4 to 6 veneers on the upper front, and full rehabilitations of 20 pieces. Nobody can give you a serious figure without seeing your mouth — be wary of quotes given by phone.",
+        texto: "The investment per veneer drops only slightly in volume, but the total depends on how many pieces your smile needs: there are cases of 4 to 6 veneers on the upper front, and full rehabilitations of 20 pieces. Nobody can give you a serious figure without seeing your mouth — be wary of quotes given by phone.",
     },
 ];
 
@@ -176,7 +176,7 @@ export default function VeneersCostArgentinaPage() {
 
                         <div className="border-l-2 border-oro/30 pl-6">
                             <p className="text-crema/70 font-manrope text-base leading-relaxed">
-                                If you searched &ldquo;how much do veneers cost&rdquo; you probably found everything: prices that look impossibly low and figures that scare you. Both extremes are real, because under the word &ldquo;veneers&rdquo; very different products are sold. This guide explains the market ranges in Argentina and, more importantly, what explains the difference.
+                                If you searched &ldquo;how much do veneers cost&rdquo; you probably found everything: figures that look impossibly low and others that scare you. Both extremes are real, because under the word &ldquo;veneers&rdquo; very different products are sold. This guide explains the market ranges in Argentina and, more importantly, what explains the difference.
                             </p>
                         </div>
 
@@ -186,7 +186,7 @@ export default function VeneersCostArgentinaPage() {
                                 <p className="text-crema font-manrope text-sm leading-relaxed">
                                     To review current porcelain and resin values or simulate instalments, visit our{" "}
                                     <Link href="/en/veneers-cost-buenos-aires" className="text-oro hover:text-oro-light underline underline-offset-2 font-medium">
-                                        official veneer pricing page in Buenos Aires
+                                        official veneer investment page in Buenos Aires
                                     </Link>.
                                 </p>
                             </div>
@@ -206,7 +206,7 @@ export default function VeneersCostArgentinaPage() {
 
                         <section>
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-6">
-                                Price ranges by material <span className="font-cormorant italic text-oro">({ANIO})</span>
+                                Investment ranges by material <span className="font-cormorant italic text-oro">({ANIO})</span>
                             </h2>
                             <div className="space-y-4">
                                 {RANGOS.map((r) => (
@@ -221,7 +221,7 @@ export default function VeneersCostArgentinaPage() {
                                 ))}
                             </div>
                             <p className="text-crema/35 font-manrope text-xs mt-4 leading-relaxed">
-                                * Market ranges vary by area and by each clinic&rsquo;s level of specialisation. AM Estética Dental&rsquo;s reference values are published on our <Link href="/en/veneers-cost-buenos-aires" className="text-oro/70 hover:text-oro underline underline-offset-2">pricing page</Link> and are paid in pesos at the official Banco Nación exchange rate on the day of payment.
+                                * Market ranges vary by area and by each clinic&rsquo;s level of specialisation. AM Estética Dental&rsquo;s reference values are published on our <Link href="/en/veneers-cost-buenos-aires" className="text-oro/70 hover:text-oro underline underline-offset-2">investment page</Link> and are paid in pesos at the official Banco Nación exchange rate on the day of payment.
                             </p>
                         </section>
 
@@ -236,13 +236,13 @@ export default function VeneersCostArgentinaPage() {
                                 />
                             </div>
                             <figcaption className="mt-3 font-manrope text-xs leading-relaxed text-crema/35">
-                                The price difference starts with the material. Resin is thicker and opaque; porcelain is thinner and lets light through, which is why it does not look like a veneer. Illustration.
+                                The difference in investment starts with the material. Resin is thicker and opaque; porcelain is thinner and lets light through, which is why it does not look like a veneer. Illustration.
                             </figcaption>
                         </figure>
 
                         <section className="space-y-10">
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema">
-                                The 4 variables that explain <span className="font-cormorant italic text-oro">the price difference</span>
+                                The 4 variables that explain <span className="font-cormorant italic text-oro">the difference in investment</span>
                             </h2>
                             {FACTORES.map((f) => (
                                 <div key={f.n} className="flex items-start gap-4">
@@ -272,7 +272,7 @@ export default function VeneersCostArgentinaPage() {
                                 What if I can&rsquo;t cover the <span className="font-cormorant italic text-oro">full amount?</span>
                             </h2>
                             <p className="text-crema/65 font-manrope text-base leading-relaxed mb-4">
-                                At AM Estética Dental we work with in-house financing: a 30% or 50% deposit and the balance in 3, 6 or 12 instalments at a fixed annual rate of 18% (1.5% per month). You can simulate your plan on the <Link href="/en/veneers-cost-buenos-aires" className="text-oro/70 hover:text-oro underline underline-offset-2">pricing page</Link>.
+                                At AM Estética Dental we work with in-house financing: a 30% or 50% deposit and the balance in 3, 6 or 12 instalments at a fixed annual rate of 18% (1.5% per month). You can simulate your plan on the <Link href="/en/veneers-cost-buenos-aires" className="text-oro/70 hover:text-oro underline underline-offset-2">investment page</Link>.
                             </p>
                         </section>
 
@@ -284,14 +284,14 @@ export default function VeneersCostArgentinaPage() {
 
                         <section>
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-5 leading-snug">Why patients travel here</h2>
-                            <p className="text-crema/72 font-manrope text-base leading-relaxed">Argentina is a well-known dental tourism destination. Price is part of the picture, but in our experience it is rarely the deciding factor for the patients who actually travel.</p>
+                            <p className="text-crema/72 font-manrope text-base leading-relaxed">Argentina is a well-known dental tourism destination. The investment is part of the picture, but in our experience it is rarely the deciding factor for the patients who actually travel.</p>
                             <p className="text-crema/72 font-manrope text-base leading-relaxed">What decides it is time. Our own in-house laboratory means a full smile transformation is completed in a single 10 to 14 day trip, instead of the months a comparable treatment takes when the lab work is outsourced.</p>
                             <p className="text-crema/72 font-manrope text-base leading-relaxed">For a professional with a demanding schedule, the real cost is not the quote. It is the number of trips and the number of months.</p>
                         </section>
 
                         <section>
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-5 leading-snug">Being straightforward about it</h2>
-                            <p className="text-crema/72 font-manrope text-base leading-relaxed">AM is not the cheapest option in Buenos Aires, and does not try to be. We compete on result and on time, not on price.</p>
+                            <p className="text-crema/72 font-manrope text-base leading-relaxed">AM is not the cheapest option in Buenos Aires, and does not try to be. We compete on result and on time, not on being the cheapest.</p>
                             <p className="text-crema/72 font-manrope text-base leading-relaxed">If the lowest quote is your main criterion, we will tell you honestly that we are probably not the right fit — and that is a better outcome for everyone than a treatment chosen for the wrong reason.</p>
                         </section>
                     </div>
@@ -320,7 +320,7 @@ export default function VeneersCostArgentinaPage() {
                                 { nombre: "Investment in veneers", desc: "Full breakdown by treatment and financing.", href: "/en/veneers-cost-buenos-aires" },
                                 { nombre: "Dental tourism", desc: "How to complete treatment in a single trip.", href: "/en/dental-tourism-argentina" },
                                 { nombre: "How long do porcelain veneers last?", desc: "10 to 20 years with the right care.", href: "/en/blog/how-long-do-porcelain-veneers-last" },
-                                { nombre: "Dental implants cost in Argentina", desc: "The implant price guide, with the same logic.", href: "/en/blog/dental-implants-cost-argentina" },
+                                { nombre: "Dental implants cost in Argentina", desc: "The implant investment guide, with the same logic.", href: "/en/blog/dental-implants-cost-argentina" },
                                 { nombre: "Dental mock-up: try it in your mouth first (in Spanish)", desc: "How you approve your smile before any preparation starts.", href: "/blog/mock-up-dental-prueba-sonrisa-antes-de-carillas" },
                                 { nombre: "Porcelain veneers and bruxism (in Spanish)", desc: "How they cope with clenching, and the role of a rigid night guard.", href: "/blog/carillas-de-porcelana-con-bruxismo-mitos-y-cuidados" },
                                 { nombre: "Porcelain vs composite veneers", desc: "Real differences in material, aesthetics and durability.", href: "/en/porcelain-vs-composite-veneers" },

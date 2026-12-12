@@ -187,6 +187,19 @@ export default function TeamPage() {
                   {miembro.cvEn ? (
                     <FichaCurriculum cv={miembro.cvEn} etiquetas={ETIQUETAS_CV_EN} />
                   ) : null}
+                  {miembro.atiendePacientes === false ? null : (
+                    <div className="mt-3.5">
+                      <a
+                        href={`https://api.whatsapp.com/send?phone=5491170219298&text=Hi!%20I'd%20like%20to%20arrange%20an%20initial%20consultation%20with%20the%20AM%20Est%C3%A9tica%20Dental%20team%20to%20be%20seen%20by%20${encodeURIComponent(miembro.nombre)}.`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-oro hover:text-oro-light transition-colors group/btn"
+                      >
+                        Discuss your case with {miembro.nombre.split(' ').slice(1).join(' ') || miembro.nombre}
+                        <span className="transform group-hover/btn:translate-x-0.5 transition-transform">→</span>
+                      </a>
+                    </div>
+                  )}
                 </article>
               ))}
             </div>

@@ -73,7 +73,7 @@ const faqSchema = {
         },
         {
             "@type": "Question",
-            name: "Does the implant price include the crown?",
+            name: "Does the implant investment include the crown?",
             acceptedAnswer: {
                 "@type": "Answer",
                 text: "They are quoted separately, on purpose. The implant (from USD 1,500) is the surgery: it covers the extraction, the bone graft and the membrane when they are needed. The crown is added later, once the implant has integrated, and the finished treatment comes to USD 3,000 or more. When comparing quotes elsewhere, the key question is whether you are being quoted the component alone or the complete surgery.",
@@ -89,10 +89,10 @@ const faqSchema = {
         },
         {
             "@type": "Question",
-            name: "Titanium or zirconia: which one raises the price?",
+            name: "Titanium or zirconia: which one raises the investment?",
             acceptedAnswer: {
                 "@type": "Answer",
-                text: "The implant screw is always biocompatible titanium. The price difference sits in the crown: a standard crown performs excellently in areas that are not visible, while zirconia offers better aesthetics and better behaviour at the gum line, which matters in the front teeth.",
+                text: "The implant screw is always biocompatible titanium. The difference in investment sits in the crown: a standard crown performs excellently in areas that are not visible, while zirconia offers better aesthetics and better behaviour at the gum line, which matters in the front teeth.",
             },
         },
         {
@@ -164,7 +164,7 @@ export default function DentalImplantsCostArgentinaPage() {
                 <article className="px-6 md:px-12 pb-20">
                     <div className="max-w-3xl mx-auto space-y-12">
                         <section>
-                            <p className="text-crema/72 font-manrope text-base leading-relaxed">&ldquo;How much is an implant?&rdquo; is the question we are asked most, and the hardest to answer with a single number. Not because there is anything to hide, but because different things fit under the word &ldquo;implant&rdquo;: sometimes the price includes the crown and sometimes not, sometimes a bone graft is needed and sometimes not. This guide explains what determines the price in the Argentine market, so you can read any quote with judgement.</p>
+                            <p className="text-crema/72 font-manrope text-base leading-relaxed">&ldquo;How much is an implant?&rdquo; is the question we are asked most, and the hardest to answer with a single number. Not because there is anything to hide, but because different things fit under the word &ldquo;implant&rdquo;: sometimes the quoted figure includes the crown and sometimes not, sometimes a bone graft is needed and sometimes not. This guide explains what determines the investment in the Argentine market, so you can read any quote with judgement.</p>
                             <p className="text-crema/72 font-manrope text-base leading-relaxed">If you want the Neodent® and Straumann® values with the instalment simulator, see the <Link href="/en/dental-implants-cost-buenos-aires" className="text-oro hover:text-oro-light underline underline-offset-2">official dental implant investment page in Buenos Aires</Link>.</p>
                         </section>
 
@@ -176,7 +176,7 @@ export default function DentalImplantsCostArgentinaPage() {
 
                         <section>
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-5 leading-snug">Why one clinic says USD 800 and the bill ends at USD 6,000</h2>
-                            <p className="text-crema/72 font-manrope text-base leading-relaxed">This is where implant pricing gets confusing, and it is worth being blunt about it. A complete implant has three parts: the titanium screw that integrates with the bone, the abutment that connects it, and the visible crown on top.</p>
+                            <p className="text-crema/72 font-manrope text-base leading-relaxed">This is where implant figures get confusing, and it is worth being blunt about it. A complete implant has three parts: the titanium screw that integrates with the bone, the abutment that connects it, and the visible crown on top.</p>
                             <p className="text-crema/72 font-manrope text-base leading-relaxed">An estimate may quote the implant fixture alone. Ask whether it includes surgery, extraction, grafting and a membrane if your case needs them. Ask separately about the crown so you can compare the investment for a finished tooth.</p>
                             <p className="text-crema/72 font-manrope text-base leading-relaxed">So when you compare, compare finished against finished. Ask one question of every quote: does this leave me with a tooth in place and working, or is something still missing? Most of the apparent gap closes right there.</p>
                         </section>
@@ -201,7 +201,7 @@ export default function DentalImplantsCostArgentinaPage() {
                         <section>
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-5 leading-snug">Which implants we use</h2>
                             <p className="text-crema/72 font-manrope text-base leading-relaxed">We work with Straumann Group systems. Straumann is manufactured in Switzerland and is the most recognised implant brand in the world, with the longest track record and the strongest scientific backing. Neodent is a Brazilian brand the group acquired and now builds to its own standards, and it offers excellent value inside the premium range. In the occasional case where the exact size is not in stock, an equivalent-tier national implant is used — always discussed with you beforehand.</p>
-                            <p className="text-crema/72 font-manrope text-base leading-relaxed">Straumann starts at USD 2,000 and Neodent at USD 1,500. Which one suits your case is decided at the assessment, not in a price list.</p>
+                            <p className="text-crema/72 font-manrope text-base leading-relaxed">Straumann starts at USD 2,000 and Neodent at USD 1,500. Which one suits your case is decided at the assessment, not on a rate card.</p>
                         </section>
 
                         <section>
@@ -251,7 +251,7 @@ export default function DentalImplantsCostArgentinaPage() {
                         <section>
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-5 leading-snug">Financing</h2>
                             <p className="text-crema/72 font-manrope text-base leading-relaxed">At AM Estética Dental we work with in-house financing: a 30% or 50% deposit and the balance in 3, 6 or 12 instalments at a fixed annual rate of 18% (1.5% per month). USD amounts are paid in pesos at the official Banco Nación rate on the day of payment.</p>
-                            <p className="text-crema/72 font-manrope text-base leading-relaxed">You can simulate your plan on the <Link href="/en/dental-implants-cost-buenos-aires" className="text-oro/70 hover:text-oro underline underline-offset-2">dental implants pricing page</Link>.</p>
+                            <p className="text-crema/72 font-manrope text-base leading-relaxed">You can simulate your plan on the <Link href="/en/dental-implants-cost-buenos-aires" className="text-oro/70 hover:text-oro underline underline-offset-2">dental implants investment page</Link>.</p>
                         </section>
                     </div>
                 </article>
@@ -279,7 +279,7 @@ export default function DentalImplantsCostArgentinaPage() {
                                 { nombre: "Dental tourism", desc: "How international patients plan the trip.", href: "/en/dental-tourism-argentina" },
                                 { nombre: "Dental implants in the front teeth (in Spanish)", desc: "Gum aesthetics, immediate temporary and zirconia abutments on visible teeth.", href: "/blog/implante-dental-sector-anterior-estetica-y-perfil-de-emergencia" },
                                 { nombre: "Dental implants in Buenos Aires", desc: "The treatment step by step, materials and 3D planning.", href: "/en/dental-implants-buenos-aires" },
-                                { nombre: "How much do veneers cost in Argentina?", desc: "The veneer price guide, with the same logic.", href: "/en/blog/veneers-cost-argentina" },
+                                { nombre: "How much do veneers cost in Argentina?", desc: "The veneer investment guide, with the same logic.", href: "/en/blog/veneers-cost-argentina" },
                                 { nombre: "Dentist in Puerto Madero (in Spanish)", desc: "Meet the clinic, Dr. Merino and how to get here.", href: "/dentista-puerto-madero" },
                             ].map((t) => (
                                 <Link key={t.href} href={t.href} className="border border-oro/15 rounded-2xl p-6 bg-carbon-soft hover:border-oro/35 transition-colors group">
@@ -308,7 +308,7 @@ export default function DentalImplantsCostArgentinaPage() {
                       <span className="mb-2 block font-manrope text-[10px] uppercase tracking-[0.34em] text-oro">What you are paying for</span>
                       <h2 className="mb-3 font-manrope text-xl font-light text-crema md:text-2xl">Three separate parts, three separate costs</h2>
                       <p className="mb-5 font-manrope text-sm leading-relaxed text-crema/60">
-                        The titanium screw, the abutment that connects it, and the ceramic crown on top. Two quotes can differ wildly simply because one of them prices only the screw.
+                        The titanium screw, the abutment that connects it, and the ceramic crown on top. Two quotes can differ wildly simply because one of them covers only the screw.
                       </p>
                       <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-crema/5">
                         <Image

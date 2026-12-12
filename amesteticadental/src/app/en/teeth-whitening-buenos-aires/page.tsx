@@ -148,7 +148,7 @@ export default function TeethWhiteningPage() {
               </div>
             </div>
             <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-oro text-carbon px-8 py-4 rounded-full font-semibold text-base hover:bg-oro/90 transition-[color,background-color,border-color,opacity,box-shadow,transform,filter]">
-              Ask about pricing for my case →
+              Ask about the investment for my case →
             </a>
             </div>
             <figure className="relative aspect-square overflow-hidden rounded-2xl border border-oro/15 bg-carbon/50">
@@ -214,7 +214,7 @@ export default function TeethWhiteningPage() {
               <p className="text-oro text-[9px] uppercase tracking-widest mb-2">At-home whitening</p>
               <p className="text-crema/70 text-sm leading-relaxed mb-4">Scan + custom upper and lower trays + gel syringe kit for 7 to 10 days · follow-up check included.</p>
               <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-oro hover:text-oro-light font-semibold text-sm transition-colors">
-                Ask for exact pricing →
+                Ask for the exact investment →
               </a>
             </div>
           </div>
