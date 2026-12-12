@@ -64,16 +64,16 @@ const tecnologiasEn = [
 
 const TECHNOLOGY_COPY = {
     pt: [
-        { titulo: "Scanner intraoral digital", descripcion: "O scanner registra a geometria da boca sem moldagem com pasta, com precisão de até 10 micrômetros em menos de 3 minutos.", detalle: "Scanner intraoral iTero Element 5D." },
-        { titulo: "Design de sorriso em 3D", descripcion: "Você vê o projeto do sorriso na tela antes de qualquer intervenção. Fazemos os ajustes em conjunto e iniciamos o tratamento após a aprovação.", detalle: "Protocolo DSD (Digital Smile Design)." },
-        { titulo: "Laboratório CAD/CAM próprio", descripcion: "Facetas e coroas são projetadas digitalmente e fabricadas em fresadoras de precisão no nosso laboratório.", detalle: "Cerâmicas de alta resistência e.max e Vita Suprinity." },
-        { titulo: "Protocolo de fotografia clínica", descripcion: "Documentamos cada caso com fotografias clínicas antes, durante e depois. São os registros que acompanham os resultados apresentados por @drarielmerino.", detalle: "As fotos apoiam a análise biomecânica e documentam as decisões clínicas." },
+        { titulo: "Scanner intraoral digital", descripcion: "Sem pasta. Sem moldes. Sem ansiedade. Capturamos a geometria da sua boca com precisão de 10 micrômetros em menos de 3 minutos.", detalle: "iTero Element 5D — o mesmo scanner usado pelas melhores clínicas de Nova York e Madri." },
+        { titulo: "Design de sorriso em 3D", descripcion: "Seu novo sorriso existe na tela antes de tocarmos em um único dente. Você vê, aprova, nós ajustamos. Depois executamos.", detalle: "Software DSD — Digital Smile Design. O padrão internacional da odontologia estética autoral." },
+        { titulo: "Laboratório CAD/CAM", descripcion: "As facetas e coroas são projetadas digitalmente e fabricadas em máquinas de fresagem de precisão. Zero margem de erro humano na fabricação.", detalle: "Materiais e.max e Vita Suprinity — as cerâmicas de alta resistência usadas pelos melhores laboratórios do mundo." },
+        { titulo: "Protocolo fotográfico clínico", descripcion: "Cada caso é documentado com fotografia clínica profissional antes, durante e depois. É a base dos resultados assinados @drarielmerino.", detalle: "Registros que permitem análise biomecânica e justificam cada decisão clínica." },
     ],
     ru: [
-        { titulo: "Цифровой внутриротовой сканер", descripcion: "Сканер записывает геометрию полости рта без слепочной массы с точностью до 10 микрон менее чем за 3 минуты.", detalle: "Внутриротовой сканер iTero Element 5D." },
-        { titulo: "3D-дизайн улыбки", descripcion: "Вы видите проект улыбки на экране до вмешательства. Мы вместе вносим поправки и начинаем лечение после согласования.", detalle: "Методика DSD (Digital Smile Design)." },
-        { titulo: "Собственная лаборатория CAD/CAM", descripcion: "Виниры и коронки проектируют в цифровом виде и изготавливают на высокоточных фрезерных станках в нашей лаборатории.", detalle: "Высокопрочная керамика e.max и Vita Suprinity." },
-        { titulo: "Протокол клинической фотографии", descripcion: "Каждый случай фотографируем до, во время и после лечения. По этим снимкам @drarielmerino представляет результаты.", detalle: "Снимки помогают провести биомеханический анализ и документировать клинические решения." },
+        { titulo: "Цифровой внутриротовой сканер", descripcion: "Без пасты. Без слепков. Без тревоги. Мы фиксируем геометрию вашего рта с точностью 10 микрон менее чем за 3 минуты.", detalle: "iTero Element 5D — тот же сканер, которым пользуются лучшие клиники Нью-Йорка и Мадрида." },
+        { titulo: "3D-дизайн улыбки", descripcion: "Ваша новая улыбка существует на экране до того, как мы прикоснёмся хотя бы к одному зубу. Вы её видите, одобряете, мы корректируем. Затем воплощаем.", detalle: "Программа DSD — Digital Smile Design. Международный стандарт авторской эстетической стоматологии." },
+        { titulo: "Лаборатория CAD/CAM", descripcion: "Виниры и коронки проектируются в цифровом виде и изготавливаются на прецизионных фрезерных станках. Нулевая вероятность человеческой ошибки при изготовлении.", detalle: "Материалы e.max и Vita Suprinity — высокопрочная керамика, которую используют лучшие лаборатории мира." },
+        { titulo: "Протокол клинической фотографии", descripcion: "Каждый случай документируется профессиональной клинической фотосъёмкой до, во время и после лечения. Это основа подписанных результатов @drarielmerino.", detalle: "Снимки позволяют проводить биомеханический анализ и обосновывают каждое клиническое решение." },
     ],
 };
 
@@ -104,18 +104,18 @@ const UI = {
         eyebrow: "Tecnologia clínica",
         h2a: "O processo que torna",
         h2b: "o resultado possível",
-        lead: "Além da experiência clínica, cada caso conta com uma sequência de tecnologias e com o laboratório próprio para aumentar a precisão em cada etapa.",
+        lead: "O talento clínico não basta. Por trás de cada caso há uma cadeia de tecnologia para aumentar a precisão em cada etapa.",
         cta: "Consultar pelo WhatsApp",
         wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20a%20tecnologia%20da%20AM%20Est%C3%A9tica%20Dental.",
         secondary: "Conhecer a clínica e a tecnologia",
-        visualCaption: "Planejamento do seu sorriso em 3D",
+        visualCaption: "Desenhando o seu sorriso em 3D",
         visualAlt: "Design digital do sorriso em 3D com escaneamento de precisão na AM Estética Dental, Puerto Madero",
     },
     ru: {
         eyebrow: "Технологии клиники",
         h2a: "Как мы работаем",
         h2b: "над результатом",
-        lead: "Клинический опыт дополняют цифровые технологии и собственная лаборатория. Они помогают повысить точность на каждом этапе лечения.",
+        lead: "Одного клинического таланта недостаточно. За каждым случаем стоит цепочка технологий, которые помогают повысить точность на каждом этапе лечения.",
         cta: "Написать в WhatsApp",
         wa: "https://api.whatsapp.com/send?phone=5491170219298&text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B5%20%D0%BE%20%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%D1%85%20AM%20Est%C3%A9tica%20Dental.",
         secondary: "Клиника и технологии",

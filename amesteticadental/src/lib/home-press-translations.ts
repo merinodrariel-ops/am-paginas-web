@@ -18,7 +18,7 @@ export const HOME_PRESS_TRANSLATIONS: Record<
     en: {
         "lanacion-regeneracion": {
             titular: "Japanese researchers advance a treatment that might regrow teeth",
-            extracto: "La Nación consulted Dr. Merino on an experimental Japanese drug that blocks the USAG-1 gene.",
+            extracto: "La Nación consulted Dr. Merino on an experimental Japanese drug that blocks the USAG-1 gene to grow new teeth.",
             cita: "All indications suggest the drug will be similar to a vaccine administered intravenously",
         },
         "lanacion-guia-alimentaria": {
@@ -49,14 +49,14 @@ export const HOME_PRESS_TRANSLATIONS: Record<
         "infobae-posturas-dormir": {
             titular: "Sleeping positions that can improve or worsen sleep, according to specialists",
             extracto:
-                "Infobae consulted Dr. Merino on bruxism and sleep quality.",
+                "Consulted by Infobae on the weight of bruxism in sleep quality: almost 80% of the population has some trait of it.",
             cita: "Bruxism is like a pandemic",
         },
     },
     pt: {
         "lanacion-regeneracion": {
             titular: "Cientistas japoneses avançam em um tratamento que pode regenerar dentes",
-            extracto: "O jornal La Nación consultou o Dr. Merino sobre um medicamento experimental japonês que bloqueia o gene USAG-1.",
+            extracto: "O jornal La Nación consultou o Dr. Merino sobre um medicamento experimental japonês que bloqueia o gene USAG-1 para fazer crescer novos dentes.",
             cita: "Tudo indica que o medicamento será semelhante a uma vacina administrada por via intravenosa",
         },
         "lanacion-guia-alimentaria": {
@@ -88,12 +88,13 @@ export const HOME_PRESS_TRANSLATIONS: Record<
             titular: "As posições para dormir que podem melhorar ou piorar o sono, segundo especialistas",
             extracto:
                 "Consultado pela Infobae sobre o peso do bruxismo na qualidade do sono: quase 80% da população tem algum traço.",
+            cita: "O bruxismo é como uma pandemia",
         },
     },
     ru: {
         "lanacion-regeneracion": {
             titular: "Японские учёные продвинулись в разработке метода, который может восстановить зубы",
-            extracto: "La Nación проконсультировалась с доктором Мерино об экспериментальном японском препарате, блокирующем ген USAG-1.",
+            extracto: "La Nación проконсультировалась с доктором Мерино об экспериментальном японском препарате, блокирующем ген USAG-1, чтобы вырастить новые зубы.",
             cita: "Всё указывает на то, что препарат будет похож на вакцину, которую вводят внутривенно",
         },
         "lanacion-guia-alimentaria": {
@@ -125,6 +126,7 @@ export const HOME_PRESS_TRANSLATIONS: Record<
             titular: "Позы для сна, которые могут улучшить или ухудшить сон, по мнению специалистов",
             extracto:
                 "Консультация для Infobae о влиянии бруксизма на качество сна: почти у 80% населения есть его признаки.",
+            cita: "Бруксизм — это как пандемия",
         },
     },
 };

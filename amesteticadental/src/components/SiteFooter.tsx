@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { localizedPath, type SiteLocale } from "@/lib/i18n-routes";
 
 // Footer global con el mapa completo del sitio.
 //
@@ -107,114 +108,117 @@ const COLUMNAS_ES: Columna[] = [
     },
 ];
 
-const COLUMNAS_EN: Columna[] = [
-    {
-        titulo: "Treatments",
-        enlaces: [
-            { href: "/en/porcelain-veneers-buenos-aires", label: "Porcelain veneers" },
+// Los pies en inglés, portugués y ruso se arman a partir del mapa en español,
+// para que cada idioma tenga los mismos enlaces que el original. Cada enlace va a
+// la versión traducida si existe; si no, a la página en español.
+type Traducido = Exclude<SiteLocale, "es">;
+
+const ETIQUETAS: Record<string, Record<Traducido, string>> = {
+    "/carillas-dentales": { en: "Dental veneers", pt: "Facetas dentárias", ru: "Зубные виниры" },
+    "/carillas-de-resina": { en: "Composite veneers", pt: "Facetas de resina", ru: "Композитные виниры" },
+    "/carillas-de-resina-impresas-3d": { en: "3D-printed veneers", pt: "Facetas impressas em 3D", ru: "Виниры с 3D-печатью" },
+    "/lentes-de-contacto-dental": { en: "Dental contact lenses", pt: "Lentes de contato dental", ru: "Люминиры (ультратонкие виниры)" },
+    "/carillas-sin-desgaste": { en: "Minimal-prep veneers", pt: "Facetas de mínimo desgaste", ru: "Виниры с минимальным стачиванием" },
+    "/diseno-de-sonrisa": { en: "Smile design", pt: "Design de sorriso", ru: "Дизайн улыбки" },
+    "/alineadores-invisibles": { en: "Invisible aligners", pt: "Alinhadores invisíveis", ru: "Невидимые элайнеры" },
+    "/alineadores-invisibles-impresos-3d": { en: "3D-printed aligners", pt: "Alinhadores impressos em 3D", ru: "Элайнеры с 3D-печатью" },
+    "/invisalign": { en: "Invisalign", pt: "Invisalign", ru: "Invisalign" },
+    "/implantes-dentales-buenos-aires": { en: "Dental implants", pt: "Implantes dentários", ru: "Дентальные имплантаты" },
+    "/coronas-y-fundas-dentales": { en: "Crowns and caps", pt: "Coroas e capas", ru: "Коронки" },
+    "/puentes-dentales": { en: "Dental bridges", pt: "Pontes dentárias", ru: "Зубные мосты" },
+    "/periodoncia-precio-buenos-aires": { en: "Periodontics", pt: "Periodontia", ru: "Пародонтология" },
+    "/bruxismo-desgaste-dental-carillas-ceramicas": { en: "Bruxism and wear", pt: "Bruxismo e desgaste", ru: "Бруксизм и стираемость" },
+    "/estetica-dental": { en: "Dental aesthetics", pt: "Estética dental", ru: "Эстетика зубов" },
+    "/odontologia-estetica-buenos-aires": { en: "Cosmetic dentistry", pt: "Odontologia estética", ru: "Эстетическая стоматология" },
+    "/rehabilitacion-oral": { en: "Oral rehabilitation", pt: "Reabilitação oral", ru: "Реабилитация полости рта" },
+    "/placas-neuromiorrelajantes-bruxismo": { en: "Bruxism splints", pt: "Placas para bruxismo", ru: "Капы от бруксизма" },
+    "/salud-bucal-y-longevidad": { en: "Oral health and longevity", pt: "Saúde bucal e longevidade", ru: "Здоровье полости рта и долголетие" },
+    "/precio-carillas-dentales-buenos-aires": { en: "Veneers investment", pt: "Investimento em facetas", ru: "Стоимость виниров" },
+    "/dientes-de-porcelana-carillas-precio": { en: "Porcelain veneers", pt: "Facetas de porcelana", ru: "Керамические виниры" },
+    "/diseno-de-sonrisa-precio-buenos-aires": { en: "Smile design investment", pt: "Investimento em design de sorriso", ru: "Стоимость дизайна улыбки" },
+    "/lentes-de-contacto-dental-precio-buenos-aires": { en: "Contact lenses investment", pt: "Investimento em lentes de contato", ru: "Стоимость люминиров" },
+    "/precio-implantes-dentales-buenos-aires": { en: "Implants investment", pt: "Investimento em implantes", ru: "Стоимость имплантации" },
+    "/blanqueamiento-dental-precio-buenos-aires": { en: "Whitening investment", pt: "Investimento em clareamento", ru: "Стоимость отбеливания" },
+    "/alineadores-invisibles-buenos-aires": { en: "Aligners in Buenos Aires", pt: "Alinhadores em Buenos Aires", ru: "Элайнеры в Буэнос-Айресе" },
+    "/financiacion": { en: "Financing", pt: "Financiamento", ru: "Финансирование" },
+    "/bruxismo-botox-placa-precio-buenos-aires": { en: "Bruxism splints investment", pt: "Investimento em placas para bruxismo", ru: "Стоимость капы от бруксизма" },
+    "/casos-antes-y-despues": { en: "Before and after", pt: "Antes e depois", ru: "До и после" },
+    "/opiniones": { en: "Reviews", pt: "Opiniões", ru: "Отзывы" },
+    "/blog": { en: "Blog", pt: "Blog", ru: "Блог" },
+    "/prensa": { en: "Press", pt: "Imprensa", ru: "Пресса" },
+    "/sonrisa": { en: "Smile simulator", pt: "Simulador de sorriso", ru: "Симулятор улыбки" },
+    "/simulador-diseno-de-sonrisa-ia": { en: "AI smile simulator", pt: "Simulador de sorriso com IA", ru: "Симулятор улыбки с ИИ" },
+    "/carillas-dentales-naturales-antes-y-despues": { en: "Natural smile cases", pt: "Casos de sorriso natural", ru: "Случаи естественной улыбки" },
+    "/carillas-blanqueamiento-o-restauraciones": { en: "Veneers vs. restorations", pt: "Facetas vs restaurações", ru: "Виниры или реставрации" },
+    "/carillas-vs-alineadores": { en: "Veneers vs. aligners", pt: "Facetas vs alinhadores", ru: "Виниры или элайнеры" },
+    "/carillas-de-porcelana-vs-resina": { en: "Porcelain vs. composite", pt: "Porcelana vs resina", ru: "Керамика или композит" },
+    "/donde-hacerse-carillas-buenos-aires": { en: "Where to get veneers", pt: "Onde fazer facetas", ru: "Где сделать виниры" },
+    "/dentista-puerto-madero": { en: "Dentist in Puerto Madero", pt: "Dentista em Puerto Madero", ru: "Стоматолог в Пуэрто-Мадеро" },
+    "/carillas-dentales-recoleta": { en: "Veneers in Recoleta", pt: "Facetas em Recoleta", ru: "Виниры в Реколете" },
+    "/carillas-dentales-palermo": { en: "Veneers in Palermo", pt: "Facetas em Palermo", ru: "Виниры в Палермо" },
+    "/carillas-dentales-belgrano": { en: "Veneers in Belgrano", pt: "Facetas em Belgrano", ru: "Виниры в Бельграно" },
+    "/turismo-dental": { en: "Dental tourism", pt: "Turismo odontológico", ru: "Стоматологический туризм" },
+    "/clinica": { en: "The clinic", pt: "A clínica", ru: "Клиника" },
+    "/dr-ariel-merino": { en: "Dr. Ariel Merino", pt: "Dr. Ariel Merino", ru: "Доктор Ариэль Мерино" },
+    "/equipo-am": { en: "Team AM", pt: "Equipe AM", ru: "Команда AM" },
+    "/franquicias": { en: "AM franchises", pt: "Franquias AM", ru: "Франшиза AM" },
+    "/contacto": { en: "Contact", pt: "Contato", ru: "Контакты" },
+    "/privacidad": { en: "Privacy policy", pt: "Política de privacidade", ru: "Политика конфиденциальности" },
+    "/trabaja-en-am": { en: "Work at AM", pt: "Trabalhe na AM", ru: "Работа в AM" },
+};
+
+const TITULOS: Record<Traducido, string[]> = {
+    en: ["Treatments", "Investment", "Results", "Buenos Aires", "AM"],
+    pt: ["Tratamentos", "Investimento", "Resultados", "Buenos Aires", "AM"],
+    ru: ["Лечение", "Стоимость", "Результаты", "Буэнос-Айрес", "AM"],
+};
+
+// Enlaces que sólo existen en cada idioma, por índice de columna.
+const PROPIOS: Record<Traducido, Record<number, Enlace[]>> = {
+    en: {
+        0: [
             { href: "/en/ultra-thin-veneers-buenos-aires", label: "Ultra-thin veneers" },
-            { href: "/en/smile-design-buenos-aires", label: "Smile design" },
-            { href: "/en/invisible-aligners-buenos-aires", label: "Invisible aligners" },
-            { href: "/en/dental-implants-buenos-aires", label: "Dental implants" },
             { href: "/en/teeth-whitening-buenos-aires", label: "Teeth whitening" },
-            { href: "/en/cosmetic-dentistry-buenos-aires", label: "Cosmetic dentistry" },
         ],
-    },
-    {
-        titulo: "Costs",
-        enlaces: [
-            { href: "/en/veneers-cost-buenos-aires", label: "Veneers cost" },
-            { href: "/en/blog/veneers-cost-argentina", label: "Veneers cost in Argentina" },
-            { href: "/en/dental-tourism-argentina", label: "Dental tourism" },
-        ],
-    },
-    {
-        titulo: "Results",
-        enlaces: [
-            { href: "/en/before-after", label: "Before & after" },
-            { href: "/en/reviews", label: "Reviews" },
-            { href: "/en/blog", label: "Blog" },
-            { href: "/en/press", label: "Press" },
-            { href: "/en/smile-simulator", label: "Smile simulator" },
-            { href: "/en/porcelain-vs-composite-veneers", label: "Porcelain vs composite" },
-            { href: "/en/veneers-vs-aligners", label: "Veneers vs aligners" },
-        ],
-    },
-    {
-        titulo: "Read",
-        enlaces: [
+        1: [{ href: "/en/blog/veneers-cost-argentina", label: "Veneers cost in Argentina" }],
+        2: [
             { href: "/en/blog/do-veneers-damage-your-teeth", label: "Do veneers damage your teeth?" },
             { href: "/en/blog/how-long-do-porcelain-veneers-last", label: "How long do veneers last?" },
         ],
+        4: [{ href: "/", label: "Sitio en español" }],
     },
-    {
-        titulo: "AM",
-        enlaces: [
-            { href: "/en/clinic", label: "The clinic" },
-            { href: "/en/dr-ariel-merino", label: "Dr. Ariel Merino" },
-            { href: "/en/team", label: "Team AM" },
-            { href: "/en/contact", label: "Contact" },
-            { href: "/", label: "Sitio en español" },
-        ],
-    },
-];
-
-const COLUMNAS_PT: Columna[] = [
-    {
-        titulo: "Tratamentos",
-        enlaces: [
-            { href: "/pt/lentes-de-contato-dental-buenos-aires", label: "Lentes de contato dental" },
-            { href: "/pt/facetas-de-porcelana-buenos-aires", label: "Facetas de porcelana" },
-            { href: "/pt/design-de-sorriso-buenos-aires", label: "Design de sorriso" },
-            { href: "/pt/implantes-dentarios-buenos-aires", label: "Implantes dentários" },
-            { href: "/pt/clareamento-dental-buenos-aires", label: "Clareamento dental" },
-        ],
-    },
-    {
-        titulo: "Custos",
-        enlaces: [
-            { href: "/pt/preco-facetas-dentarias-buenos-aires", label: "Preço das facetas" },
-            { href: "/pt/turismo-odontologico-buenos-aires", label: "Turismo odontológico" },
-        ],
-    },
-    {
-        titulo: "AM",
-        enlaces: [
+    pt: {
+        4: [
             { href: "/pt", label: "Início" },
             { href: "/", label: "Sitio en español" },
             { href: "/en", label: "English site" },
         ],
     },
-];
-
-const COLUMNAS_RU: Columna[] = [
-    {
-        titulo: "Лечение",
-        enlaces: [
-            { href: "/ru/porcelain-veneers-buenos-aires", label: "Виниры" },
-            { href: "/ru/dental-implants-buenos-aires", label: "Имплантация зубов" },
-            { href: "/ru/smile-design-buenos-aires", label: "Дизайн улыбки" },
-            { href: "/ru/teeth-whitening-buenos-aires", label: "Отбеливание зубов" },
-            { href: "/ru/invisible-aligners-buenos-aires", label: "Элайнеры" },
-        ],
-    },
-    {
-        titulo: "Стоимость",
-        enlaces: [
-            { href: "/ru/veneers-cost-buenos-aires", label: "Стоимость виниров" },
-            { href: "/ru/dental-implants-cost-buenos-aires", label: "Стоимость имплантации" },
-        ],
-    },
-    {
-        titulo: "AM",
-        enlaces: [
+    ru: {
+        4: [
             { href: "/ru", label: "Главная" },
             { href: "/", label: "На испанском" },
             { href: "/en", label: "На английском" },
             { href: "/pt", label: "На португальском" },
         ],
     },
-];
+};
+
+function columnasTraducidas(locale: Traducido): Columna[] {
+    return COLUMNAS_ES.map((columna, indice) => ({
+        titulo: TITULOS[locale][indice],
+        enlaces: [
+            ...columna.enlaces
+                // "/en" es el acceso al sitio en inglés: cada idioma trae los suyos.
+                .filter((enlace) => enlace.href !== "/en")
+                .map((enlace) => ({
+                    href: localizedPath(enlace.href, locale),
+                    label: ETIQUETAS[enlace.href][locale],
+                })),
+            ...(PROPIOS[locale][indice] ?? []),
+        ],
+    }));
+}
 
 const COPY = {
     es: {
@@ -252,11 +256,7 @@ export default function SiteFooter() {
         : pathname === "/pt" || pathname.startsWith("/pt/") ? "pt"
         : pathname === "/ru" || pathname.startsWith("/ru/") ? "ru"
         : "es";
-    const columnas =
-        locale === "en" ? COLUMNAS_EN
-        : locale === "pt" ? COLUMNAS_PT
-        : locale === "ru" ? COLUMNAS_RU
-        : COLUMNAS_ES;
+    const columnas = locale === "es" ? COLUMNAS_ES : columnasTraducidas(locale);
     const t = COPY[locale];
 
     return (
@@ -270,7 +270,7 @@ export default function SiteFooter() {
                             </h2>
                             <ul className="space-y-2.5">
                                 {columna.enlaces.map((enlace) => (
-                                    <li key={enlace.href}>
+                                    <li key={`${enlace.href}-${enlace.label}`}>
                                         <Link
                                             href={enlace.href}
                                             className="font-manrope text-[13px] font-light leading-snug text-crema/45 transition-colors hover:text-oro"
@@ -289,7 +289,7 @@ export default function SiteFooter() {
                 <span>{t.direccion}</span>
                 <div className="flex items-center gap-3">
                     <Link href="/privacidad" className="hover:text-oro transition-colors">
-                        Política de Privacidad
+                        {locale === "es" ? "Política de Privacidad" : ETIQUETAS["/privacidad"][locale]}
                     </Link>
                     <span>·</span>
                     <span>{t.legal}</span>

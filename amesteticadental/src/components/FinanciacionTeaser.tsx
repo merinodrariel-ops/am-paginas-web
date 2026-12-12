@@ -12,23 +12,23 @@ const COPY = {
   en: {
     eyebrow: "In-house financing",
     title: "Smile today.",
-    accent: "Pay over time.",
-    lead: "We know it can be difficult to make this investment all at once. Our in-house financing plan lets you start treatment when you’re ready and spread the investment over time.",
-    cta: "Explore our financing options"
+    accent: "Pay later.",
+    lead: "We know not everyone can take on an investment of this size all at once. That is why we designed our own financing plan, so your treatment starts when you decide — not when you finish saving up the full amount.",
+    cta: "See how we finance your smile"
   },
   pt: {
     eyebrow: "Financiamento próprio",
     title: "Sorria hoje.",
-    accent: "Pague em parcelas.",
-    lead: "Sabemos que nem sempre é possível fazer esse investimento de uma só vez. Nosso plano de financiamento próprio permite iniciar o tratamento quando você estiver pronto e distribuir o investimento ao longo do tempo.",
-    cta: "Conheça as opções de financiamento"
+    accent: "Pague depois.",
+    lead: "Sabemos que nem todos podem arcar com um investimento dessa magnitude de uma só vez. Por isso criamos um plano de financiamento próprio, para que o seu tratamento comece quando você decidir — não quando terminar de juntar todo o valor.",
+    cta: "Conheça como financiamos o seu sorriso"
   },
   ru: {
     eyebrow: "Финансирование от клиники",
-    title: "Начните лечение сейчас.",
-    accent: "Оплачивайте частями.",
-    lead: "Не всегда удобно вносить всю сумму сразу. Наша программа финансирования позволяет начать лечение, когда вы готовы, и распределить платежи во времени.",
-    cta: "Узнать об условиях финансирования"
+    title: "Улыбайтесь сегодня.",
+    accent: "Платите потом.",
+    lead: "Мы понимаем, что не каждый может внести такую сумму за один раз. Поэтому мы создали собственную программу финансирования, чтобы лечение начиналось тогда, когда решите вы, — а не когда вы накопите всю сумму.",
+    cta: "Узнайте, как мы финансируем вашу улыбку"
   }
 };
 
