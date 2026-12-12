@@ -167,22 +167,22 @@ export default function DrMerinoEnPage() {
               />
             </div>
             <div>
-            <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">Training and trajectory</span>
-            <h2 className="text-3xl md:text-4xl font-manrope font-light text-crema leading-tight mb-10">
-              A practice built around{" "}
-              <span className="font-cormorant italic text-oro">one thing only</span>
-            </h2>
-            <div className="space-y-6 max-w-3xl">
-              <p className="text-crema/70 font-manrope text-base leading-relaxed">
-                Ariel Merino trained as a dentist at UCALP and completed a postgraduate degree in Oral Rehabilitation and Aesthetics at AOA. Since then he has oriented his entire practice toward treatments where the visual result has to live up to the patient&apos;s face, profession and lifestyle.
-              </p>
-              <p className="text-crema/70 font-manrope text-base leading-relaxed">
-                At AM Estética Dental he works on porcelain veneer cases, ultra-thin veneers, digital smile design and complex aesthetic rehabilitations. The focus is not on doing more, but on intervening as little as necessary to achieve a decisive, natural change.
-              </p>
-              <p className="text-crema/70 font-manrope text-base leading-relaxed">
-                He was a guest lecturer in prosthodontics at the <strong className="text-crema">University of Pennsylvania School of Dental Medicine (Penn Dental)</strong>, where he lectured on Full Veneers.
-              </p>
-            </div>
+              <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">Training and trajectory</span>
+              <h2 className="text-3xl md:text-4xl font-manrope font-light text-crema leading-tight mb-10">
+                A practice built around{" "}
+                <span className="font-cormorant italic text-oro">one thing only</span>
+              </h2>
+              <div className="space-y-6 max-w-3xl">
+                <p className="text-crema/70 font-manrope text-base leading-relaxed">
+                  Ariel Merino trained as a dentist at UCALP and completed a postgraduate degree in Oral Rehabilitation and Aesthetics at AOA. Since then he has oriented his entire practice toward treatments where the visual result has to live up to the patient&apos;s face, profession and lifestyle.
+                </p>
+                <p className="text-crema/70 font-manrope text-base leading-relaxed">
+                  At AM Estética Dental he works on porcelain veneer cases, ultra-thin veneers, digital smile design and complex aesthetic rehabilitations. The focus is not on doing more, but on intervening as little as necessary to achieve a decisive, natural change.
+                </p>
+                <p className="text-crema/70 font-manrope text-base leading-relaxed">
+                  He was a guest lecturer in prosthodontics at the <strong className="text-crema">University of Pennsylvania School of Dental Medicine (Penn Dental)</strong>, where he lectured on Full Veneers.
+                </p>
+              </div>
             </div>
           </div>
         </section>

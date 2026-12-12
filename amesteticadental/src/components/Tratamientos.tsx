@@ -138,7 +138,7 @@ const tratamientos = [
             alt: "Prótesis estéticas, coronas y puentes dentales — AM Estética Dental, Puerto Madero",
         },
     },
-];
+] as const;
 
 const quickLinks = [
     { label: "Inversión en carillas", tone: "Para quien busca: cuánto cuesta", href: "/precio-carillas-dentales-buenos-aires" },
@@ -158,7 +158,7 @@ const quickLinks = [
 
 type TreatmentCopy = { nombre: string; tagline: string; descripcion: string; alt: string };
 
-const TREATMENT_COPY: Record<Exclude<SiteLocale, "es">, Record<string, TreatmentCopy>> = {
+const TREATMENT_COPY: Record<Exclude<SiteLocale, "es">, Record<(typeof tratamientos)[number]["id"], TreatmentCopy>> = {
     en: {
         "01": { nombre: "Digital Smile Design", tagline: "See your result before we start", descripcion: "We design your new smile in 3D before touching a single tooth. You see the result, you approve it, and only then do we execute it with millimetric precision. No surprises. No blind faith.", alt: "Digital 3D smile design — AM Estética Dental, Puerto Madero, Buenos Aires" },
         "02": { nombre: "Porcelain Veneers", tagline: "Ultra-definition porcelain and composite", descripcion: "Minimally invasive porcelain veneers and ultra-thin veneers that correct color, shape and size in just a few sessions. Maximum durability with the least possible tooth preparation. The favourite of patients who want immediate, permanent results.", alt: "Ultra-definition porcelain veneers — AM Estética Dental, Puerto Madero" },

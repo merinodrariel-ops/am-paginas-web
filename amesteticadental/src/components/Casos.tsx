@@ -67,12 +67,15 @@ export default function Casos({ lang = "es" }: { lang?: SiteLocale }) {
     const ui = UI[lang];
     const cases = CASOS_DESTACADOS.map((caso) => {
         const item = lang === "en" ? localizeCaso(caso, "en") : caso;
+        const coverIndex = caso.fotos.findIndex((foto) => foto.src === caso.fotoPortada.src);
+        const coverAlt = lang === "en" ? caso.en?.fotos?.[coverIndex]?.alt : undefined;
         const translation = lang === "pt" || lang === "ru" ? HOME_CASE_COPY[caso.slug]?.[lang] : undefined;
         return {
             ...item,
             href: lang === "en" && item.tieneTraduccionEn ? `/en/cases/${caso.slug}` : `/casos/${caso.slug}`,
             categoria: item.categorias[0],
-            alt: item.fotoPortada.alt,
+            fotoPortada: caso.fotoPortada,
+            alt: coverAlt ?? caso.fotoPortada.alt,
             ...translation,
             textLang: lang !== "es" && !(lang === "en" && item.tieneTraduccionEn) && !translation ? "es" : undefined,
         };
