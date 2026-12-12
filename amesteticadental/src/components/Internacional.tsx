@@ -4,15 +4,15 @@ import MapaSedes from "@/components/MapaSedes";
 
 const COPY = {
   es: {
-    eyebrow: "Sedes internacionales de AM Estética Dental",
+    eyebrow: "La única clínica argentina con sede internacional",
     title: "De Puerto Madero",
     accent: "a Carrasco.",
-    lead: "AM Estética Dental está construyendo su segunda sede en Montevideo. La clínica operará con el mismo equipo, el mismo método y laboratorio propio.",
+    lead: "AM Estética Dental está construyendo su segunda sede en Montevideo. No es una franquicia ni una representación: es la misma clínica, con el mismo equipo, el mismo método y laboratorio propio. Ninguna otra clínica de estética dental argentina opera así.",
     continents: "continentes de origen entre los pacientes que ya se tratan con el método AM.",
-    lab: "laboratorio propio que ayuda a acortar los tiempos de confección.",
+    lab: "laboratorio propio: la pieza que permite resolver en días lo que normalmente lleva meses.",
     direct: "intermediarios entre el diagnóstico y la pieza terminada. El técnico está en la clínica.",
     follow: "Seguí los avances de la obra en",
-    alt: "Mapa de las sedes de AM Estética Dental en Puerto Madero, Buenos Aires, y Carrasco, Montevideo"
+    alt: "Mapa de las sedes internacionales de AM Estética Dental: Puerto Madero en Buenos Aires, Argentina, y zona Carrasco en Montevideo, Uruguay"
   },
   en: {
     eyebrow: "AM Estética Dental’s international locations",

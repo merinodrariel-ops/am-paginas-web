@@ -10,10 +10,6 @@ export const faqData = [
         respuesta: "El valor de las carillas depende del material (porcelana o resina), la cantidad de piezas y el estado inicial de tu dentición. En AM Estética Dental trabajamos con valores en USD y ofrecemos financiación propia con tasa fija del 18% anual. La evaluación inicial nos permite definir alcance, tiempos y presupuesto con precisión.",
     },
     {
-        pregunta: "¿Las carillas requieren preparar el esmalte?",
-        respuesta: "En la mayoría de los casos hace falta una preparación mínima, incluso con carillas ultrafinas. El grado de preparación depende del caso. En la evaluación inicial te explicamos cuánto hace falta y cómo buscamos preservar la mayor cantidad de esmalte posible.",
-    },
-    {
         pregunta: "¿Cuánto dura el proceso de diseño de sonrisa?",
         respuesta: "El proceso completo de diseño de sonrisa digital con carillas de porcelana se realiza en 2 a 3 sesiones en un período de 2 a 4 semanas. En la primera sesión diseñamos digitalmente tu sonrisa y te mostramos el resultado antes de empezar. Solo cuando lo aprobás, avanzamos con el tratamiento.",
     },

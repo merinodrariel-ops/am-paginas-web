@@ -13,6 +13,7 @@ const COPY = {
   es: {
     name: "Implante dental Neodent del Grupo Straumann en animación 3D",
     description: "Animación 3D de un implante dental Neodent del Grupo Straumann utilizado en AM Estética Dental, Puerto Madero, Buenos Aires.",
+    label: "Implante dental Neodent del Grupo Straumann en animación tecnológica 3D — AM Estética Dental, Puerto Madero",
     badge: "Grupo Straumann · Tecnología 3D",
     caption: "Geometría y superficie de un implante Neodent® del Grupo Straumann®.",
   },
@@ -67,7 +68,7 @@ export default function ImplantHeroVideo({ lang = "es" }: { lang?: keyof typeof 
         playsInline
         preload="metadata"
         poster={POSTER_URL}
-        aria-label={copy.name}
+        aria-label={"label" in copy ? copy.label : copy.name}
         className="absolute inset-0 h-full w-full object-cover"
       >
         <source src={VIDEO_URL} />

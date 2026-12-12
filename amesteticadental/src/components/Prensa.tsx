@@ -225,11 +225,13 @@ export default function Prensa({ lang = "es" }: { lang?: SiteLocale }) {
                         </a>
                     ))}
                 </div>
-                <div className="mt-8 text-center">
-                    <Link href={localizedPath("/prensa", lang)} className="text-oro underline underline-offset-4 hover:text-crema">
-                        {ui.todas}
-                    </Link>
-                </div>
+                {lang !== "es" && (
+                    <div className="mt-8 text-center">
+                        <Link href={localizedPath("/prensa", lang)} className="text-oro underline underline-offset-4 hover:text-crema">
+                            {ui.todas}
+                        </Link>
+                    </div>
+                )}
             </div>
 
         </section>

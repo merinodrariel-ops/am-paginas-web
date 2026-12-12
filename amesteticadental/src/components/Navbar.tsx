@@ -163,6 +163,8 @@ export default function Navbar() {
         : locale === "ru" ? FEATURED_LINKS_RU
         : FEATURED_LINKS;
     const t = COPY[locale];
+    // El sitio en español conserva el menú publicado; el menú compacto es para EN/PT/RU.
+    const isEs = locale === "es";
 
     const containerRef = useRef<HTMLDivElement>(null);
     const navRef = useRef<HTMLDivElement>(null);
@@ -221,16 +223,16 @@ export default function Navbar() {
             {/* ── Desktop nav pill */}
             <nav
                 ref={navRef}
-                className="
+                className={`
                     flex items-center justify-between
                     px-6 py-3
-                    w-full max-w-7xl
+                    w-full ${isEs ? "max-w-6xl" : "max-w-7xl"}
                     rounded-full
                     bg-white/5 backdrop-blur-md border border-white/10
                     text-crema
                     transition-colors duration-300
                     [&.nav-scrolled]:bg-carbon/95 [&.nav-scrolled]:border-oro/20 [&.nav-scrolled]:shadow-[0_0_40px_rgba(242,185,13,0.08)]
-                "
+                `}
             >
                 {/* Logo */}
                 <div className="flex-none">
@@ -247,8 +249,8 @@ export default function Navbar() {
                 </div>
 
                 {/* Links — hidden on mobile */}
-                <div className="hidden 2xl:flex min-w-0 flex-1 justify-center gap-4 px-3 items-center text-[12px] font-medium tracking-wide font-manrope">
-                    {navLinks.slice(0, 6).map((l) => (
+                <div className={`${isEs ? "hidden lg:flex flex-1 justify-center gap-5" : "hidden 2xl:flex min-w-0 flex-1 justify-center gap-4 px-3"} items-center text-[12px] font-medium tracking-wide font-manrope`}>
+                    {(isEs ? navLinks : navLinks.slice(0, 6)).map((l) => (
                         <Link
                             key={l.label}
                             href={l.href}
@@ -272,7 +274,7 @@ export default function Navbar() {
                         >{t.cta}</CometButton>
                     </div>
                     <button
-                        className="p-1.5 text-crema/70 hover:text-crema transition-colors"
+                        className={`${isEs ? "lg:hidden " : ""}p-1.5 text-crema/70 hover:text-crema transition-colors`}
                         onClick={() => setMobileOpen((v) => !v)}
                         aria-label={t.menu}
                         aria-expanded={mobileOpen}
@@ -283,7 +285,7 @@ export default function Navbar() {
                 </div>
             </nav>
 
-            <div className="hidden 2xl:flex max-w-full items-center gap-2 mt-3 px-4 py-2 rounded-full border border-oro/10 bg-carbon/72 backdrop-blur-md text-[11px] font-manrope uppercase tracking-[0.22em] text-crema/45">
+            <div className={`${isEs ? "hidden lg:flex" : "hidden 2xl:flex max-w-full"} items-center gap-2 mt-3 px-4 py-2 rounded-full border border-oro/10 bg-carbon/72 backdrop-blur-md text-[11px] font-manrope uppercase tracking-[0.22em] text-crema/45`}>
                 <span className="text-oro/65">{t.explore}</span>
                 {featuredLinks.map((item) => (
                     <Link
@@ -298,7 +300,7 @@ export default function Navbar() {
 
             {/* ── Mobile dropdown */}
             {mobileOpen && (
-                <div id="site-menu" className="w-full max-w-5xl mt-2 rounded-2xl bg-carbon/97 border border-oro/15 backdrop-blur-md max-h-[calc(100dvh-6rem)] overflow-y-auto">
+                <div id="site-menu" className={`${isEs ? "lg:hidden overflow-hidden" : "max-h-[calc(100dvh-6rem)] overflow-y-auto"} w-full max-w-5xl mt-2 rounded-2xl bg-carbon/97 border border-oro/15 backdrop-blur-md`}>
                     <div className="flex flex-col py-4">
                         {navLinks.map((l) => (
                             <Link

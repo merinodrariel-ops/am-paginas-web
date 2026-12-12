@@ -141,11 +141,11 @@ const tratamientos = [
 ] as const;
 
 const quickLinks = [
-    { label: "Inversión en carillas", tone: "Para quien busca: cuánto cuesta", href: "/precio-carillas-dentales-buenos-aires" },
+    { label: "Carillas: precio", tone: "Para quien busca: cuánto cuesta", href: "/precio-carillas-dentales-buenos-aires" },
     { label: "Carillas vs Alineadores", tone: "Para quien compara: qué me conviene", href: "/carillas-vs-alineadores" },
     { label: "Porcelana vs Resina", tone: "Para quien elige material", href: "/carillas-de-porcelana-vs-resina" },
     { label: "Carillas impresas 3D", tone: "Para quien quiere lo más nuevo", href: "/carillas-de-resina-impresas-3d" },
-    { label: "Alineadores impresos en 3D", tone: "Para quien quiere el tratamiento más rápido", href: "/alineadores-invisibles-impresos-3d" },
+    { label: "Alineadores 3D sin ataches", tone: "Para quien quiere el tratamiento más rápido", href: "/alineadores-invisibles-impresos-3d" },
     // Dos entradas de bruxismo a propósito, porque son dos momentos distintos del
     // mismo problema: frenarlo antes de que rompa, o reconstruir lo ya roto. Quien
     // busca "botox para bruxismo" no quiere carillas, y al revés.
@@ -249,7 +249,7 @@ const UI = {
         h2b: "tiene su propio resultado",
         lead: "No hay dos sonrisas iguales. Por eso cada tratamiento se diseña alrededor de tu caso, tu inversión y el resultado clínico-estético que buscás.",
         consult: "Consultar",
-        more: "Ver más",
+        more: "Ver más →",
         waPrefix: "https://api.whatsapp.com/send?phone=5491170219298&text=Hola!%20Me%20interesa%20saber%20m%C3%A1s%20sobre%20",
         qlEyebrow: "Explorá por intención",
         qlH3a: "Las búsquedas que más acercan",

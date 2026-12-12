@@ -320,7 +320,7 @@ const SIM_COPY = {
     titleEnd: "antes de venir.",
     exampleBeforeAlt: "Antes de carillas cerámicas — AM Estética Dental",
     exampleAfterAlt: "Después de carillas cerámicas — AM Estética Dental",
-    afterTreatment: "Después",
+    afterTreatment: "Después IA",
     slide: "Deslizá para comparar",
     downloadLabel: "AM Estética Dental · Simulación orientativa",
     changePhoto: "Cambiar foto",

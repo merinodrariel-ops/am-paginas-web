@@ -10,7 +10,10 @@ const COPY = {
         numberLocale: "es-AR",
         total: "Valor total del tratamiento (USD)",
         deposit: "Anticipo",
+        depositOption: "% de anticipo",
         count: "Cantidad de cuotas",
+        countOption: " cuotas",
+        times: "x",
         monthlyPayment: "Cuota mensual",
         estimatedPayment: "Cobro mensual estimado",
         base: "Deuda base mensual",
@@ -23,7 +26,10 @@ const COPY = {
         numberLocale: "en-US",
         total: "Total treatment investment (USD)",
         deposit: "Deposit",
+        depositOption: "%",
         count: "Number of instalments",
+        countOption: "",
+        times: "×",
         monthlyPayment: "Monthly instalment",
         estimatedPayment: "Estimated monthly payment",
         base: "Monthly principal",
@@ -36,7 +42,10 @@ const COPY = {
         numberLocale: "pt-BR",
         total: "Investimento total no tratamento (USD)",
         deposit: "Entrada",
+        depositOption: "%",
         count: "Número de parcelas",
+        countOption: "",
+        times: "×",
         monthlyPayment: "Parcela mensal",
         estimatedPayment: "Pagamento mensal estimado",
         base: "Valor mensal sem juros",
@@ -49,7 +58,10 @@ const COPY = {
         numberLocale: "ru-RU",
         total: "Общая стоимость лечения (USD)",
         deposit: "Аванс",
+        depositOption: "%",
         count: "Количество платежей",
+        countOption: "",
+        times: "×",
         monthlyPayment: "Ежемесячный взнос",
         estimatedPayment: "Расчётный ежемесячный платёж",
         base: "Сумма в месяц без процентов",
@@ -117,7 +129,7 @@ export default function CalculadoraFinanciacion({ defaultMonto = 3600, lang = "e
                             className="w-full bg-carbon border border-oro/20 rounded-xl px-4 py-3 text-crema font-manrope text-sm focus:border-oro/50 focus:outline-none"
                         >
                             {[30, 50].map((percent) => (
-                                <option key={percent} value={percent}>{percent}%</option>
+                                <option key={percent} value={percent}>{`${percent}${copy.depositOption}`}</option>
                             ))}
                         </select>
                     </div>
@@ -132,7 +144,7 @@ export default function CalculadoraFinanciacion({ defaultMonto = 3600, lang = "e
                             className="w-full bg-carbon border border-oro/20 rounded-xl px-4 py-3 text-crema font-manrope text-sm focus:border-oro/50 focus:outline-none"
                         >
                             {[3, 6, 12].map((count) => (
-                                <option key={count} value={count}>{count}</option>
+                                <option key={count} value={count}>{`${count}${copy.countOption}`}</option>
                             ))}
                         </select>
                     </div>
@@ -144,7 +156,7 @@ export default function CalculadoraFinanciacion({ defaultMonto = 3600, lang = "e
                         <p className="text-crema font-manrope font-semibold text-2xl">${calculo.anticipo.toLocaleString(copy.numberLocale)} USD</p>
                     </div>
                     <div className="border border-oro/10 rounded-xl p-5 bg-carbon">
-                        <p className="text-crema/50 font-manrope text-xs uppercase tracking-widest mb-1">{copy.monthlyPayment} ({cuotas}×)</p>
+                        <p className="text-crema/50 font-manrope text-xs uppercase tracking-widest mb-1">{copy.monthlyPayment} ({cuotas}{copy.times})</p>
                         <p className="text-oro font-manrope font-semibold text-2xl">${calculo.cuota.toLocaleString(copy.numberLocale)} USD</p>
                     </div>
                     <div className="border border-oro/30 rounded-xl p-5 bg-oro/5">

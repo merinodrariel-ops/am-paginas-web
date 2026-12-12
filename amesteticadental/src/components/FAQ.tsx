@@ -78,7 +78,7 @@ export default function FAQ({ lang = "es" }: { lang?: SiteLocale }) {
                         >
                             <button
                                 aria-expanded={abierto === i}
-                                aria-controls={`${id}-${i}`}
+                                aria-controls={lang !== "es" || abierto === i ? `${id}-${i}` : undefined}
                                 onClick={() => setAbierto(abierto === i ? null : i)}
                                 className="w-full text-left px-6 py-5 flex items-center justify-between gap-4"
                             >
@@ -90,12 +90,15 @@ export default function FAQ({ lang = "es" }: { lang?: SiteLocale }) {
                                 </span>
                             </button>
 
-                            <div id={`${id}-${i}`} hidden={abierto !== i} className="px-6 pb-6">
-                                <div className="h-px bg-oro/10 mb-5" />
-                                <p className="text-crema-muted font-manrope text-sm leading-relaxed">
-                                    {faq.respuesta}
-                                </p>
-                            </div>
+                            {/* En español se mantiene lo publicado: solo la respuesta abierta está en el HTML. */}
+                            {(lang !== "es" || abierto === i) && (
+                                <div id={`${id}-${i}`} hidden={abierto !== i} className="px-6 pb-6">
+                                    <div className="h-px bg-oro/10 mb-5" />
+                                    <p className="text-crema-muted font-manrope text-sm leading-relaxed">
+                                        {faq.respuesta}
+                                    </p>
+                                </div>
+                            )}
                         </div>
                     ))}
                 </div>

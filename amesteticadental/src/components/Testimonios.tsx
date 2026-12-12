@@ -303,7 +303,7 @@ const UI = {
         googleLink: "Google Maps · Puerto Madero · ver todas →",
         allReviews: "★ Ver todas las reseñas en Google →",
         goTo: "Ir al testimonio",
-        review: "Reseña de Google",
+        review: "Google review",
         reviewSection: "Reseñas",
         verified: RESENAS.esVerificadas,
         eyebrow: "Testimonios",
