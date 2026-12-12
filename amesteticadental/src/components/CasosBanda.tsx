@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CASOS_STATIC, CASOS_STATIC_EN } from "@/data/casosStatic";
+import { CASOS_STATIC, CASOS_STATIC_EN, CASOS_STATIC_PT, CASOS_STATIC_RU } from "@/data/casosStatic";
 
 /**
  * Una franja de casos reales de la clinica, para las paginas que eran solo
@@ -109,9 +109,10 @@ export default function CasosBanda({
 
             <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
                 {elegidos.map((c) => {
-                    const en = CASOS_STATIC_EN[c.id];
-                    const alt = traducciones?.[c.id]?.alt ?? (lang === "en" && en ? en.alt : c.alt);
-                    const pie = traducciones?.[c.id]?.descripcion ?? (lang === "en" && en ? en.descripcion : c.descripcion);
+                    const traducido = traducciones?.[c.id]
+                        ?? (lang === "en" ? CASOS_STATIC_EN[c.id] : lang === "pt" ? CASOS_STATIC_PT[c.id] : lang === "ru" ? CASOS_STATIC_RU[c.id] : undefined);
+                    const alt = traducido?.alt ?? c.alt;
+                    const pie = traducido?.descripcion ?? c.descripcion;
                     return (
                         <Link
                             key={c.id}

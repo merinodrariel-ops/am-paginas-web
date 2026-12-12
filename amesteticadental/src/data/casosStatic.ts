@@ -187,3 +187,44 @@ export const CASOS_STATIC_EN: Record<string, CasoEn> = {
   "caso-15": { alt: "Eli's case — before ceramic veneer treatment — AM Estética Dental", tratamiento: "Ceramic Veneers", descripcion: "Eli's case — Before" },
   "caso-16": { alt: "Eli's case — after ceramic veneer treatment — AM Estética Dental", tratamiento: "Ceramic Veneers", descripcion: "Eli's case — After" },
 };
+
+/** Epígrafes y alt de la franja de casos en portugués y ruso. */
+export const CASOS_STATIC_PT: Record<string, { descripcion: string; alt: string }> = {
+  "featured-01": { descripcion: "Transformação extrema", alt: "Transformação extrema com facetas de porcelana — Dr. Ariel Merino — AM Estética Dental, Puerto Madero" },
+  "caso-01": { descripcion: "Antes", alt: "Antes das facetas de cerâmica — AM Estética Dental" },
+  "caso-02": { descripcion: "Depois", alt: "Depois das facetas de cerâmica — AM Estética Dental" },
+  "caso-03": { descripcion: "Antes / Depois", alt: "Design de sorriso com facetas de cerâmica, antes e depois — AM Estética Dental" },
+  "caso-04": { descripcion: "Caso Eli — Antes / Depois", alt: "Caso Eli — transformação com facetas de cerâmica, antes e depois — AM Estética Dental" },
+  "caso-05": { descripcion: "Mordida cruzada", alt: "Tratamento de bruxismo com facetas e correção de mordida cruzada — AM Estética Dental" },
+  "caso-06": { descripcion: "Reabilitação completa", alt: "Tratamento de erosão dentária com facetas de cerâmica — AM Estética Dental" },
+  "caso-07": { descripcion: "Reabilitação cerâmica", alt: "Design de sorriso em cerâmica em caso de cárie — AM Estética Dental" },
+  "caso-08": { descripcion: "Caso avançado", alt: "Facetas de cerâmica, caso avançado antes e depois — AM Estética Dental" },
+  "caso-09": { descripcion: "Após canal", alt: "Faceta em dente escurecido após tratamento de canal — AM Estética Dental" },
+  "caso-10": { descripcion: "Caso extremo", alt: "Caso extremo de design de sorriso com facetas de cerâmica — Dr. Ariel Merino" },
+  "caso-11": { descripcion: "Caso internacional", alt: "Caso italiano — facetas de cerâmica AM Estética Dental" },
+  "caso-12": { descripcion: "Resultado final", alt: "Resultado das facetas de cerâmica, caso internacional — AM Estética Dental" },
+  "caso-13": { descripcion: "Transformação natural", alt: "Caso Patricia — design de sorriso com facetas de cerâmica — Dr. Ariel Merino" },
+  "caso-14": { descripcion: "Caso extremo — Antes / Depois", alt: "Transformação extrema com facetas, antes e depois — Dr. Ariel Merino" },
+  "caso-15": { descripcion: "Caso Eli — Antes", alt: "Caso Eli — antes do tratamento com facetas de cerâmica — AM Estética Dental" },
+  "caso-16": { descripcion: "Caso Eli — Depois", alt: "Caso Eli — depois do tratamento com facetas de cerâmica — AM Estética Dental" },
+};
+
+export const CASOS_STATIC_RU: Record<string, { descripcion: string; alt: string }> = {
+  "featured-01": { descripcion: "Сложное преображение", alt: "Сложное преображение с керамическими винирами — д-р Ариэль Мерино — AM Estética Dental, Пуэрто-Мадеро" },
+  "caso-01": { descripcion: "До", alt: "До установки керамических виниров — AM Estética Dental" },
+  "caso-02": { descripcion: "После", alt: "После установки керамических виниров — AM Estética Dental" },
+  "caso-03": { descripcion: "До / После", alt: "Дизайн улыбки с керамическими винирами, до и после — AM Estética Dental" },
+  "caso-04": { descripcion: "Случай Эли — До / После", alt: "Случай Эли — преображение с керамическими винирами, до и после — AM Estética Dental" },
+  "caso-05": { descripcion: "Перекрёстный прикус", alt: "Лечение бруксизма винирами и коррекция перекрёстного прикуса — AM Estética Dental" },
+  "caso-06": { descripcion: "Полная реабилитация", alt: "Лечение эрозии зубов керамическими винирами — AM Estética Dental" },
+  "caso-07": { descripcion: "Реабилитация керамикой", alt: "Дизайн улыбки из керамики при кариесе — AM Estética Dental" },
+  "caso-08": { descripcion: "Продвинутый случай", alt: "Керамические виниры, продвинутый случай до и после — AM Estética Dental" },
+  "caso-09": { descripcion: "После лечения каналов", alt: "Винир на потемневшем зубе после лечения каналов — AM Estética Dental" },
+  "caso-10": { descripcion: "Сложный случай", alt: "Сложный случай дизайна улыбки с керамическими винирами — д-р Ариэль Мерино" },
+  "caso-11": { descripcion: "Международный случай", alt: "Пациент из Италии — керамические виниры AM Estética Dental" },
+  "caso-12": { descripcion: "Финальный результат", alt: "Результат керамических виниров, международный случай — AM Estética Dental" },
+  "caso-13": { descripcion: "Естественное преображение", alt: "Случай Патрисии — дизайн улыбки с керамическими винирами — д-р Ариэль Мерино" },
+  "caso-14": { descripcion: "Сложный случай — До / После", alt: "Сложное преображение с винирами, до и после — д-р Ариэль Мерино" },
+  "caso-15": { descripcion: "Случай Эли — До", alt: "Случай Эли — до лечения керамическими винирами — AM Estética Dental" },
+  "caso-16": { descripcion: "Случай Эли — После", alt: "Случай Эли — после лечения керамическими винирами — AM Estética Dental" },
+};
