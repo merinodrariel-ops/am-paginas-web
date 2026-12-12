@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
+import Contacto from "@/components/Contacto";
 import { ARTICULOS, ARTICLE_COPY_EN } from "@/data/blog-index";
 import { localizedPath } from "@/lib/i18n-routes";
 
@@ -43,7 +44,7 @@ export default function BlogIndex({ lang }: { lang: "es" | "en" }) {
             <main className="bg-carbon text-crema font-manrope min-h-screen overflow-hidden" lang={lang}>
 
                 {/* ── HERO ── */}
-                <section className="relative pt-40 pb-20 px-6 md:px-12">
+                <section className="relative pt-40 2xl:pt-48 pb-20 px-6 md:px-12">
                     <div className="absolute right-[-5%] top-[20%] w-[500px] h-[400px] rounded-full bg-oro/5 blur-[130px] pointer-events-none" />
                     <div className="max-w-4xl mx-auto">
                         <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">
@@ -101,6 +102,7 @@ export default function BlogIndex({ lang }: { lang: "es" | "en" }) {
                     </div>
                 </section>
 
+                {lang === "en" && <Contacto lang="en" />}
             </main>
         </>
     );

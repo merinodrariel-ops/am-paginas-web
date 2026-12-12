@@ -136,7 +136,6 @@ const COLUMNAS_EN: Columna[] = [
             { href: "/en/blog", label: "Blog" },
             { href: "/en/press", label: "Press" },
             { href: "/en/smile-simulator", label: "Smile simulator" },
-            { href: "/en/cases/devolucion-de-una-sonrisa-natural", label: "Natural smile case" },
             { href: "/en/porcelain-vs-composite-veneers", label: "Porcelain vs composite" },
             { href: "/en/veneers-vs-aligners", label: "Veneers vs aligners" },
         ],

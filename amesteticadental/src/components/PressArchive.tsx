@@ -73,11 +73,16 @@ const ARCHIVE_COPY_EN: Record<string, { titular: string; extracto: string; cita?
 
 export default function PressArchive({ lang }: { lang: "es" | "en" }) {
   const t = COPY[lang];
-  const notes = lang === "es" ? NOTAS_POR_FECHA : NOTAS_POR_FECHA.map((nota) => ({
-    ...nota,
-    ...HOME_PRESS_TRANSLATIONS.en[nota.id],
-    ...ARCHIVE_COPY_EN[nota.id],
-  }));
+  const notes = NOTAS_POR_FECHA.map((note) => {
+    const translated = lang === "en"
+      ? ARCHIVE_COPY_EN[note.id] ?? HOME_PRESS_TRANSLATIONS.en[note.id]
+      : undefined;
+    return {
+      ...note,
+      ...translated,
+      quoteLang: translated?.cita ? "en" : "es",
+    };
+  });
 
   return (
         <section className="py-20 px-6 md:px-12 bg-carbon-soft border-y border-oro/10">
@@ -125,7 +130,8 @@ export default function PressArchive({ lang }: { lang: "es" | "en" }) {
                     </h3>
                     {nota.cita ? (
                       <p className="mt-2 border-l-2 border-oro/25 pl-3 font-cormorant text-base italic leading-snug text-crema/60">
-                        &ldquo;{nota.cita}&rdquo;{lang === "en" && <span className="ml-2 text-xs not-italic">{t.translation}</span>}
+                        <span lang={nota.quoteLang}>&ldquo;{nota.cita}&rdquo;</span>
+                        {nota.quoteLang === "en" && <span className="ml-2 text-xs not-italic">{t.translation}</span>}
                       </p>
                     ) : null}
                     {(!nota.cita || nota.id === ENTREVISTA_LA_NACION.id) && (

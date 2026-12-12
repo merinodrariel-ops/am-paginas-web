@@ -10,6 +10,10 @@ export const faqData = [
         respuesta: "El valor de las carillas depende del material (porcelana o resina), la cantidad de piezas y el estado inicial de tu dentición. En AM Estética Dental trabajamos con valores en USD y ofrecemos financiación propia con tasa fija del 18% anual. La evaluación inicial nos permite definir alcance, tiempos y presupuesto con precisión.",
     },
     {
+        pregunta: "¿Las carillas requieren preparar el esmalte?",
+        respuesta: "En la mayoría de los casos hace falta una preparación mínima, incluso con carillas ultrafinas. El grado de preparación depende del caso. En la evaluación inicial te explicamos cuánto hace falta y cómo buscamos preservar la mayor cantidad de esmalte posible.",
+    },
+    {
         pregunta: "¿Cuánto dura el proceso de diseño de sonrisa?",
         respuesta: "El proceso completo de diseño de sonrisa digital con carillas de porcelana se realiza en 2 a 3 sesiones en un período de 2 a 4 semanas. En la primera sesión diseñamos digitalmente tu sonrisa y te mostramos el resultado antes de empezar. Solo cuando lo aprobás, avanzamos con el tratamiento.",
     },
@@ -96,6 +100,10 @@ const faqDataPt = [
         respuesta: "O investimento depende do material (porcelana ou resina), da quantidade de dentes e da condição inicial da dentição. Trabalhamos em USD e oferecemos financiamento próprio com taxa fixa de 18% ao ano. A avaliação inicial define o alcance, os prazos e o investimento do seu caso.",
     },
     {
+        pregunta: "As facetas exigem preparo do esmalte?",
+        respuesta: "Na maioria dos casos, é necessário um preparo mínimo, mesmo com facetas ultrafinas. A quantidade depende do caso. Na avaliação inicial, explicamos o preparo indicado e como buscamos preservar o máximo possível de esmalte.",
+    },
+    {
         pregunta: "Quanto tempo leva o design do sorriso?",
         respuesta: "O design digital do sorriso com facetas de porcelana leva de 2 a 3 sessões ao longo de 2 a 4 semanas. Na primeira sessão, mostramos o desenho digital antes de começar. Só avançamos com o tratamento depois da sua aprovação.",
     },
@@ -133,6 +141,10 @@ const faqDataRu = [
     {
         pregunta: "Сколько стоят виниры в Буэнос-Айресе?",
         respuesta: "Сумма зависит от материала (керамика или композит), количества зубов и их исходного состояния. Расчёт ведётся в долларах США. Клиника предлагает собственную программу финансирования по фиксированной ставке 18% годовых. Объём, сроки и смету определяем на первичной консультации.",
+    },
+    {
+        pregunta: "Нужно ли подготавливать эмаль для установки виниров?",
+        respuesta: "В большинстве случаев требуется минимальная подготовка эмали, даже для ультратонких виниров. Объём зависит от клинической ситуации. На первичной консультации объясняем, какая подготовка нужна и как сохранить максимум эмали.",
     },
     {
         pregunta: "Сколько времени занимает дизайн улыбки?",

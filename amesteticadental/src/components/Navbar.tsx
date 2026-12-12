@@ -141,7 +141,7 @@ const COPY = {
         explore: "Смотреть",
         keyPages: "Основные страницы",
         menu: "Меню",
-        wa: "https://api.whatsapp.com/send?phone=5491170219298&text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%82%D0%B5%D0%BB%D0%B0%20%D0%B1%D1%8B%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E.",
+        wa: "https://api.whatsapp.com/send?phone=5491170219298&text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E.",
     },
 } as const;
 
@@ -224,7 +224,7 @@ export default function Navbar() {
                 className="
                     flex items-center justify-between
                     px-6 py-3
-                    w-full max-w-6xl
+                    w-full max-w-7xl
                     rounded-full
                     bg-white/5 backdrop-blur-md border border-white/10
                     text-crema
@@ -247,8 +247,8 @@ export default function Navbar() {
                 </div>
 
                 {/* Links — hidden on mobile */}
-                <div className="hidden lg:flex min-w-0 flex-1 flex-wrap justify-center gap-x-4 gap-y-1 px-3 items-center text-[12px] font-medium tracking-wide font-manrope">
-                    {navLinks.map((l) => (
+                <div className="hidden 2xl:flex min-w-0 flex-1 justify-center gap-4 px-3 items-center text-[12px] font-medium tracking-wide font-manrope">
+                    {navLinks.slice(0, 6).map((l) => (
                         <Link
                             key={l.label}
                             href={l.href}
@@ -272,16 +272,18 @@ export default function Navbar() {
                         >{t.cta}</CometButton>
                     </div>
                     <button
-                        className="lg:hidden p-1.5 text-crema/70 hover:text-crema transition-colors"
+                        className="p-1.5 text-crema/70 hover:text-crema transition-colors"
                         onClick={() => setMobileOpen((v) => !v)}
                         aria-label={t.menu}
+                        aria-expanded={mobileOpen}
+                        aria-controls={mobileOpen ? "site-menu" : undefined}
                     >
                         {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                     </button>
                 </div>
             </nav>
 
-            <div className="hidden lg:flex max-w-full flex-wrap justify-center items-center gap-2 mt-3 px-4 py-2 rounded-full border border-oro/10 bg-carbon/72 backdrop-blur-md text-[11px] font-manrope uppercase tracking-[0.22em] text-crema/45">
+            <div className="hidden 2xl:flex max-w-full items-center gap-2 mt-3 px-4 py-2 rounded-full border border-oro/10 bg-carbon/72 backdrop-blur-md text-[11px] font-manrope uppercase tracking-[0.22em] text-crema/45">
                 <span className="text-oro/65">{t.explore}</span>
                 {featuredLinks.map((item) => (
                     <Link
@@ -296,7 +298,7 @@ export default function Navbar() {
 
             {/* ── Mobile dropdown */}
             {mobileOpen && (
-                <div className="lg:hidden w-full max-w-5xl mt-2 rounded-2xl bg-carbon/97 border border-oro/15 backdrop-blur-md max-h-[calc(100dvh-6rem)] overflow-y-auto">
+                <div id="site-menu" className="w-full max-w-5xl mt-2 rounded-2xl bg-carbon/97 border border-oro/15 backdrop-blur-md max-h-[calc(100dvh-6rem)] overflow-y-auto">
                     <div className="flex flex-col py-4">
                         {navLinks.map((l) => (
                             <Link

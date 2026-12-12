@@ -8,6 +8,7 @@
 export type HomePressTranslation = {
     titular: string;
     extracto: string;
+    cita?: string;
 };
 
 export const HOME_PRESS_TRANSLATIONS: Record<
@@ -43,7 +44,8 @@ export const HOME_PRESS_TRANSLATIONS: Record<
         "infobae-posturas-dormir": {
             titular: "Sleeping positions that can improve or worsen sleep, according to specialists",
             extracto:
-                "Consulted by Infobae on how much bruxism weighs on sleep quality: nearly 80% of the population has some trait.",
+                "Infobae consulted Dr. Merino on bruxism and sleep quality.",
+            cita: "Bruxism is like a pandemic",
         },
     },
     pt: {

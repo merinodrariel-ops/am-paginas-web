@@ -46,7 +46,7 @@ const COPY = {
     wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Hola!%20Quiero%20solicitar%20una%20evaluaci%C3%B3n%20inicial.",
     secondary: "Ver tratamientos principales",
     secondaryHref: "#tratamientos",
-    scarcity: "Agenda limitada · Solo 4 evaluaciones iniciales disponibles este mes",
+    scarcity: "Evaluaciones con turno previo",
     stats: [
       { v: "4.9★", l: "Google" },
       { v: "Forbes", l: "Argentina" },
@@ -63,7 +63,7 @@ const COPY = {
     wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Hi!%20I'd%20like%20to%20request%20an%20initial%20assessment.",
     secondary: "See main treatments",
     secondaryHref: "#tratamientos",
-    scarcity: "Limited availability · Only 4 initial assessments left this month",
+    scarcity: "Initial assessments by appointment",
     stats: [
       { v: "4.9★", l: "Google" },
       { v: "Forbes", l: "Argentina" },
@@ -79,7 +79,7 @@ const COPY = {
     cta: "Solicitar avaliação inicial",
     wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20inicial.",
     secondary: "Ver os principais tratamentos",
-    scarcity: "Agenda limitada · Apenas 4 avaliações iniciais disponíveis neste mês",
+    scarcity: "Avaliações com horário marcado",
     scroll: "Descobrir",
     secondaryHref: "#tratamientos",
     stats: [{ v: "4.9★", l: "Google" }, { v: "Forbes", l: "Argentina" }, { v: ANIOS_LABEL_PT, l: "de experiência" }],
@@ -92,7 +92,7 @@ const COPY = {
     cta: "Записаться на первичную консультацию",
     wa: "https://api.whatsapp.com/send?phone=5491170219298&text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E.",
     secondary: "Посмотреть основные услуги",
-    scarcity: "В этом месяце осталось 4 места для первичных консультаций",
+    scarcity: "Первичный приём по записи",
     scroll: "Подробнее",
     secondaryHref: "#tratamientos",
     stats: [{ v: "4.9★", l: "Google" }, { v: "Forbes", l: "Argentina" }, { v: ANIOS_LABEL_RU, l: "опыта" }],
@@ -237,7 +237,7 @@ export default function Hero({ lang = "es" }: { lang?: SiteLocale }) {
         </div>
       </div>
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] gap-8 lg:gap-0 items-center py-28 lg:pt-28 lg:pb-0 min-h-[100dvh]">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] gap-8 lg:gap-0 items-center py-28 lg:pt-36 2xl:pt-40 lg:pb-0 min-h-[100dvh]">
 
         {/* ── Columna izquierda: texto */}
         <div className="relative flex flex-col justify-center max-w-xl lg:max-w-[34rem]">
