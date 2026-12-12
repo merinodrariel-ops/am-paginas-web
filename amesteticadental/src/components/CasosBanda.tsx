@@ -127,7 +127,7 @@ export default function CasosBanda({
                                 className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-carbon/85 via-carbon/5 to-transparent" />
-                            <span className={`absolute inset-x-3 bottom-3 break-words font-manrope text-[10px] uppercase text-crema/75 ${lang === "ru" ? "tracking-[0.06em]" : "tracking-[0.2em]"}`}>
+                            <span className={`absolute bottom-3 break-words font-manrope uppercase text-crema/75 ${lang === "ru" ? "inset-x-2 text-[9px]" : "inset-x-3 text-[10px] tracking-[0.2em]"}`}>
                                 {pie}
                             </span>
                         </Link>
