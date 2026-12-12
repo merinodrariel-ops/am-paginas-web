@@ -58,7 +58,7 @@ export default function GaleriaTurismo({ lang }: { lang: Extract<Lang, "en" | "p
                 </div>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                     {FOTOS.map((foto, i) => (
-                        <Link key={foto.src} href={localizedPath(foto.href, lang)} className="relative aspect-square rounded-2xl overflow-hidden border border-oro/10 group block">
+                        <Link key={foto.src} href={lang === "en" && foto.href.startsWith("/casos/") ? foto.href.replace("/casos/", "/en/cases/") : localizedPath(foto.href, lang)} className="relative aspect-square rounded-2xl overflow-hidden border border-oro/10 group block">
                             <Image src={foto.src} alt={t.alts[i]} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-700" />
                             <div className="absolute inset-0 bg-gradient-to-t from-carbon/80 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300" />
                             <div className="absolute bottom-3 left-3 right-3">

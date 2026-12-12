@@ -121,7 +121,7 @@ export default function ImplantRehabilitationCase({ lang = "es" }: { lang?: keyo
             {copy.description}
           </p>
 
-          <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className={`mb-8 grid gap-3 ${lang === "es" ? "grid-cols-3" : "grid-cols-1 sm:grid-cols-3"}`}>
             {[
               ["24–28", copy.veneers],
               ["1–4", copy.implants],

@@ -150,7 +150,7 @@ export default function PorcelainVsCompositePage() {
                 { nombre: "Ultra-Thin Veneers", desc: "The most conservative ceramic option.", href: "/en/ultra-thin-veneers-buenos-aires" },
                 { nombre: "Investment", desc: "USD figures for each treatment.", href: "/en/veneers-cost-buenos-aires" },
                 { nombre: "3D-Printed Composite Veneers", desc: "The ultra-thin composite option (in Spanish).", href: "/carillas-de-resina-impresas-3d" },
-                { nombre: "Case: composite veneers", desc: "Smile design with composite and laser gum contouring (in Spanish).", href: "/casos/carillas-resina-diseno-sonrisa-gingivectomia-laser" },
+                { nombre: "Case: composite veneers", desc: "Smile design with composite and laser gum contouring.", href: "/en/cases/carillas-resina-diseno-sonrisa-gingivectomia-laser" },
               ].map((t) => (
                 <Link key={t.nombre} href={t.href} className="border border-oro/15 rounded-2xl p-6 bg-carbon hover:border-oro/35 transition-colors group">
                   <h3 className="text-crema font-manrope font-medium text-sm mb-2 group-hover:text-oro transition-colors">{t.nombre}</h3>

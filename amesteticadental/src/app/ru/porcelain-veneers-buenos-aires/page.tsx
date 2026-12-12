@@ -97,7 +97,7 @@ const serviceSchema = {
     "priceRange": "$$$$",
 };
 
-const WA_LINK = "https://api.whatsapp.com/send?phone=5491170219298&text=Здравствуйте!%20Хочу%20узнать%20подробнее%20о%20керамических%20виниров.";
+const WA_LINK = "https://api.whatsapp.com/send?phone=5491170219298&text=Здравствуйте!%20Хочу%20узнать%20подробнее%20о%20керамических%20винирах.";
 
 export default function RuPorcelainVeneersPage() {
     return (
@@ -130,7 +130,7 @@ export default function RuPorcelainVeneersPage() {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-3 bg-oro text-carbon px-7 py-4 rounded-full font-manrope font-semibold text-sm hover:bg-oro-light transition-colors"
                             >
-                                Узнать больше о винирах →
+                                Спросить о винирах в WhatsApp →
                             </a>
                             <Link
                                 href="/turismo-dental"
