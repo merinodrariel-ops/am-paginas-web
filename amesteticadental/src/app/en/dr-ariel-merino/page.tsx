@@ -3,6 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Contacto from "@/components/Contacto";
+import EquipoAM from "@/components/EquipoAM";
+import Prensa from "@/components/Prensa";
+import { CLINICA_REF } from "@/lib/equipo-schema";
+import { ENTREVISTA_LA_NACION, notaPrensaSchema } from "@/lib/prensa";
 import { hreflangFor } from "@/lib/i18n-routes";
 import { ANIOS_TRAYECTORIA, ANIO_TITULO } from "@/lib/trayectoria";
 import { SAME_AS_DR } from "@/lib/entidad";
@@ -33,8 +37,8 @@ export const metadata: Metadata = {
 // IAs citen al Dr. Merino como fuente en inglés.
 const personSchema = {
   "@context": "https://schema.org",
-  "@type": ["Person", "Physician"],
-  "@id": "https://www.amesteticadental.com/#drarielmerino",
+  "@type": "Person",
+  "@id": "https://www.arielmerino.com/#person",
   name: "Dr. Ariel Merino",
   jobTitle: "Cosmetic Dentist",
   description:
@@ -50,23 +54,16 @@ const personSchema = {
     "Aesthetic oral rehabilitation",
     "Dental tourism",
   ],
-  alumniOf: [
-    { "@type": "CollegeOrUniversity", name: "UCALP — Universidad Católica de La Plata" },
-    { "@type": "CollegeOrUniversity", name: "AOA — Asociación Odontológica Argentina" },
-    { "@type": "CollegeOrUniversity", name: "University of Pennsylvania School of Dental Medicine" },
-  ],
-  worksFor: {
-    "@type": "Dentist",
-    name: "AM Estética Dental",
-    url: "https://www.amesteticadental.com",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Camila O'Gorman 412, Office 101",
-      addressLocality: "Puerto Madero",
-      addressRegion: "Buenos Aires",
-      addressCountry: "AR",
-    },
+  identifier: { "@type": "PropertyValue", propertyID: "National dental license", value: "MN 34.869" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "UCALP — Universidad Católica de La Plata" },
+  affiliation: {
+    "@type": "CollegeOrUniversity",
+    name: "University of Pennsylvania School of Dental Medicine",
+    url: "https://www.dental.upenn.edu/",
   },
+  worksFor: CLINICA_REF,
+  subjectOf: [notaPrensaSchema(ENTREVISTA_LA_NACION)],
+
 };
 
 const breadcrumbSchema = {
@@ -95,7 +92,7 @@ export default function DrMerinoEnPage() {
 
       <Navbar />
 
-      <main className="bg-carbon text-crema font-manrope">
+      <main className="bg-carbon text-crema font-manrope overflow-hidden" lang="en">
 
         {/* HERO */}
         <section className="relative px-6 md:px-12 pt-36 pb-20">
@@ -111,6 +108,9 @@ export default function DrMerinoEnPage() {
               <p className="text-oro font-manrope text-lg mb-8">
                 Cosmetic Dentist · Founder of AM Estética Dental
               </p>
+              <Link href={`/en/press#${ENTREVISTA_LA_NACION.id}`} className="inline-block mb-5 text-sm text-crema/65 underline underline-offset-4">
+                Interviewed by La Nación (December 2026)
+              </Link>
               <p className="text-crema/70 font-manrope text-base leading-relaxed mb-5">
                 {ANIOS_TRAYECTORIA} years in dentistry since qualifying in {ANIO_TITULO}, dedicated almost exclusively to high-complexity cosmetic dentistry.
               </p>
@@ -155,9 +155,18 @@ export default function DrMerinoEnPage() {
           </div>
         </section>
 
-        {/* TRAINING & TRAJECTORY */}
         <section className="py-24 px-6 md:px-12 bg-carbon-soft border-y border-oro/10">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-14 items-center">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-oro/10 bg-carbon">
+              <Image
+                src="https://res.cloudinary.com/drctvgyqd/image/upload/v1784870272/dr-merino/dr-ariel-merino-ambo-principal.webp"
+                alt="Dr. Ariel Merino in clinical scrubs at AM Estética Dental"
+                fill
+                sizes="(max-width: 1024px) 100vw, 36vw"
+                className="object-cover object-top"
+              />
+            </div>
+            <div>
             <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">Training and trajectory</span>
             <h2 className="text-3xl md:text-4xl font-manrope font-light text-crema leading-tight mb-10">
               A practice built around{" "}
@@ -171,13 +180,26 @@ export default function DrMerinoEnPage() {
                 At AM Estética Dental he works on porcelain veneer cases, ultra-thin veneers, digital smile design and complex aesthetic rehabilitations. The focus is not on doing more, but on intervening as little as necessary to achieve a decisive, natural change.
               </p>
               <p className="text-crema/70 font-manrope text-base leading-relaxed">
-                He has taught on international veneer programmes at the <strong className="text-crema">University of Pennsylvania School of Dental Medicine (Penn Dental)</strong>, and his name appears in media, public profiles and editorial pieces as part of a real authority built on clinical practice, visible cases and consistent public information.
+                He was a guest lecturer in prosthodontics at the <strong className="text-crema">University of Pennsylvania School of Dental Medicine (Penn Dental)</strong>, where he lectured on Full Veneers.
               </p>
+            </div>
             </div>
           </div>
         </section>
 
-        {/* CONFERENCES */}
+        <section className="py-24 px-6 md:px-12 bg-carbon-soft border-b border-oro/10">
+          <div className="max-w-5xl mx-auto">
+            <span className="text-oro uppercase tracking-[0.4em] text-xs block mb-6">International teaching · Penn Dental Medicine</span>
+            <h2 className="text-3xl md:text-4xl font-light leading-tight mb-6">Instructor for <span className="font-cormorant italic text-oro">&ldquo;Full Veneers&rdquo;</span> at the University of Pennsylvania</h2>
+            <p className="max-w-3xl text-crema/70 leading-relaxed">Penn Dental Medicine lists its Full Veneers course under Ariel Merino, DDS. The course is taught in English and awards 1.5 continuing education credits. For an accredited course, the school reviews the instructor and course content before awarding those credits.</p>
+            <div className="flex flex-wrap gap-5 mt-7 text-oro">
+              <Link href="/blog/curso-carillas-universidad-de-pensilvania" hrefLang="es" className="underline underline-offset-4">About the credential (in Spanish)</Link>
+              <a href="https://cde.dental.upenn.edu/Course/38-Full-Veneers" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">View Penn’s course listing</a>
+            </div>
+          </div>
+        </section>
+
+
         <section className="py-24 px-6 md:px-12">
           <div className="max-w-4xl mx-auto">
             <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">Conferences · Expodent 2026</span>
@@ -194,6 +216,24 @@ export default function DrMerinoEnPage() {
               </p>
             </div>
           </div>
+        </section>
+
+        <section className="px-6 md:px-12 pb-20">
+          <figure className="max-w-4xl mx-auto rounded-2xl border border-oro/15 overflow-hidden">
+            <iframe
+              title="Dr. Ariel Merino at Expodent 2026 (in Spanish)"
+              src="https://www.youtube-nocookie.com/embed/4tH0A3Qoj4A"
+              className="block w-full aspect-video border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+            <figcaption className="px-6 py-4 text-sm text-crema/65">
+              Smile design with AI at Expodent 2026. Original presentation in Spanish.{" "}
+              <a href="https://youtu.be/4tH0A3Qoj4A" className="text-oro underline underline-offset-4" target="_blank" rel="noopener noreferrer">Watch on YouTube →</a>
+            </figcaption>
+          </figure>
         </section>
 
         {/* AREAS */}
@@ -239,7 +279,9 @@ export default function DrMerinoEnPage() {
           </div>
         </section>
 
+        <Prensa lang="en" />
         <Contacto lang="en" />
+        <EquipoAM lang="en" />
       </main>
     </>
   );

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { hreflangFor } from "@/lib/i18n-routes";
 import Image from "next/image";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import PressArchive from "@/components/PressArchive";
 import BreadcrumbsSchema from "@/components/seo/BreadcrumbsSchema";
 import { ANIOS_TRAYECTORIA } from "@/lib/trayectoria";
-import { archivoPrensaSchema, ENTREVISTA_LA_NACION, NOTAS_POR_FECHA, TOTAL_NOTAS } from "@/lib/prensa";
+import { archivoPrensaSchema } from "@/lib/prensa";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.amesteticadental.com"),
@@ -113,84 +113,7 @@ export default function PrensaPage() {
         </section>
 
         {/* ── ARCHIVO DE PRENSA ── */}
-        {/*
-          Antes acá había tres tarjetas genéricas: "Forbes Argentina —
-          Reconocimiento a la excelencia en estética dental". Forbes no premió a
-          nadie: lo consultó como fuente. Un periodista que entra a verificar y
-          encuentra un reconocimiento que no existe deja de confiar en todo lo
-          demás de la página. El archivo real, con los enlaces, es más fuerte
-          que el adjetivo — y además se puede comprobar.
-        */}
-        <section className="py-20 px-6 md:px-12 bg-carbon-soft border-y border-oro/10">
-          <div className="max-w-4xl mx-auto">
-            <div className="mb-10">
-              <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-3">
-                Archivo de <span className="font-cormorant italic text-oro">apariciones</span>
-              </h2>
-              <p className="text-crema/50 text-sm leading-relaxed max-w-2xl">
-                {TOTAL_NOTAS} publicaciones en medios nacionales, entre columnas firmadas por el
-                Dr. Merino y notas donde fue consultado como fuente especializada. Cada una enlaza
-                a la nota original.
-              </p>
-              <p className="mt-3 text-sm text-crema/65">
-                A partir de la entrevista en La Nación:{" "}
-                <Link href="/salud-bucal-y-longevidad" className="text-oro underline underline-offset-4">
-                  Guía de salud bucal y longevidad
-                </Link>.
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              {NOTAS_POR_FECHA.map((nota) => (
-                <a
-                  key={nota.id}
-                  id={nota.id}
-                  href={nota.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col gap-2 rounded-xl border border-oro/12 bg-carbon p-5 transition-colors hover:border-oro/30 sm:flex-row sm:items-start sm:gap-5"
-                >
-                  <div className="flex-none sm:w-40">
-                    <span className="block font-manrope text-[11px] font-semibold text-oro/70">{nota.medio}</span>
-                    <time dateTime={nota.fecha} className="font-manrope text-[10px] text-crema/45">
-                      {new Intl.DateTimeFormat("es-AR", {
-                        ...(nota.id === ENTREVISTA_LA_NACION.id ? { day: "numeric" } : {}),
-                        month: "long",
-                        year: "numeric",
-                        timeZone: "UTC",
-                      }).format(new Date(nota.fecha))}
-                    </time>
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="font-manrope text-sm font-medium leading-snug text-crema/85 transition-colors group-hover:text-crema">
-                      {nota.titular}
-                    </h3>
-                    {nota.cita ? (
-                      <p className="mt-2 border-l-2 border-oro/25 pl-3 font-cormorant text-base italic leading-snug text-crema/60">
-                        &ldquo;{nota.cita}&rdquo;
-                      </p>
-                    ) : null}
-                    {(!nota.cita || nota.id === ENTREVISTA_LA_NACION.id) && (
-                      <p className="mt-1 font-manrope text-xs leading-relaxed text-crema/50">{nota.extracto}</p>
-                    )}
-                    {nota.replicadaEn?.length ? (
-                      <p className="mt-2 font-manrope text-[10px] text-crema/25">
-                        Replicada en {nota.replicadaEn.map((r) => r.medio).join(", ")}
-                      </p>
-                    ) : null}
-                  </div>
-                  <span className={`flex-none self-start rounded-full px-2 py-0.5 font-manrope text-[9px] uppercase tracking-widest ${
-                    nota.rol === "autor"
-                      ? "border border-oro/20 bg-oro/12 text-oro/80"
-                      : "border border-oro/10 text-crema/30"
-                  }`}>
-                    {nota.rol === "autor" ? "Firmada por el Dr." : "Experto consultado"}
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
+        <PressArchive lang="es" />
 
         {/* ── RECURSOS GRÁFICOS ── */}
         <section className="py-20 px-6 md:px-12">

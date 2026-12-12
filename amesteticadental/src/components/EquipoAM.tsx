@@ -2,7 +2,32 @@ import Link from "next/link";
 import RetratoMiembro from "@/components/equipo/RetratoMiembro";
 import { equipoAM } from "@/data/equipo";
 
-export default function EquipoAM() {
+const COPY = {
+    es: {
+        label: "Nuestro Equipo",
+        title: "El equipo detrás de",
+        accent: "cada sonrisa.",
+        lead: "AM Estética Dental es un equipo multidisciplinario en Puerto Madero. Cada especialidad integrada para que cada caso tenga el resultado que merece.",
+        cta: "Conocer al Equipo AM",
+        href: "/equipo-am",
+    },
+    en: {
+        label: "Our team",
+        title: "The team behind",
+        accent: "every smile.",
+        lead: "AM Estética Dental brings together a multidisciplinary team in Puerto Madero. Our specialists work together to plan and carry out each case.",
+        cta: "Meet the AM team",
+        href: "/en/team",
+    },
+};
+
+export default function EquipoAM({ lang = "es" }: { lang?: "es" | "en" }) {
+    const t = COPY[lang];
+    const team = lang === "es" ? equipoAM : equipoAM.map((member) => ({
+        ...member,
+        rol: member.rolEn ?? member.rol,
+        alt: member.altEn ?? member.alt,
+    }));
     return (
         <section id="equipo" className="py-32 px-4 bg-carbon relative z-10">
             <div className="max-w-7xl mx-auto">
@@ -10,22 +35,22 @@ export default function EquipoAM() {
                 {/* Header */}
                 <div className="mb-20">
                     <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">
-                        Nuestro Equipo
+                        {t.label}
                     </span>
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-end">
                         <h2 className="text-4xl md:text-5xl font-manrope font-light text-crema leading-tight">
-                            El equipo detrás de{" "}
-                            <span className="font-cormorant italic text-oro">cada sonrisa.</span>
+                            {t.title}{" "}
+                            <span className="font-cormorant italic text-oro">{t.accent}</span>
                         </h2>
                         <p className="text-crema/60 font-manrope text-lg font-light leading-relaxed">
-                            AM Estética Dental es un equipo multidisciplinario en Puerto Madero. Cada especialidad integrada para que cada caso tenga el resultado que merece.
+                            {t.lead}
                         </p>
                     </div>
                 </div>
 
                 {/* Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-                    {equipoAM.map((miembro) => (
+                    {team.map((miembro) => (
                         <div key={miembro.nombre} className="group flex flex-col items-center text-center">
                             <div className="relative w-full aspect-square rounded-2xl overflow-hidden mb-4 border border-oro/10 group-hover:border-oro/30 transition-colors duration-300">
                                 <RetratoMiembro
@@ -46,10 +71,10 @@ export default function EquipoAM() {
 
                 <div className="mt-12 text-center">
                     <Link
-                        href="/equipo-am"
+                        href={t.href}
                         className="inline-flex items-center justify-center rounded-full border border-oro/25 px-6 py-3 text-sm font-medium text-oro transition-colors hover:border-oro/50 hover:bg-oro/10"
                     >
-                        Conocer al Equipo AM
+                        {t.cta}
                     </Link>
                 </div>
 
