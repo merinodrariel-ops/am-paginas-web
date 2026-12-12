@@ -248,7 +248,7 @@ export default function RuTeethWhiteningPage() {
               {[
                 { nombre: "Керамические виниры", desc: "Когда одного отбеливания недостаточно для нужной вам перемены.", href: "/ru/porcelain-veneers-buenos-aires" },
                 { nombre: "Дизайн улыбки", desc: "Планирование полного результата до начала работы.", href: "/ru/smile-design-buenos-aires" },
-                { nombre: "Стоматологический туризм", desc: "Как уложить лечение в одну поездку.", href: "/en/dental-tourism-argentina" },
+                { nombre: "Стоматологический туризм", desc: "Как спланировать поездку на лечение (на испанском).", href: "/turismo-dental" },
               ].map((t) => (
                 <Link key={t.nombre} href={t.href} className="border border-oro/15 rounded-2xl p-6 bg-carbon hover:border-oro/35 transition-colors group">
                   <h3 className="text-crema font-manrope font-medium text-sm mb-2 group-hover:text-oro transition-colors">{t.nombre}</h3>

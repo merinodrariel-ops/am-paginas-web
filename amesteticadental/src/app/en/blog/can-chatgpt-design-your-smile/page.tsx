@@ -283,7 +283,7 @@ export default function CanChatGptDesignYourSmilePage() {
                                 When the image is of a model, you know it is someone else. When it is of yourself, it becomes far harder to let go of. The answer is not to fight the technology: it is to treat it as a starting point rather than a promise.
                             </p>
                             <p className="text-crema/70 font-manrope text-base leading-relaxed">
-                                The clinic also has its own AI smile simulator, available at <Link href="/sonrisa" className="text-oro hover:text-oro-light underline underline-offset-2">our smile simulator page</Link>. Like any simulation, it is a starting point for the conversation. The result is reviewed in a clinical consultation before any plan is made.
+                                The clinic also has its own AI smile simulator, available at <Link href="/en/smile-simulator" className="text-oro hover:text-oro-light underline underline-offset-2">our smile simulator page</Link>. Like any simulation, it is a starting point for the conversation. The result is reviewed in a clinical consultation before any plan is made.
                             </p>
                         </section>
 
@@ -329,7 +329,7 @@ export default function CanChatGptDesignYourSmilePage() {
                             If you generated a simulation of your smile, show it. It is the fastest way for us to understand what you are after. Dr. Merino handles cosmetic and smile design cases personally, with the ceramic laboratory inside the clinic.
                         </p>
                         <p className="text-crema/60 font-manrope text-sm mb-8 max-w-lg mx-auto">
-                            Prefer to start online? <Link href="/sonrisa" className="text-oro hover:text-oro-light underline underline-offset-2">Try the AM smile simulator →</Link>
+                            Prefer to start online? <Link href="/en/smile-simulator" className="text-oro hover:text-oro-light underline underline-offset-2">Try the AM smile simulator →</Link>
                         </p>
                         <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-oro text-carbon px-8 py-4 rounded-full font-manrope font-semibold text-base hover:bg-oro-light transition-[color,background-color,border-color,opacity,box-shadow,transform,filter]">
                             Ask on WhatsApp →

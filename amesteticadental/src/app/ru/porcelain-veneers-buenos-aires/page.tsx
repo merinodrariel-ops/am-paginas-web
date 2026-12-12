@@ -130,13 +130,13 @@ export default function RuPorcelainVeneersPage() {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-3 bg-oro text-carbon px-7 py-4 rounded-full font-manrope font-semibold text-sm hover:bg-oro-light transition-colors"
                             >
-                                Написать о виниров →
+                                Узнать больше о винирах →
                             </a>
                             <Link
-                                href="/en/dental-tourism-argentina"
+                                href="/turismo-dental"
                                 className="inline-flex items-center gap-2 text-crema/55 font-manrope text-sm hover:text-crema transition-colors pt-3 sm:pt-4"
                             >
-                                Приехали из другой страны? →
+                                Стоматологический туризм (на испанском) →
                             </Link>
                         </div>
                         {/* Селы доверия */}

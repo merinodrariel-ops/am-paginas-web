@@ -44,9 +44,9 @@ const UI = {
     ru: {
         eyebrow: "До и после",
         titulo: "Реальные случаи клиники",
-        ver: "Все случаи →",
+        ver: "Все случаи (на испанском) →",
         pie: "Случаи д-ра Ариэля Мерино, снятые в клинике в Пуэрто-Мадеро.",
-        href: "/en/before-after",
+        href: "/casos-antes-y-despues",
     },
 } as const;
 

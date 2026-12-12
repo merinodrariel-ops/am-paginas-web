@@ -39,7 +39,7 @@ export default function RuVeneersCostPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
                 { nombre: "Керамические виниры", desc: "Виды, процесс и чего ожидать от лечения.", href: "/ru/porcelain-veneers-buenos-aires" },
-                { nombre: "Лечение за одну поездку", desc: "Как пациенты из-за границы делают это за одну поездку.", href: "/en/dental-tourism-argentina" },
+                { nombre: "Лечение за одну поездку", desc: "Как пациенты из-за границы планируют поездку (на испанском).", href: "/turismo-dental" },
                 { nombre: "До и после", desc: "Реальные документированные случаи со сроками.", href: "/casos-antes-y-despues" },
               ].map((t) => (
                 <Link

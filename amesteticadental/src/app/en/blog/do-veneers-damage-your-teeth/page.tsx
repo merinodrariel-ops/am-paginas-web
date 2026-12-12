@@ -8,7 +8,7 @@ import CasosBanda from "@/components/CasosBanda";
 
 const CANONICAL = "https://www.amesteticadental.com/en/blog/do-veneers-damage-your-teeth";
 const WA = "https://api.whatsapp.com/send?phone=5491170219298&text=Hi!%20I%20read%20the%20article%20about%20veneers%20and%20enamel%20and%20I'd%20like%20to%20ask%20about%20my%20case.";
-const WA_SIMULATOR_CTA = "/sonrisa";
+const WA_SIMULATOR_CTA = "/en/smile-simulator";
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://www.amesteticadental.com"),

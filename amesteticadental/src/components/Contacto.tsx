@@ -52,7 +52,7 @@ const COPY = {
         navDentist: "Smile Design",
         hrefTourism: "/en/dental-tourism-argentina",
         hrefPrices: "/en/porcelain-veneers-buenos-aires",
-        hrefDoctor: "/dr-ariel-merino",
+        hrefDoctor: "/en/dr-ariel-merino",
         hrefDentist: "/en/smile-design-buenos-aires",
     },
     pt: {
