@@ -2,8 +2,10 @@ import MencionLaNacion from "@/components/MencionLaNacion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import { ENTREVISTA_RADIO_MITRE } from "@/lib/prensa";
 
 const CANONICAL = "https://www.amesteticadental.com/blog/cepillo-electrico-dyson-opinion-odontologo";
+const FICHA_DYSON = "https://discover.dyson.com/en-us";
 const WA_LINK = "https://api.whatsapp.com/send?phone=5491170219298&text=Hola!%20Le%C3%AD%20el%20art%C3%ADculo%20sobre%20el%20cepillo%20Dyson%20y%20quiero%20consultar%20por%20mi%20higiene%20y%20mi%20caso.";
 
 // El video vive en YouTube: es la fuente canónica y la que acumula señales.
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
         locale: "es_AR",
         type: "article",
         publishedTime: "2026-09-06T00:00:00-03:00",
-        modifiedTime: "2026-09-06T00:00:00-03:00",
+        modifiedTime: "2026-12-12T00:00:00-03:00",
         images: [`https://i.ytimg.com/vi/${VIDEO.id}/maxresdefault.jpg`],
     },
 };
@@ -55,8 +57,9 @@ const articleSchema = {
         url: "https://www.amesteticadental.com",
     },
     datePublished: "2026-09-06",
-    dateModified: "2026-09-06",
+    dateModified: "2026-12-12",
     mainEntityOfPage: CANONICAL,
+    citation: [ENTREVISTA_RADIO_MITRE.href, FICHA_DYSON],
 };
 
 const videoSchema = {
@@ -89,18 +92,18 @@ const videoSchema = {
 const FUNCIONES = [
     {
         titulo: "Cámara intraoral",
-        descripcion: "Filma dentro de la boca mientras te cepillás y transmite la imagen a la aplicación del teléfono en tiempo real.",
-        detalle: "Es la función que distingue al dispositivo. Ningún cepillo doméstico había puesto imagen directa de la boca en manos del paciente.",
+        descripcion: "En el modo de visualización en vivo, la cámara muestra imágenes de la boca en la aplicación del teléfono.",
+        detalle: "Puede ayudarte a ver zonas difíciles de observar en el espejo, como los dientes de atrás.",
     },
     {
         titulo: "Detección asistida por algoritmo",
-        descripcion: "El sistema analiza esa imagen e identifica las zonas donde queda acumulación, señalándolas durante el cepillado.",
-        detalle: "El fabricante indica usar una pasta sin espuma para que la cámara conserve visibilidad todo el tiempo.",
+        descripcion: "La cámara y el algoritmo localizan los espacios entre los dientes para dirigir el chorro de enjuague.",
+        detalle: "Dyson recomienda una pasta que genere poca espuma para que la cámara tenga una imagen clara.",
     },
     {
         titulo: "Irrigador integrado",
-        descripcion: "El cabezal lanza un chorro de enjuague de baja espuma desde un depósito alojado en la base de carga.",
-        detalle: "Unifica en un solo aparato lo que hoy son dos: el cepillo eléctrico y el irrigador de agua a presión.",
+        descripcion: "El cabezal lanza un chorro de enjuague desde un depósito en el cepillo que se recarga en la base.",
+        detalle: "El chorro se puede activar en forma automática o manual.",
     },
     {
         titulo: "Cepillado lento",
@@ -117,7 +120,7 @@ const SI_RESPALDA = [
 ];
 
 const NO_RESPALDA = [
-    "Que la detección por cámara mejore índices de placa a mediano plazo",
+    "Que el guiado por cámara mejore el control de la placa a mediano plazo",
     "Que un irrigador reemplace el hilo o los cepillos interdentales",
     "Que un dispositivo compense una técnica deficiente sostenida",
     "Que exista un cepillo que vuelva innecesario el control profesional",
@@ -222,6 +225,9 @@ export default function BlogCepilloDyson() {
                             <p className="text-crema/70 font-manrope text-base leading-relaxed">
                                 Dyson fabrica aspiradoras, secadores y purificadores de aire. Que entre en odontología no era esperable, y que lo haga con un dispositivo de este precio lo convirtió en noticia de tecnología antes que de salud. Pero hay una función acá que sí merece atención clínica, y no es la que más se comentó.
                             </p>
+                            <p className="mt-3 text-crema/65 font-manrope text-sm leading-relaxed">
+                                En la <a href={ENTREVISTA_RADIO_MITRE.href} className="text-oro underline underline-offset-4">entrevista con Radio Mitre</a> también hablamos de cómo usar esta tecnología como complemento de la higiene diaria.
+                            </p>
                         </div>
 
                         <section>
@@ -237,6 +243,9 @@ export default function BlogCepilloDyson() {
                                     </div>
                                 ))}
                             </div>
+                            <p className="mt-4 text-crema/65 font-manrope text-sm leading-relaxed">
+                                <a href={FICHA_DYSON} className="text-oro underline underline-offset-4">Ver la ficha técnica del Dyson CameraJet</a>
+                            </p>
                         </section>
 
                         <section>
@@ -247,11 +256,11 @@ export default function BlogCepilloDyson() {
                                 En el consultorio veo el mismo patrón todos los días. El paciente controla frente al espejo los dientes de adelante, los que se ven al sonreír. Los molares de atrás, las últimas dos o tres piezas de cada lado, prácticamente nunca se miran. Y es justamente ahí donde la higiene falla, donde aparece la caries que nadie vio venir y donde se instala la inflamación de la encía.
                             </p>
                             <p className="text-crema/70 font-manrope text-base leading-relaxed mb-4">
-                                Una cámara que te devuelve esa zona a la pantalla del teléfono cambia la naturaleza del hábito. Deja de ser un gesto automático y a ciegas para convertirse en algo que podés verificar. Es el mismo principio de las pastillas reveladoras de placa que usamos hace décadas, pero disponible todos los días, sin tinción y con la zona que nunca mirás.
+                                La imagen en vivo te permite ver por dónde pasa el cabezal, incluso en zonas que cuesta mirar en el espejo. Las pastillas reveladoras, por su parte, tiñen la placa para hacerla visible.
                             </p>
                             <div className="border border-oro/15 rounded-xl p-5 bg-carbon-soft">
                                 <p className="text-crema/65 font-manrope text-sm leading-relaxed">
-                                    <span className="text-oro font-medium">El punto clave:</span> el valor real del dispositivo es educativo antes que mecánico. No te limpia mejor por tener cámara. Te muestra dónde estás limpiando mal, y eso sí puede mejorar tu técnica de forma sostenida.
+                                    La imagen puede servirte para practicar la técnica y revisar si el cabezal pasa por los dientes de atrás.
                                 </p>
                             </div>
                         </section>
@@ -285,7 +294,7 @@ export default function BlogCepilloDyson() {
                                 </div>
                             </div>
                             <p className="text-crema/70 font-manrope text-base leading-relaxed mt-6">
-                                La detección de placa por cámara con asistencia algorítmica es una tecnología plausible, no una tecnología probada. Todavía no hay estudios clínicos independientes que muestren una mejora medible en índices de placa o sangrado a mediano plazo. Eso no la descalifica: la ubica donde corresponde.
+                                Dyson informa resultados de laboratorio y de un estudio clínico de seis semanas que comparó el cepillo con chorro automático frente a un cepillo manual. Esa comparación evaluó el equipo completo. Para medir cuánto aporta la cámara por sí sola haría falta comparar el mismo cepillo con y sin guiado, con un seguimiento más largo.
                             </p>
                         </section>
 

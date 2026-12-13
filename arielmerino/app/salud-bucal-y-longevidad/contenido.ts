@@ -2,6 +2,7 @@ import {
   imagenesLongevidad as imagenes,
   type ImagenLongevidad,
 } from "../../../amesteticadental/src/lib/longevidad-imagenes";
+import { ENTREVISTA_RADIO_MITRE } from "../../../amesteticadental/src/lib/prensa";
 
 export const RUTA_LONGEVIDAD = "/salud-bucal-y-longevidad";
 export const FECHA_LONGEVIDAD = "2026-12-11";
@@ -302,6 +303,13 @@ export const articulosLongevidad: Record<string, ArticuloLongevidad> = {
         ],
         articulo: "periodontitis-que-es-y-como-detectarla",
       },
+      {
+        titulo: "Qué señales conviene consultar antes de que aparezca el dolor",
+        parrafos: [
+          "Si la sensibilidad al frío o al calor se repite, aparece una mancha nueva o notás que un diente cambia de color o se ve más gastado, pedí una revisión. El odontólogo puede identificar la causa y recomendarte cómo seguir.",
+          "Comentá también si al despertar sentís la mandíbula cansada o dolorida, o si alguien te escucha rechinar los dientes al dormir. Son datos que ayudan a evaluar si estás apretando o rechinando los dientes.",
+        ],
+      },
     ],
     preguntas: [
       {
@@ -313,7 +321,18 @@ export const articulosLongevidad: Record<string, ArticuloLongevidad> = {
         respuesta: "Puede complementar la rutina según el producto y la indicación del odontólogo. Conservá el cepillado y la limpieza entre los dientes.",
       },
     ],
-    fuentes: [ada, encías],
+    fuentes: [
+      ada,
+      encías,
+      {
+        titulo: "American Dental Association. Sensibilidad dental",
+        href: "https://www.mouthhealthy.org/all-topics-a-z/sensitive-teeth/",
+      },
+      {
+        titulo: "Radio Mitre. Entrevista al Dr. Ariel Merino sobre higiene bucal (12 de diciembre de 2026)",
+        href: ENTREVISTA_RADIO_MITRE.href,
+      },
+    ],
   },
   "azucar-tabaco-salud-bucal": {
     titulo: "Azúcar, tabaco y salud bucal",

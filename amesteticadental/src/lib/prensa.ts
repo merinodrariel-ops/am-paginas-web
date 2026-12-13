@@ -55,7 +55,19 @@ export const ENTREVISTA_LA_NACION: NotaPrensa = {
     temas: ["longevidad", "prevencion", "encias"],
 };
 
+export const ENTREVISTA_RADIO_MITRE: NotaPrensa = {
+    id: "radio-mitre-higiene-bucal-cepillo-ia",
+    medio: "Radio Mitre",
+    rol: "consultado",
+    titular: "Cinco claves para mantener los dientes sanos y el cepillo con IA que busca revolucionar la higiene bucal",
+    fecha: "2026-12-12",
+    href: "https://radiomitre.cienradios.com/salud-y-bienestar/cinco-claves-para-mantener-los-dientes-sanos-y-el-cepillo-con-ia-que-busca-revolucionar-la-higiene-bucal/",
+    extracto: "El Dr. Merino explicó qué hábitos ayudan a cuidar los dientes, qué señales conviene consultar y qué puede aportar un cepillo con inteligencia artificial.",
+    temas: ["higiene-bucal", "cepillos-electricos"],
+};
+
 export const NOTAS_PRENSA: NotaPrensa[] = [
+    ENTREVISTA_RADIO_MITRE,
     ENTREVISTA_LA_NACION,
     // ── Columnas firmadas por el Dr. Merino ──────────────────────────────
     {
