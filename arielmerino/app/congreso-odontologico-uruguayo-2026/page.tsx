@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MATRICULA, PERSON_ID, SITE } from "../site-data";
+import { MATRICULA, PERSON_ID, PERSON_SCHEMA, SITE } from "../site-data";
 import { Nav, Hero, Seccion, Footer, CtaWhatsapp, Jsonld, breadcrumb, oro, crema, cremaDim } from "../ui";
 
 const PATH = "/congreso-odontologico-uruguayo-2026";
@@ -41,13 +41,20 @@ const eventoSchema = {
   "@type": "Event",
   "@id": `${SITE}${PATH}#event`,
   name: "Congreso Odontológico Uruguayo 2026 (COU 2026)",
+  description: "Congreso de la Asociación Odontológica Uruguaya en Montevideo. El Dr. Ariel Merino presentó una conferencia sobre innovación en estética dental y odontología digital.",
+  image: FOTOS[0].src,
   startDate: "2026-11-11",
   endDate: "2026-11-13",
   eventStatus: "https://schema.org/EventScheduled",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   location: { "@type": "Place", name: "Montevideo", address: { "@type": "PostalAddress", addressLocality: "Montevideo", addressCountry: "UY" } },
   organizer: { "@type": "Organization", name: "Asociación Odontológica Uruguaya", url: "https://www.aou.org.uy" },
-  performer: { "@id": PERSON_ID },
+  performer: {
+    "@type": PERSON_SCHEMA["@type"],
+    "@id": PERSON_ID,
+    name: PERSON_SCHEMA.name,
+    url: PERSON_SCHEMA.url,
+  },
   about: "Innovación en estética dental y odontología digital",
 };
 
