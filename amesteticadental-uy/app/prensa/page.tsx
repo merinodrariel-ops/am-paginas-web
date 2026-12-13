@@ -5,6 +5,13 @@ import { breadcrumbSchema, JsonLd } from "../StructuredData";
 import { hreflangFor, REVIEW_URL, SITE_URL } from "../site-data";
 
 const notes = [
+  {
+    id: "radio-mitre-higiene-bucal-cepillo-ia",
+    outlet: "Radio Mitre",
+    year: "12 de diciembre de 2026",
+    title: "Cinco claves para mantener los dientes sanos y el cepillo con IA que busca revolucionar la higiene bucal",
+    href: "https://radiomitre.cienradios.com/salud-y-bienestar/cinco-claves-para-mantener-los-dientes-sanos-y-el-cepillo-con-ia-que-busca-revolucionar-la-higiene-bucal/",
+  },
   { id: "lanacion-salud-bucal-longevidad", outlet: "La Nación", year: "9 de diciembre de 2026", title: "Ariel Merino, odontólogo: “Lo que ocurre en la boca no se queda ahí; las bacterias pueden viajar por la sangre y afectar otros órganos”", href: "https://www.lanacion.com.ar/lifestyle/cuidado-cuerpo-belleza/ariel-merino-odontologo-lo-que-ocurre-en-la-boca-no-se-queda-ahi-las-bacterias-pueden-viajar-por-la-nid09122026/" },
   { outlet: "Infobae", year: "2025", title: "Las posturas al dormir que pueden mejorar o perjudicar el sueño, según los especialistas", href: "https://www.infobae.com/salud/2025/02/02/las-posturas-al-dormir-que-pueden-mejorar-o-perjudicar-el-sueno-segun-los-especialistas/" },
   { outlet: "Forbes Argentina", year: "2024", title: "Del 1 al 10, ¿qué tan linda es tu sonrisa? La IA te lo dirá en segundos", href: "https://www.forbesargentina.com/innovacion/del-1-10-que-tan-linda-tu-sonrisa-ia-te-lo-dira-segundos-n51306" },
