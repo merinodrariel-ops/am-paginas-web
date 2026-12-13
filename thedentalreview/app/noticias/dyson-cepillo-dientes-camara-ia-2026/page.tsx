@@ -4,6 +4,9 @@ import SiteFooter from "../../components/SiteFooter";
 import Firma, { autorSchema } from "../../components/Firma";
 
 const CANONICAL = "https://www.thedentalreview.com/noticias/dyson-cepillo-dientes-camara-ia-2026";
+const FICHA_DYSON = "https://discover.dyson.com/en-us";
+const ENTREVISTA_RADIO_MITRE = "https://radiomitre.cienradios.com/salud-y-bienestar/cinco-claves-para-mantener-los-dientes-sanos-y-el-cepillo-con-ia-que-busca-revolucionar-la-higiene-bucal/";
+const FECHA_ACTUALIZACION = "2026-12-12";
 
 export const metadata: Metadata = {
   title: "Dyson entra en la higiene bucal: cámara, IA e irrigador",
@@ -31,7 +34,8 @@ const schema = {
   inLanguage: "es-AR",
   mainEntityOfPage: CANONICAL,
   datePublished: "2026-09-06",
-  dateModified: "2026-09-06",
+  dateModified: FECHA_ACTUALIZACION,
+  citation: [FICHA_DYSON, ENTREVISTA_RADIO_MITRE],
 };
 
 const s = (obj: object) => JSON.stringify(obj);
@@ -82,6 +86,9 @@ export default function NoticiaDysonCepillo() {
 
           {/* Autoría */}
           <Firma seccion={"Tecnología y producto · Septiembre 2026"} />
+          <p style={{ fontSize: 13, color: "var(--muted, #6b6560)", marginBottom: 24 }}>
+            Actualizado el <time dateTime={FECHA_ACTUALIZACION}>12 de diciembre de 2026</time>
+          </p>
 
           {/* Contenido */}
           {p(
@@ -94,7 +101,7 @@ export default function NoticiaDysonCepillo() {
 
           {h3("Qué hace el dispositivo")}
           {p(
-            "Según la presentación del fabricante, el flujo de uso combina cuatro elementos poco habituales en un cepillo doméstico. Se aplica una pasta específica sin espuma, para que la cámara conserve visibilidad durante todo el cepillado. El usuario sostiene el mango en posición horizontal y el sistema captura imagen del campo que está tratando. Un algoritmo de detección analiza esa imagen e identifica las zonas con acumulación. Y el cabezal incorpora un chorro de líquido que sale desde un depósito de enjuague de baja espuma alojado en la base de carga, integrando en un mismo aparato lo que hoy son dos dispositivos separados: el cepillo eléctrico y el irrigador."
+            "Según Dyson, la cámara y el algoritmo localizan los espacios entre los dientes para dirigir el chorro de enjuague. El depósito va en el cepillo y se recarga en la base. La aplicación ofrece un modo de visualización en vivo y el fabricante recomienda una pasta de baja espuma para mantener la imagen clara."
           )}
 
           {p(
@@ -106,13 +113,14 @@ export default function NoticiaDysonCepillo() {
             El argumento clínico más sólido a favor del dispositivo no es la vibración ni el algoritmo, sino la retroalimentación visual. Así lo planteó el Dr. Ariel Merino, odontólogo especializado en {a("https://www.amesteticadental.com/estetica-dental", "estética dental")}, en el {a("https://www.youtube.com/watch?v=eOdr9gqT7k8", "análisis del lanzamiento que publicó en su canal")}: el paciente promedio controla con el espejo los dientes anteriores —los que se ven al sonreír— y prácticamente nunca observa los molares posteriores, que son justamente donde la higiene falla con más frecuencia y donde se concentra buena parte de la patología de caries y enfermedad periodontal.
           </p>
           {p(
-            "Una cámara que devuelve esa zona a la pantalla del teléfono cambia la naturaleza del hábito: convierte el cepillado de un acto ciego y automático en un procedimiento verificable. Es el mismo principio por el que el revelador de placa en pastillas mejora la higiene de un paciente, pero disponible todos los días y sin tinción. Si el dispositivo cumple lo que promete, ese es su verdadero valor, y es un valor educativo antes que mecánico."
+            "La imagen en vivo permite observar el paso del cabezal por zonas difíciles de ver en el espejo, como los molares. Esa información puede servir para practicar la técnica de cepillado."
           )}
 
           {h3("Dónde termina la evidencia")}
           {p(
-            "Conviene marcar el límite. La superioridad del cepillo eléctrico sobre el manual en reducción de placa y gingivitis está respaldada por revisiones sistemáticas, y la irrigación oral tiene evidencia razonable como complemento —no como reemplazo— de la limpieza interdental. La detección de placa por cámara con asistencia algorítmica, en cambio, no cuenta todavía con estudios clínicos independientes que documenten un beneficio medible en índices de placa o sangrado a mediano plazo. Es una tecnología plausible, no una tecnología probada."
+            "Dyson informa un estudio de seis semanas que comparó el CameraJet con chorro automático frente a un cepillo manual. El estudio evaluó el equipo completo. Para saber cuánto aporta la cámara por sí sola haría falta comparar el mismo cepillo con y sin guiado, durante un período más largo."
           )}
+          {p(<>En una {a(ENTREVISTA_RADIO_MITRE, "entrevista con Radio Mitre")}, Ariel Merino señaló que el irrigador puede complementar la limpieza entre los dientes, en particular en personas con ortodoncia o implantes. La cámara permite observar superficies visibles y el diagnóstico sigue requiriendo una evaluación odontológica.</>)}
 
           <p style={{ fontSize: 17, lineHeight: 1.85, color: "var(--ink, #0e0e0e)", marginBottom: 24 }}>
             Tampoco resuelve el problema de fondo. Ningún dispositivo compensa una técnica deficiente sostenida en el tiempo, ni sustituye el control profesional periódico ni la limpieza interproximal. En consultorios de alta complejidad estética, como el que {a("https://www.amesteticadental.com/dr-ariel-merino", "Merino")} dirige en Puerto Madero, el mantenimiento domiciliario es determinante para la longevidad de las restauraciones: la salud del margen gingival condiciona el resultado de unas {a("https://www.amesteticadental.com/carillas-dentales", "carillas de porcelana")} tanto como la cerámica misma.
@@ -124,13 +132,13 @@ export default function NoticiaDysonCepillo() {
           )}
 
           {p(
-            "Por ahora, el lanzamiento deja una señal más interesante que el producto en sí: la higiene bucal doméstica empieza a incorporar instrumentación de diagnóstico, un terreno que hasta ahora pertenecía en exclusiva al consultorio. Esa frontera, y no el precio, es lo que hace que este cepillo merezca atención profesional."
+            "El lanzamiento muestra cómo una cámara puede integrarse a una herramienta de higiene doméstica. Su interés clínico dependerá de si el guiado visual ayuda a sostener una mejor técnica de cepillado con el tiempo."
           )}
 
           {/* Fuente */}
           <div style={{ marginTop: 60, paddingTop: 40, borderTop: "1px solid var(--paper-dim, #e8e4da)", fontSize: 13, color: "var(--muted, #6b6560)", lineHeight: 1.7 }}>
             <p>
-              <strong>Fuente:</strong> Materiales de presentación del fabricante y análisis clínico del lanzamiento publicado por el Dr. Ariel Merino, {a("https://www.amesteticadental.com/dentista-puerto-madero", "AM Estética Dental, Puerto Madero")}. Las especificaciones y el precio corresponden a lo comunicado por la marca al momento del lanzamiento en el Reino Unido y pueden variar según el mercado.
+              <strong>Fuentes.</strong> {a(FICHA_DYSON, "Ficha técnica del Dyson CameraJet")} y análisis clínico del lanzamiento publicado por el Dr. Ariel Merino, {a("https://www.amesteticadental.com/dentista-puerto-madero", "AM Estética Dental, Puerto Madero")}. El precio puede variar según el mercado.
             </p>
           </div>
 

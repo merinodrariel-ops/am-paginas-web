@@ -90,7 +90,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE}/noticias/dyson-cepillo-dientes-camara-ia-2026`,
-      lastModified: new Date("2026-09-06"),
+      lastModified: new Date("2026-12-12"),
       changeFrequency: "monthly",
       priority: 0.75,
     },
