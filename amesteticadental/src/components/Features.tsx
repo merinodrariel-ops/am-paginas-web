@@ -1,7 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { flushSync } from "react-dom";
 
 // Sección de tecnología — reemplaza los widgets del template base
 // Diseño editorial limpio con la estética del proyecto Stitch
@@ -22,7 +23,7 @@ const tecnologias = [
     {
         numero: "03",
         titulo: "Laboratorio CAD/CAM",
-        descripcion: "Las carillas y coronas se diseñan digitalmente y se fabrican con máquinas de fresado de precisión. Cero margen de error humano en la manufactura.",
+        descripcion: "Las carillas y coronas se diseñan digitalmente y se fabrican con máquinas de fresado de precisión. El técnico puede ajustar la forma y el color durante la prueba.",
         detalle: "Materiales e.max y Vita Suprinity — los cerámicos de alta resistencia que usan los mejores laboratorios del mundo.",
     },
     {
@@ -49,7 +50,7 @@ const tecnologiasEn = [
     {
         numero: "03",
         titulo: "In-House CAD/CAM Laboratory",
-        descripcion: "Veneers and crowns are designed digitally and milled on precision machines, in our own lab. Zero margin for human error in manufacturing — and no waiting on third parties.",
+        descripcion: "Veneers and crowns are designed digitally and milled on precision machines, in our own lab. Our technician can refine the shape and shade during your fitting.",
         detalle: "e.max and Vita Suprinity — the high-strength ceramics used by the best laboratories in the world.",
     },
     {
@@ -62,36 +63,102 @@ const tecnologiasEn = [
 
 const UI = {
     es: {
-        eyebrow: "Tecnología clínica",
-        h2a: "El proceso que hace",
-        h2b: "posible el resultado",
-        lead: "No alcanza con el talento clínico. Detrás de cada caso hay una cadena de tecnología que elimina el error y garantiza el resultado.",
+        eyebrow: "Tiempos optimizados",
+        h2a: "Laboratorio",
+        h2b: "propio",
+        benefit: "Resultados en días, no en meses",
+        lead: "Diseñamos, fabricamos y ajustamos tus carillas en la clínica. Así podemos acortar la espera entre la prueba y la colocación. El plazo depende de cada caso.",
+        lab: "Laboratorio de AM Estética Dental, fresadoras y horno de cerámica",
+        tour: "Recorrido por AM Estética Dental en Puerto Madero",
+        watch: "Ver recorrido completo con música · 34 s",
+        back: "Volver al laboratorio · 9 s",
         cta: "Consultar por WhatsApp",
         wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Hola!%20Quiero%20conocer%20m%C3%A1s%20sobre%20la%20tecnolog%C3%ADa%20de%20AM%20Est%C3%A9tica%20Dental.",
         secondary: "Ver Clínica y Tecnología",
         secondaryHref: "/clinica",
-        visualCaption: "Diseñando tu sonrisa en 3D",
-        visualAlt: "Diseño de sonrisa digital en 3D con escaneo de precisión — AM Estética Dental, Puerto Madero, Buenos Aires",
     },
     en: {
-        eyebrow: "Clinical technology",
-        h2a: "The process that makes",
-        h2b: "the result possible",
-        lead: "Clinical talent alone is not enough. Behind every case there is a chain of technology — including our own laboratory — that removes error and guarantees the result.",
+        eyebrow: "Shorter timelines",
+        h2a: "In-house",
+        h2b: "laboratory",
+        benefit: "Results in days, not months",
+        lead: "We design, make and adjust your veneers here at the clinic. This can shorten the wait between your fitting and final placement. Timing depends on your individual case.",
+        lab: "Inside the AM Estética Dental lab, milling machines and ceramic furnace",
+        tour: "Tour of AM Estética Dental in Puerto Madero",
+        watch: "Watch the full tour with music · 34 s",
+        back: "Back to the lab · 9 s",
         cta: "Ask on WhatsApp",
         wa: "https://api.whatsapp.com/send?phone=5491170219298&text=Hi!%20I'd%20like%20to%20know%20more%20about%20the%20technology%20at%20AM%20Est%C3%A9tica%20Dental.",
         secondary: "See the Clinic & Technology",
         secondaryHref: "/en/clinic",
-        visualCaption: "Designing your smile in 3D",
-        visualAlt: "Digital 3D smile design with precision scanning — AM Estética Dental, Puerto Madero, Buenos Aires",
     },
 } as const;
+
+const media = "https://res.cloudinary.com/drctvgyqd/video/upload";
+const tour = "v1797298192/clinica/recorrido-am-estetica-dental-puerto-madero-oficina-101-chill";
+const previewUrl = `${media}/so_22.5,eo_31.45,q_auto:eco,vc_h264/${tour}.mp4`;
+const tourUrl = `${media}/q_auto:eco,vc_h264/${tour}.mp4`;
+
+function LabVideo({ ui }: { ui: (typeof UI)[keyof typeof UI] }) {
+    const ref = useRef<HTMLVideoElement>(null);
+    const [full, setFull] = useState(false);
+
+    useEffect(() => {
+        const video = ref.current;
+        if (!video || !("IntersectionObserver" in window)) return;
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) video.pause();
+            else if (entry.intersectionRatio >= 0.35 && !reduced.matches && video.loop && video.muted) {
+                void video.play().catch(() => {});
+            }
+        }, { threshold: [0, 0.35] });
+        observer.observe(video);
+        return () => observer.disconnect();
+    }, []);
+
+    function switchVideo() {
+        const video = ref.current;
+        if (!video) return;
+        // Switch the source before play(), within the same user gesture.
+        flushSync(() => setFull(!full));
+        video.muted = full;
+        video.scrollIntoView({ block: "center", behavior: "instant" });
+        void video.play().catch(() => {});
+    }
+
+    return (
+        <div className="mx-auto w-full max-w-[min(100%,37svh)] lg:sticky lg:top-28 lg:col-span-2">
+            <video
+                ref={ref}
+                className="block aspect-[9/16] w-full rounded-2xl border border-oro/20 bg-black object-cover"
+                aria-label={full ? ui.tour : ui.lab}
+                poster={`${media}/so_24,w_720,q_auto,f_jpg/${tour}.jpg`}
+                src={full ? tourUrl : previewUrl}
+                width={720}
+                height={1280}
+                controls
+                playsInline
+                muted={!full}
+                loop={!full}
+                preload="none"
+            />
+            <button
+                type="button"
+                onClick={switchVideo}
+                className="mt-3 min-h-12 w-full cursor-pointer rounded-full border border-oro/40 px-3 py-3 font-manrope text-sm text-oro transition-colors hover:bg-oro/10 focus-visible:outline-oro"
+            >
+                {full ? ui.back : ui.watch}
+            </button>
+        </div>
+    );
+}
 
 export default function Features({ lang = "es" }: { lang?: "es" | "en" }) {
     const ui = UI[lang];
     const items = lang === "en" ? tecnologiasEn : tecnologias;
     return (
-        <section id="tecnologia" className="py-32 px-4 bg-carbon relative z-10">
+        <section id="tecnologia" className="scroll-mt-20 py-16 md:py-28 px-4 bg-carbon relative z-10">
 
             {/* Glow sutil */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -101,7 +168,7 @@ export default function Features({ lang = "es" }: { lang?: "es" | "en" }) {
             <div className="max-w-6xl mx-auto relative">
 
                 {/* Header */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end mb-20">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-12 items-center mb-9 md:mb-14">
                     <div>
                         <span className="text-oro font-manrope uppercase tracking-[0.4em] text-xs block mb-6">
                             {ui.eyebrow}
@@ -111,35 +178,16 @@ export default function Features({ lang = "es" }: { lang?: "es" | "en" }) {
                             <span className="font-cormorant italic text-oro">{ui.h2b}</span>
                         </h2>
                     </div>
-                    <p className="text-crema-muted font-manrope text-lg font-light leading-relaxed">
-                        {ui.lead}
-                    </p>
+                    <div>
+                        <p className="mb-3 text-balance font-cormorant text-3xl leading-tight text-crema md:text-4xl">{ui.benefit}</p>
+                        <p className="font-manrope text-base font-light leading-relaxed text-crema-muted">{ui.lead}</p>
+                    </div>
                 </div>
 
                 {/* Visual + lista de tecnologías */}
                 <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
 
-                    {/* Visual — el escaneo 3D "diseñándose" en vivo */}
-                    <div className="lg:col-span-2 lg:sticky lg:top-28">
-                        <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-oro/15">
-                            <Image
-                                src="https://res.cloudinary.com/drctvgyqd/image/upload/v1790182047/tecnologia/diseno-de-sonrisa-3d-escaneo-digital-am-estetica-dental-puerto-madero.png"
-                                alt={ui.visualAlt}
-                                fill
-                                sizes="(max-width: 1024px) 100vw, 40vw"
-                                className="object-cover"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-carbon/70 via-transparent to-transparent" />
-                            {/* Línea de escaneo animada */}
-                            <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-transparent via-oro/30 to-transparent scan-sweep pointer-events-none" />
-                            <div className="absolute inset-x-0 bottom-0 p-5">
-                                <span className="inline-flex items-center gap-2 rounded-full border border-oro/25 bg-carbon/70 backdrop-blur-sm px-4 py-2 text-[10px] font-manrope uppercase tracking-[0.25em] text-oro">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-oro animate-pulse" />
-                                    {ui.visualCaption}
-                                </span>
-                            </div>
-                        </div>
-                    </div>
+                    <LabVideo ui={ui} />
 
                     {/* Lista de tecnologías */}
                     <div className="lg:col-span-3 border border-oro/10 rounded-2xl overflow-hidden divide-y divide-oro/10">
