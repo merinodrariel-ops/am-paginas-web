@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { notaCarillas3D } from "./noticias/carillas-resina-impresas-3d-2027/nota";
 
 const SITE = "https://www.thedentalreview.com";
 
@@ -12,9 +13,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE}/noticias`,
-      lastModified: new Date("2026-11-01"),
+      lastModified: new Date(notaCarillas3D.date),
       changeFrequency: "weekly",
       priority: 0.8,
+    },
+    {
+      url: SITE + notaCarillas3D.href,
+      lastModified: new Date(notaCarillas3D.date),
+      changeFrequency: "monthly",
+      priority: 0.85,
     },
     {
       url: `${SITE}/noticias/alineadores-memoria-de-forma-impresion-3d-directa-2026`,

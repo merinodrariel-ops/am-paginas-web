@@ -223,7 +223,7 @@ export type TreatmentPage = {
   lead: string;
   /** Resumen corto para la grilla del home. */
   intro: string;
-  sections: { heading: string; body: string[] }[];
+  sections: { heading: string; body: string[]; image?: { src: string; alt: string; caption: string } }[];
   bullets?: { label: string; text: string }[];
   investment?: { label: string; value: string; note: string }[];
   faqs: { question: string; answer: string }[];
@@ -272,10 +272,10 @@ export const treatmentPages: Record<string, TreatmentPage> = {
         ],
       },
       {
-        heading: "Innovación 3D: Carillas aditivas ultrafinas (0.1 a 0.2 mm)",
+        heading: "Carillas de resina impresas en 3D",
         body: [
-          "La incorporación de resinas de impresión 3D con más del 60% de carga cerámica y diseño CAD/CAM representa el estándar aditivo más conservador de la región: láminas ultrafinas tipo lente de contacto que requieren mínima preparación del esmalte.",
-          "El Dr. Ariel Merino expone en su análisis clínico cómo la tecnología aditiva y el post-curado térmico de laboratorio permiten piezas ultrarresistentes con terminación estética natural para los pacientes de Carrasco y Montevideo.",
+          "La futura sede de Carrasco incorporará la impresión 3D de carillas de resina para casos seleccionados. El equipo de AM ya documentó en Buenos Aires un diseño de sonrisa con ocho láminas de entre 0,1 y 0,2 mm, planificadas junto al paciente.",
+          "El material y la preparación necesaria se definen después de evaluar los dientes y la mordida. En la página de impresión 3D podés ver cómo se trabajó ese caso y qué tecnología llegará a Montevideo.",
         ],
       },
     ],
@@ -324,8 +324,65 @@ export const treatmentPages: Record<string, TreatmentPage> = {
     ],
     arCounterpart: "/carillas-dentales",
     arLabel: "Ver la página completa de carillas dentales de la sede argentina",
-    related: ["carillas-de-porcelana-montevideo", "diseno-de-sonrisa-montevideo", "precio-carillas-dentales-montevideo"],
+    related: ["carillas-de-resina-impresas-3d-montevideo", "carillas-de-porcelana-montevideo", "diseno-de-sonrisa-montevideo", "precio-carillas-dentales-montevideo"],
     whatsappContext: "hacerme carillas dentales",
+  },
+
+  "carillas-de-resina-impresas-3d-montevideo": {
+    title: "Carillas de resina impresas en 3D en Montevideo",
+    metaTitle: "Carillas de resina impresas en 3D en Montevideo | AM",
+    metaDescription:
+      "La futura sede de AM en Carrasco incorporará carillas de resina impresas en 3D. Conocé el caso de ocho carillas realizado en Buenos Aires.",
+    eyebrow: "Tecnología para la futura sede de Carrasco",
+    lead: "Cuando abra AM Estética Dental en Carrasco, incorporaremos la planificación digital de sonrisa y la impresión 3D de carillas de resina para casos seleccionados.",
+    intro: "El diseño de sonrisa en pantalla y las carillas de resina impresas en 3D formarán parte de la propuesta de AM en Carrasco.",
+    sections: [
+      {
+        heading: "Diseñar la sonrisa con el paciente",
+        body: [
+          "Antes de fabricar las carillas, el equipo puede mostrar una propuesta en pantalla y conversar con el paciente sobre la forma y las proporciones. Esa revisión permite incorporar sus preferencias al plan clínico.",
+          "La impresión fabrica las piezas en resina a partir del diseño. La evaluación del esmalte, la mordida y el espacio disponible determina si la técnica es adecuada y qué preparación hace falta.",
+        ],
+      },
+      {
+        heading: "Qué muestra el caso de Buenos Aires",
+        body: [
+          "El equipo de Puerto Madero documentó un diseño de sonrisa con ocho carillas de resina impresas en 3D. Las láminas medían entre 0,1 y 0,2 mm, y el diseño buscó preservar la mayor cantidad posible de esmalte.",
+          "El trabajo se completó en tres a cuatro días en ese caso. La documentación enlazada muestra la planificación, el antes y después y el resultado en boca.",
+        ],
+      },
+      {
+        heading: "Cuándo llega la tecnología a Carrasco",
+        body: [
+          "La sede de Miraflores 1445 está en preparación. El proyecto integra la planificación digital con el laboratorio propio para que el equipo clínico y el técnico puedan revisar el diseño en conjunto.",
+        ],
+        image: {
+          src: clinicAssets[2].src,
+          alt: clinicAssets[2].alt,
+          caption: "Render del proyecto de la futura clínica AM en Carrasco.",
+        },
+      },
+    ],
+    cases: [
+      {
+        slug: "sonrisa-disenada-transformacion-con-8-carillas-ceramicas",
+        image: "https://res.cloudinary.com/drctvgyqd/image/upload/w_1000,c_limit,q_auto,f_auto/v1797466230/casos/sonrisa-disenada-transformacion-con-8-carillas-ceramicas/01-01-resultado-final-de-la-sonrisa-tras-el-tratamiento-con-8-carillas-ceramicas-resul-jpg.jpg",
+        alt: "Modelo digital con soportes de impresión y resultado en boca de ocho carillas de resina",
+        caption: "Ocho carillas de resina impresas en 3D en Puerto Madero",
+      },
+    ],
+    faqs: [
+      {
+        question: "¿La técnica ya está disponible en Carrasco?",
+        answer: "La sede sigue en preparación y la fecha de apertura está por confirmarse. El caso de esta página se realizó en AM Buenos Aires.",
+      },
+      {
+        question: "¿Siempre se puede usar una carilla de 0,1 a 0,2 mm?",
+        answer: "Ese fue el espesor de las láminas en el caso documentado. El material, el espesor y la preparación se deciden después de una evaluación individual.",
+      },
+    ],
+    related: ["clinica-dental-carrasco", "diseno-de-sonrisa-montevideo", "carillas-dentales-montevideo"],
+    whatsappContext: "recibir novedades sobre las carillas impresas en 3D y la apertura de la sede de Carrasco",
   },
 
   "diseno-de-sonrisa-montevideo": {

@@ -136,6 +136,19 @@ export default async function TreatmentPage({ params }: Props) {
               {section.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              {section.image ? (
+                <figure style={{ margin: "24px 0 0", maxWidth: 720 }}>
+                  <Image
+                    src={section.image.src}
+                    alt={section.image.alt}
+                    width={960}
+                    height={640}
+                    sizes="(max-width: 800px) 100vw, 720px"
+                    style={{ width: "100%", height: "auto", display: "block" }}
+                  />
+                  <figcaption className="disclosure">{section.image.caption}</figcaption>
+                </figure>
+              ) : null}
             </article>
           ))}
         </div>

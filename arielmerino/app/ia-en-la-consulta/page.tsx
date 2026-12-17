@@ -230,6 +230,7 @@ export default function IaEnLaConsultaPage() {
         <Seccion eyebrow="Seguir leyendo">
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
             {[
+              ["Por qué incorporé la impresión 3D al diseño de sonrisa", "/ia-en-la-consulta/diseno-sonrisa-impresion-3d"],
               ["Trayectoria y formación", "/trayectoria"],
               ["Carillas de porcelana", "/carillas-de-porcelana"],
               ["Prensa y publicaciones", "/prensa"],

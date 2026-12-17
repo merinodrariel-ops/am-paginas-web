@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "../components/SiteFooter";
+import { notaCarillas3D } from "./carillas-resina-impresas-3d-2027/nota";
 
 export const metadata: Metadata = {
   title: "Noticias de odontología estética y digital",
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 // a cada nota: si una no figura acá, queda huérfana para el rastreador.
 // Al publicar una nota nueva hay que agregarla en este array Y en app/sitemap.ts.
 const NEWS = [
+  notaCarillas3D,
   {
     href: "/noticias/alineadores-memoria-de-forma-impresion-3d-directa-2026",
     title: "Alineadores con memoria de forma: el salto del termoformado a la impresión 3D directa",

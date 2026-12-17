@@ -119,6 +119,9 @@ export default function HomePage() {
             <p style={{ marginTop: 28 }}>
               <Link href="/clinica-dental-carrasco" className="text-link">Conocer el proyecto de Carrasco</Link>
             </p>
+            <p>
+              <Link href="/carillas-de-resina-impresas-3d-montevideo" className="text-link">Carillas impresas en 3D en la futura sede</Link>
+            </p>
           </div>
           <div className="clinic-gallery" aria-label="Imágenes de la futura clínica AM Estética Dental Uruguay">
             {clinicAssets.map((asset, index) => (

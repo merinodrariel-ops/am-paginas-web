@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import SiteFooter from "./components/SiteFooter";
+import { notaCarillas3D } from "./noticias/carillas-resina-impresas-3d-2027/nota";
 
 export const metadata: Metadata = {
   title: "The Dental Review — Odontología Estética de Alto Nivel",
@@ -21,6 +22,17 @@ type Articulo = {
 };
 
 const ARTICULOS: Articulo[] = [
+  {
+    slug: notaCarillas3D.slug,
+    href: notaCarillas3D.href,
+    categoria: "Tecnología clínica",
+    titulo: notaCarillas3D.title,
+    subtitulo: notaCarillas3D.description,
+    autor: "Dr. Ariel Merino",
+    fecha: "Diciembre 2026",
+    portada: notaCarillas3D.image,
+    portadaAlt: notaCarillas3D.alt,
+  },
   {
     slug: "alineadores-memoria-de-forma-impresion-3d-directa-2026",
     href: "/noticias/alineadores-memoria-de-forma-impresion-3d-directa-2026",
