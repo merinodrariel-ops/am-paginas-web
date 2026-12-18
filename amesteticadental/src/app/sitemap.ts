@@ -42,6 +42,7 @@ type SitemapEntry = {
 const STATIC_ROUTES: SitemapEntry[] = [
   { path: "", changeFrequency: "weekly", priority: 1 },
   { path: "/estetica-dental", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/kit-de-diseno", changeFrequency: "monthly", priority: 0.5 },
   { path: "/carillas-dentales", changeFrequency: "monthly", priority: 0.9 },
   { path: "/diseno-de-sonrisa", changeFrequency: "monthly", priority: 0.9 },
   { path: "/sonrisa", changeFrequency: "weekly", priority: 0.9 },
