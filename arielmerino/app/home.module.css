@@ -1,0 +1,118 @@
+/* Hallmark · genre: editorial · theme: brand · hero: Stage · job: book · built: the project · v2.0.0 */
+/* Critique: the professional profile and booking link precede the portrait on mobile. */
+.home {
+  --home-gutter: clamp(1.25rem, 5vw, 3.5rem);
+  --portrait-surface: color-mix(in srgb, var(--crema) 7%, var(--carbon));
+}
+
+.hero {
+  display: grid;
+  align-items: center;
+  width: min(78.5rem, 100%);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 6vw, 5rem) var(--home-gutter);
+  gap: clamp(2rem, 6vw, 5.5rem);
+}
+
+.bio { min-width: 0; }
+
+.bio h1 {
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(3.25rem, 7vw, 6.25rem);
+  font-weight: 400;
+  line-height: .95;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.role {
+  display: block;
+  margin-block: 1rem 1.25rem;
+  color: var(--oro);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.intro {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--crema);
+  font-size: 1rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  margin-block: 1.5rem 1rem;
+}
+
+.actions a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.primary {
+  padding-inline: 1.2rem;
+  border-radius: .25rem;
+  background: var(--oro);
+  color: var(--carbon);
+  font-weight: 700;
+}
+
+.primary:hover { background: var(--crema); }
+
+.secondary,
+.press a {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.secondary:hover,
+.press a:hover { color: var(--oro); }
+
+.press {
+  margin: 0;
+  color: var(--crema-dim);
+  font-size: .875rem;
+}
+
+.home a:focus-visible {
+  outline: 2px solid var(--crema);
+  outline-offset: 4px;
+}
+
+.portrait {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  max-width: 32rem;
+  aspect-ratio: 5 / 6;
+  background: var(--portrait-surface);
+}
+
+.portrait img {
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 68.75rem;
+  margin-inline: auto;
+  gap: 1.25rem;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 50.0625rem) {
+  .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+  .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

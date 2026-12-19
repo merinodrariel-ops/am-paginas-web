@@ -1,0 +1,134 @@
+/* Hallmark · genre: editorial · theme: brand · hero: Stage · job: book · built: the project · v2.0.0 */
+/* Critique: the evaluation link leads the first screen and the veneer has one player. */
+.hero {
+  --hero-rule: color-mix(in srgb, var(--color-crema) 20%, transparent);
+  --hero-muted: var(--color-crema-muted, var(--color-crema));
+  padding: 6.25rem clamp(1rem, 5vw, 4rem) clamp(1.75rem, 3vw, 3rem);
+  background: var(--background);
+}
+
+.layout {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  max-width: 74rem;
+  margin-inline: auto;
+}
+
+.copy { min-width: 0; }
+
+.copy h1 {
+  max-width: 16ch;
+  min-width: 0;
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2.75rem, 6vw, 5.4rem);
+  font-weight: 400;
+  line-height: .95;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.location {
+  display: block;
+  margin-block: 1rem .75rem;
+  color: var(--color-oro);
+  font-size: .875rem;
+}
+
+.lead {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.25rem;
+  margin-block: 1.5rem .75rem;
+}
+
+.actions a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.primary {
+  padding-inline: 1.2rem;
+  border-radius: .25rem;
+  background: var(--color-oro);
+  color: var(--background);
+  font-weight: 700;
+}
+
+.primary:hover { background: var(--color-oro-light); }
+
+.secondary {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.secondary:hover { color: var(--color-oro); }
+
+.availability {
+  margin: 0;
+  color: var(--hero-muted);
+  font-size: .8125rem;
+}
+
+.hero :is(a, video):focus-visible {
+  outline: 2px solid var(--color-oro);
+  outline-offset: 4px;
+}
+
+.media {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  border: 1px solid var(--hero-rule);
+  background: var(--color-carbon-soft);
+}
+
+.media video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.proof {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--hero-rule);
+  margin: 0;
+}
+
+.proof div {
+  padding: .75rem clamp(.375rem, 2vw, 1.5rem);
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.proof div + div { border-inline-start: 1px solid var(--hero-rule); }
+.proof dt { color: var(--foreground); font-weight: 700; }
+.proof dd { margin: .25rem 0 0; color: var(--hero-muted); font-size: .8125rem; }
+
+@media (min-width: 62rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+  }
+
+  .proof { grid-column: 1 / -1; }
+}
+
+@media (min-width: 75rem) {
+  .hero { padding-top: 9rem; }
+}

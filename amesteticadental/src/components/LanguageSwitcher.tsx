@@ -67,19 +67,19 @@ export default function LanguageSwitcher({ className = "" }: { className?: strin
       {LANGS.map(({ code, flag, label, aria }) => {
         const isCurrent = code === current;
         const href = targetHref(pathname, current, code);
-        const pill = `inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-manrope text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors ${
+        const pill = `inline-flex items-center gap-1.5 rounded-full px-1.5 py-1 sm:px-2 font-manrope text-[11px] font-semibold transition-colors ${
           isCurrent
             ? "bg-oro text-carbon"
             : "text-crema/70 hover:text-crema"
         }`;
         return isCurrent ? (
           <span key={code} className={pill} aria-current="page" title={aria}>
-            <span aria-hidden="true">{flag}</span>
+            <span aria-hidden="true" className="hidden min-[380px]:inline">{flag}</span>
             <span>{label}</span>
           </span>
         ) : (
           <Link key={code} href={href} aria-label={aria} title={aria} className={pill}>
-            <span aria-hidden="true">{flag}</span>
+            <span aria-hidden="true" className="hidden min-[380px]:inline">{flag}</span>
             <span>{label}</span>
           </Link>
         );

@@ -1,6 +1,16 @@
 "use client";
 import { useState } from "react";
 
+const fieldStyle = {
+  background: "var(--carbon-soft)",
+  border: "1px solid var(--crema-dim)",
+  borderRadius: 8,
+  padding: "14px 18px",
+  color: "var(--crema)",
+  fontSize: 16,
+  width: "100%",
+};
+
 export default function LeadForm() {
   const [email, setEmail] = useState("");
   const [nombre, setNombre] = useState("");
@@ -58,26 +68,29 @@ export default function LeadForm() {
       <input
         type="text"
         placeholder="Tu nombre"
+        aria-label="Tu nombre"
         value={nombre}
         onChange={e => setNombre(e.target.value)}
         required
-        style={{ background: "rgba(245,240,232,0.06)", border: "1px solid rgba(201,169,110,0.25)", borderRadius: 8, padding: "14px 18px", color: "var(--crema, #F5F0E8)", fontSize: 14, outline: "none", width: "100%" }}
+        style={fieldStyle}
       />
       <input
         type="text"
         placeholder="Tu apellido"
+        aria-label="Tu apellido"
         value={apellido}
         onChange={e => setApellido(e.target.value)}
         required
-        style={{ background: "rgba(245,240,232,0.06)", border: "1px solid rgba(201,169,110,0.25)", borderRadius: 8, padding: "14px 18px", color: "var(--crema, #F5F0E8)", fontSize: 14, outline: "none", width: "100%" }}
+        style={fieldStyle}
       />
       <input
         type="email"
         placeholder="Tu email"
+        aria-label="Tu email"
         value={email}
         onChange={e => setEmail(e.target.value)}
         required
-        style={{ background: "rgba(245,240,232,0.06)", border: "1px solid rgba(201,169,110,0.25)", borderRadius: 8, padding: "14px 18px", color: "var(--crema, #F5F0E8)", fontSize: 14, outline: "none", width: "100%" }}
+        style={fieldStyle}
       />
       {status === "error" && (
         <p style={{ fontSize: 12, color: "#f87171", textAlign: "center" }}>

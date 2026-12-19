@@ -62,7 +62,7 @@ export default function SiteFooter({ sinNewsletter = false }: { sinNewsletter?: 
         </div>
 
         <div style={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: "8px 16px" }}>
-          <span style={{ fontSize: 9, letterSpacing: "0.3em", textTransform: "uppercase", color: "var(--gold, #b8954a)" }}>
+          <span style={{ fontSize: 13, color: "var(--muted)" }}>
             Sitios relacionados
           </span>
           {RELACIONADOS.map((r) => (

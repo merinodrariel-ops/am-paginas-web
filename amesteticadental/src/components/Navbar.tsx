@@ -7,7 +7,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
-import CometButton from "./CometButton";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 const NAV_LINKS = [
@@ -161,7 +160,7 @@ export default function Navbar() {
         gsap.registerPlugin(ScrollTrigger);
 
         // ── Glassmorphism on scroll
-        ScrollTrigger.create({
+        const navScroll = ScrollTrigger.create({
             start: "top -50",
             end: 99999,
             toggleClass: { targets: navRef.current!, className: "nav-scrolled" },
@@ -171,6 +170,11 @@ export default function Navbar() {
         const onScroll = () => {
             const current = window.scrollY;
             const delta = current - lastScrollY.current;
+
+            if (containerRef.current?.contains(document.activeElement)) {
+                lastScrollY.current = current;
+                return;
+            }
 
             if (current < 80) {
                 // Always visible near top
@@ -195,23 +199,23 @@ export default function Navbar() {
         window.addEventListener("scroll", onScroll, { passive: true });
         return () => {
             window.removeEventListener("scroll", onScroll);
-            ScrollTrigger.getAll().forEach(t => t.kill());
+            navScroll.kill();
         };
     }, []);
 
     return (
         <div
             ref={containerRef}
-            className="fixed top-0 left-0 right-0 z-[100] flex flex-col items-center pt-5 px-4"
+            className="fixed top-0 left-0 right-0 z-[100] flex flex-col items-center px-3 pt-4 sm:px-4 [&_:is(a,button):focus-visible]:outline-2 [&_:is(a,button):focus-visible]:outline-offset-2 [&_:is(a,button):focus-visible]:outline-oro"
             style={{ willChange: "transform" }}
         >
             {/* ── Desktop nav pill */}
             <nav
                 ref={navRef}
                 className="
-                    flex items-center justify-between
-                    px-6 py-3
-                    w-full max-w-6xl
+                    flex items-center justify-between gap-2
+                    px-3 py-2 sm:px-4
+                    w-full max-w-[78rem]
                     rounded-full
                     bg-white/5 backdrop-blur-md border border-white/10
                     text-crema
@@ -234,12 +238,12 @@ export default function Navbar() {
                 </div>
 
                 {/* Links — hidden on mobile */}
-                <div className="hidden lg:flex flex-1 justify-center gap-5 items-center text-[12px] font-medium tracking-wide font-manrope">
+                <div className="hidden min-[75rem]:flex flex-1 flex-wrap justify-center gap-x-3 gap-y-1 items-center text-xs font-medium font-manrope">
                     {navLinks.map((l) => (
                         <Link
                             key={l.label}
                             href={l.href}
-                            className="whitespace-nowrap text-crema/65 hover:text-crema transition-colors"
+                            className="whitespace-nowrap py-1 text-crema/80 hover:text-crema transition-colors"
                         >
                             {l.label}
                         </Link>
@@ -247,34 +251,35 @@ export default function Navbar() {
                 </div>
 
                 {/* CTA + mobile hamburger */}
-                <div className="flex-none flex items-center gap-3">
+                <div className="flex-none flex items-center gap-1 sm:gap-2">
                     <LanguageSwitcher />
-                    <div className="hidden lg:block">
-                        <CometButton
+                    <div className="hidden min-[75rem]:block">
+                        <a
                             href={t.wa}
                             target="_blank"
                             rel="noopener noreferrer"
-                            size="sm"
-                            speed={2.2}
-                        >{t.cta}</CometButton>
+                            className="inline-flex min-h-11 items-center rounded-full bg-oro px-3 text-center text-sm font-semibold text-carbon hover:bg-oro-light"
+                        >{t.cta}</a>
                     </div>
                     <button
-                        className="lg:hidden p-1.5 text-crema/70 hover:text-crema transition-colors"
+                        className="min-[75rem]:hidden p-2.5 text-crema/80 hover:text-crema transition-colors"
                         onClick={() => setMobileOpen((v) => !v)}
                         aria-label={t.menu}
+                        aria-expanded={mobileOpen}
+                        aria-controls={mobileOpen ? "primary-mobile-menu" : undefined}
                     >
                         {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                     </button>
                 </div>
             </nav>
 
-            <div className="hidden lg:flex items-center gap-2 mt-3 px-4 py-2 rounded-full border border-oro/10 bg-carbon/72 backdrop-blur-md text-[11px] font-manrope uppercase tracking-[0.22em] text-crema/45">
+            <div className="hidden min-[75rem]:flex flex-wrap justify-center max-w-[78rem] items-center gap-2 mt-3 px-4 py-1.5 rounded-full border border-oro/10 bg-carbon/90 backdrop-blur-md text-xs font-manrope text-crema/75">
                 <span className="text-oro/65">{t.explore}</span>
                 {featuredLinks.map((item) => (
                     <Link
                         key={item.label}
                         href={item.href}
-                        className="rounded-full border border-oro/12 bg-oro/5 px-3 py-1.5 text-crema/70 transition-colors hover:border-oro/30 hover:text-crema"
+                        className="rounded-full px-2 py-1.5 text-crema/80 transition-colors hover:bg-oro/10 hover:text-crema"
                     >
                         {item.label}
                     </Link>
@@ -283,7 +288,7 @@ export default function Navbar() {
 
             {/* ── Mobile dropdown */}
             {mobileOpen && (
-                <div className="lg:hidden w-full max-w-5xl mt-2 rounded-2xl bg-carbon/97 border border-oro/15 backdrop-blur-md overflow-hidden">
+                <div id="primary-mobile-menu" className="min-[75rem]:hidden w-full max-w-5xl max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain mt-2 rounded-2xl bg-carbon/97 border border-oro/15 backdrop-blur-md">
                     <div className="flex flex-col py-4">
                         {navLinks.map((l) => (
                             <Link

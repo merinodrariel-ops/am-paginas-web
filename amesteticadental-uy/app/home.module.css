@@ -1,0 +1,99 @@
+/* Hallmark · genre: editorial · theme: brand · hero: Stage · job: subscribe · built: the project · v2.0.0 */
+/* Critique: a separate photo keeps the opening details readable at every width. */
+.hero {
+  width: min(74rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+  display: grid;
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  padding-block: clamp(2.25rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
+}
+
+.copy { min-width: 0; }
+
+.copy h1 {
+  max-width: 13ch;
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(2.9rem, 6vw, 5.5rem);
+  font-weight: 400;
+  line-height: .95;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.location {
+  display: block;
+  margin-block: 1.25rem .75rem;
+  color: var(--oro);
+  font-size: .9375rem;
+  font-weight: 600;
+}
+
+.lead {
+  max-width: 47ch;
+  margin: 0;
+  color: var(--crema);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  margin-block: 1.5rem;
+}
+
+.actions a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.primary {
+  padding-inline: 1.125rem;
+  border-radius: .25rem;
+  background: var(--oro);
+  color: var(--carbon);
+  font-weight: 700;
+}
+
+.primary:hover { background: var(--crema); }
+
+.secondary {
+  color: var(--crema);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.secondary:hover { color: var(--oro); }
+
+.hero a:focus-visible {
+  outline: 2px solid var(--oro);
+  outline-offset: 4px;
+}
+
+.address {
+  margin: 0;
+  color: var(--crema-dim);
+  font-size: .875rem;
+  line-height: 1.6;
+}
+
+.image {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  background: var(--carbon-soft);
+}
+
+.image img { object-fit: cover; }
+
+a.lightLink { color: var(--oro-sobre-claro); }
+
+@media (min-width: 50.0625rem) {
+  .hero { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
+}

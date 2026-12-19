@@ -40,8 +40,8 @@ export default function NewsletterForm({ origen, variante = "inline" }: { origen
 
   const input = {
     padding: "12px 14px",
-    border: "1px solid var(--paper-dim, #e8e4da)",
-    background: "#fff",
+    border: "1px solid var(--muted)",
+    background: "var(--paper)",
     fontSize: 14,
     fontFamily: "inherit",
     color: "var(--ink, #0e0e0e)",
@@ -59,7 +59,7 @@ export default function NewsletterForm({ origen, variante = "inline" }: { origen
         margin: variante === "pagina" ? "0" : "56px 0 0",
       }}
     >
-      <p style={{ fontSize: 9, letterSpacing: "0.4em", textTransform: "uppercase", color: "var(--gold, #b8954a)", marginBottom: 12 }}>Newsletter mensual</p>
+      <p style={{ fontSize: 14, color: "var(--muted)", marginBottom: 12 }}>Newsletter mensual</p>
       <h2 id={`nl-${origen}`} style={{ fontFamily: "var(--font-playfair, Georgia, serif)", fontWeight: 400, fontSize: 26, lineHeight: 1.2, marginBottom: 10 }}>
         Recibí las próximas notas en tu email
       </h2>
@@ -71,7 +71,7 @@ export default function NewsletterForm({ origen, variante = "inline" }: { origen
         <p role="status" style={{ fontSize: 15, color: "var(--ink, #0e0e0e)" }}>✓ {mensaje}</p>
       ) : (
         <form onSubmit={enviar} style={{ display: "grid", gap: 12 }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 180px), 1fr))", gap: 12 }}>
             <input name="nombre" placeholder="Nombre" autoComplete="given-name" maxLength={80} style={input} aria-label="Nombre" />
             <input name="email" type="email" required placeholder="Email" autoComplete="email" style={input} aria-label="Email" />
             <select name="perfil" defaultValue="odontologo" style={input} aria-label="Perfil">

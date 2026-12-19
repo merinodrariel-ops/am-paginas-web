@@ -1,0 +1,194 @@
+/* Hallmark · genre: editorial · theme: brand · hero: Stage · job: read · built: the project · v2.0.0 */
+/* Critique: one article leads, with readable metadata and a clear way into the archive. */
+.page {
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --editorial-rule: color-mix(in srgb, var(--muted) 35%, var(--paper));
+  font-family: var(--font-inter), sans-serif;
+}
+
+.header {
+  border-bottom: 1px solid var(--editorial-rule);
+}
+
+.masthead,
+.main {
+  width: min(75rem, calc(100% - var(--gutter) * 2));
+  margin-inline: auto;
+}
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
+  padding-block: clamp(1.25rem, 4vw, 2.75rem) 1.25rem;
+}
+
+.masthead h1 {
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(2.125rem, 5vw, 4.75rem);
+  line-height: 1;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.masthead p,
+.headerDetails > span {
+  margin: .625rem 0 0;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.headerDetails {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.masthead nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.125rem;
+}
+
+.masthead nav a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-weight: 600;
+  text-underline-offset: .28em;
+}
+
+.masthead nav a:hover { text-decoration: underline; }
+
+.page :is(a, button, input, select):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.cover {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--editorial-rule);
+}
+
+.coverLink {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  color: inherit;
+  text-decoration: none;
+}
+
+.coverCopy { min-width: 0; }
+
+.coverCopy h2,
+.articleLink h2 {
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 600;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.coverCopy h2 {
+  font-size: clamp(1.9rem, 4vw, 3.25rem);
+  line-height: 1.09;
+}
+
+.coverCopy p,
+.articleLead {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.coverCopy p { margin-block: .875rem 1rem; }
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+
+.byline li + li {
+  padding-inline-start: .75rem;
+  border-inline-start: 1px solid var(--editorial-rule);
+}
+
+.read {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: .9375rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.coverLink:hover .read { text-decoration-thickness: 2px; }
+
+.coverImage,
+.articleImage {
+  position: relative;
+  min-width: 0;
+  background: var(--paper-dim);
+}
+
+.coverImage { aspect-ratio: 4 / 3; }
+
+.coverImage img,
+.articleImage img { object-fit: cover; }
+
+.articles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19.5rem), 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding-block: clamp(1.5rem, 4vw, 3rem) 4rem;
+}
+
+.articleLink {
+  display: block;
+  height: 100%;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--editorial-rule);
+  text-decoration: none;
+  color: inherit;
+}
+
+.articleLink:hover h2 {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.articleImage {
+  aspect-ratio: 16 / 9;
+  margin-bottom: 1rem;
+}
+
+.articleLink h2 {
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  line-height: 1.22;
+}
+
+.category {
+  margin-block: .5rem;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.articleLead { margin: 0; }
+
+@media (min-width: 52rem) {
+  .coverLink { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+  .headerDetails { text-align: right; }
+  .masthead nav { justify-content: flex-end; }
+}

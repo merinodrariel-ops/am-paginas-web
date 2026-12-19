@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import LeadForm from "./LeadForm";
 import SiteFooter from "./SiteFooter";
 import MapaSedes from "./MapaSedes";
+import styles from "./home.module.css";
 import SiteHeader from "./SiteHeader";
 import { faqSchema, JsonLd } from "./StructuredData";
 import {
@@ -44,18 +45,27 @@ export default function HomePage() {
     <main>
       <JsonLd data={faqSchema(localFaqs)} />
       <SiteHeader />
-      <section className="hero">
-        <Image src={heroImage} alt="Transformación de sonrisa con el método AM Estética Dental" fill priority sizes="100vw" className="hero-image" />
-        <div className="hero-shade" />
-        <div className="hero-content shell">
-          <p className="eyebrow">PRÓXIMA APERTURA · ZONA CARRASCO</p>
-          <h1>Una nueva forma de<br /><em>mirar tu sonrisa.</em></h1>
-          <p className="hero-lead">AM Estética Dental prepara su sede en Montevideo con el método, el criterio clínico y la atención al detalle que distinguen a la marca.</p>
-          <div className="hero-actions">
-            <a href="#novedades" data-track="uy_waitlist_cta_click" className="button button-gold">Recibir novedades</a>
-            <Link href="/casos-clinicos" data-track="uy_cases_archive_click" className="button button-quiet">Ver casos clínicos</Link>
+      <section className={styles.hero}>
+        <div className={styles.copy}>
+          <h1>Una nueva forma de mirar tu sonrisa.</h1>
+          <p className={styles.lead}>
+            <span className={styles.location}>Próxima apertura en Carrasco</span>
+            AM Estética Dental prepara su sede en Montevideo con el método, el criterio clínico y la atención al detalle que distinguen a la marca.
+          </p>
+          <div className={styles.actions}>
+            <a href="#novedades" data-track="uy_waitlist_cta_click" className={styles.primary}>Recibir novedades</a>
+            <Link href="/casos-clinicos" data-track="uy_cases_archive_click" className={styles.secondary}>Ver casos clínicos</Link>
           </div>
-          <p className="address-line">Miraflores 1445 · Oficina 202 · Carrasco, Montevideo</p>
+          <p className={styles.address}>Miraflores 1445, oficina 202<br />Carrasco, Montevideo</p>
+        </div>
+        <div className={styles.image}>
+          <Image
+            src={heroImage}
+            alt="Transformación de sonrisa con el método AM Estética Dental"
+            fill
+            priority
+            sizes="(max-width: 800px) 100vw, (max-width: 1280px) 52vw, 620px"
+          />
         </div>
       </section>
 
@@ -65,9 +75,8 @@ export default function HomePage() {
 
       <section className="intro-band">
         <div className="shell split-intro">
-          <p className="eyebrow">AM ESTÉTICA DENTAL EN URUGUAY</p>
+          <h2>El estándar ya existe. La sede está por abrir.</h2>
           <div>
-            <h2>El estándar ya existe.<br /><em>La sede está por abrir.</em></h2>
             <p>La futura sede de zona Carrasco no parte de una promesa vacía. Parte de años de práctica clínica, planificación digital y transformaciones reales realizadas con el método AM.</p>
             <p>Este portfolio muestra cómo pensamos, cómo planificamos y el nivel de resultado que queremos llevar a Montevideo.</p>
           </div>
@@ -81,8 +90,7 @@ export default function HomePage() {
           invita a tratarse en Buenos Aires: el mapa muestra la red, no una ruta. */}
       <section className="international-section">
         <div className="shell international-head">
-          <p className="eyebrow">LA ÚNICA CLÍNICA INTERNACIONAL EN URUGUAY</p>
-          <h2>No abrimos una sucursal.<br /><em>Trajimos la clínica.</em></h2>
+          <h2>No abrimos una sucursal. Trajimos la clínica.</h2>
           <p>Carrasco no es una franquicia, una representación ni un consultorio asociado. Es la misma clínica: el mismo equipo, el mismo método y el mismo laboratorio propio que ya opera en Buenos Aires. Ninguna otra clínica de estética dental en Uruguay funciona así.</p>
         </div>
         <div className="shell">
@@ -107,8 +115,7 @@ export default function HomePage() {
       <section id="clinica" className="clinic-section">
         <div className="shell clinic-grid">
           <div className="clinic-copy">
-            <p className="eyebrow">CLÍNICA DENTAL EN CARRASCO</p>
-            <h2>Resultados no en meses,<br /><em>en días.</em></h2>
+            <h2>Resultados no en meses, en días.</h2>
             <p>La sede de Montevideo está pensada para trasladar el espíritu AM a Uruguay: tecnología clínica, planificación digital, laboratorio propio y transformaciones reales para pacientes que no tienen tiempo que perder.</p>
             <p>El foco es simple: concentrar diagnóstico, diseño, comunicación clínica y ejecución en un flujo más ágil, sin resignar naturalidad ni criterio.</p>
             <div className="clinic-points">
@@ -136,7 +143,7 @@ export default function HomePage() {
 
       <section className="cases-section shell">
         <div className="section-heading">
-          <div><p className="eyebrow">PORTFOLIO CLÍNICO AM</p><h2>Resultados que hablan<br /><em>por el método.</em></h2></div>
+          <h2>Resultados que hablan por el método.</h2>
           <Link href="/casos-clinicos" className="text-link">Explorar archivo clínico</Link>
         </div>
         <div className="case-grid">
@@ -153,7 +160,7 @@ export default function HomePage() {
 
       <section className="method-section">
         <div className="shell method-grid">
-          <div><p className="eyebrow">UNA FORMA DE TRABAJAR</p><h2>Natural no es<br /><em>un filtro.</em></h2></div>
+          <h2>Natural no es un filtro.</h2>
           <div className="method-list">
             <article><span>01</span><div><h3>Diagnóstico antes que tendencia</h3><p>La estética empieza por entender la sonrisa, el rostro, la mordida y los objetivos de cada persona.</p></div></article>
             <article><span>02</span><div><h3>Planificación visible</h3><p>El diseño digital permite conversar las decisiones antes de iniciar un tratamiento.</p></div></article>
@@ -165,7 +172,7 @@ export default function HomePage() {
 
       <section className="treatments shell">
         <div className="section-heading">
-          <div><p className="eyebrow">PRÓXIMAMENTE EN CARRASCO</p><h2>Estética dental con<br /><em>criterio clínico.</em></h2></div>
+          <h2>Estética dental con criterio clínico.</h2>
           <Link href="/estetica-dental-montevideo" className="text-link">Ver todos los tratamientos</Link>
         </div>
         <div className="treatment-grid">
@@ -182,7 +189,7 @@ export default function HomePage() {
 
       <section className="jobs-section">
         <div className="shell jobs-grid">
-          <div><p className="eyebrow">SÉ PARTE DEL STAFF DE AM URUGUAY</p><h2>Los primeros nombres<br /><em>todavía no están escritos.</em></h2></div>
+          <div><h2>Los primeros nombres todavía no están escritos.</h2></div>
           <div><p>Buscamos a las personas que van a inaugurar la sede de AM en Montevideo: la misma clínica de Buenos Aires, ahora en dos países. Odontólogos, asistentes, laboratorio dental, recepción, marketing y perfiles operativos.</p><p>No es sumarse a un equipo que ya funciona: es estar desde el primer día, con laboratorio propio, tecnología de punta y un método que ya demostró resultados.</p><Link href="/trabaja-en-am" data-track="uy_jobs_click" className="button button-gold">Quiero ser parte</Link></div>
         </div>
       </section>
@@ -190,7 +197,7 @@ export default function HomePage() {
 
       <section className="financing-section">
         <div className="shell financing-grid">
-          <div><p className="eyebrow">FINANCIACIÓN</p><h2>Tu inversión,<br /><em>ordenada desde el inicio.</em></h2></div>
+          <div><h2>Tu inversión, ordenada desde el inicio.</h2></div>
           <div><p>Simulá el anticipo y las cuotas en USD. Vas a ver también el equivalente en pesos uruguayos con la cotización vendedora de Banco República.</p><Link href="/financiacion" data-track="uy_financing_click" className="button button-gold">Simular cuotas</Link></div>
         </div>
       </section>
@@ -198,16 +205,16 @@ export default function HomePage() {
       <section className="founder-section">
         <div className="shell founder-grid">
           <div className="founder-portrait"><Image src="https://res.cloudinary.com/drctvgyqd/image/upload/q_auto,f_auto/equipo-am/dr-ariel-merino-director-clinico-odontologo-estetico-am-estetica-dental-puerto-madero.jpg" alt="Dr. Ariel Merino, director clínico de AM Estética Dental" fill sizes="(max-width: 800px) 100vw, 40vw" /></div>
-          <div><p className="eyebrow">DIRECCIÓN CLÍNICA</p><h2>Dr. Ariel<br /><em>Merino.</em></h2><p>Odontólogo y director clínico de AM Estética Dental. Su trabajo integra la estética dental, la planificación digital y un enfoque mínimamente invasivo basado en la indicación de cada caso.</p><p>La sede uruguaya lleva esa forma de entender la odontología a Montevideo.</p><Link href="/dr-ariel-merino" className="text-link">Conocer su trayectoria</Link></div>
+          <div><h2>Dr. Ariel Merino.</h2><p>Odontólogo y director clínico de AM Estética Dental. Su trabajo integra la estética dental, la planificación digital y un enfoque mínimamente invasivo basado en la indicación de cada caso.</p><p>La sede uruguaya lleva esa forma de entender la odontología a Montevideo.</p><Link href="/dr-ariel-merino" className={`text-link ${styles.lightLink}`}>Conocer su trayectoria</Link></div>
         </div>
       </section>
 
       <section className="location-section">
-        <div className="shell location-grid"><div><p className="eyebrow">LA FUTURA SEDE</p><h2>Miraflores 1445,<br /><em>zona Carrasco.</em></h2></div><div><p>Estamos preparando la nueva sede de AM Estética Dental en una de las zonas más exclusivas de Montevideo.</p><p>Publicaremos avances reales del proyecto, imágenes del espacio y la fecha de apertura apenas estén confirmados.</p><a href={whatsappFor("la futura sede de Carrasco")} data-track="uy_location_whatsapp_click" target="_blank" rel="noreferrer" className="text-link">Hablar con el equipo</a></div></div>
+        <div className="shell location-grid"><div><h2>Miraflores 1445, zona Carrasco.</h2></div><div><p>Estamos preparando la nueva sede de AM Estética Dental en una de las zonas más exclusivas de Montevideo.</p><p>Publicaremos avances reales del proyecto, imágenes del espacio y la fecha de apertura apenas estén confirmados.</p><a href={whatsappFor("la futura sede de Carrasco")} data-track="uy_location_whatsapp_click" target="_blank" rel="noreferrer" className="text-link">Hablar con el equipo</a></div></div>
       </section>
 
       <section className="faq-section shell">
-        <p className="eyebrow">PREGUNTAS FRECUENTES</p>
+        <h2>Preguntas frecuentes</h2>
         {localFaqs.map((faq) => (
           <details key={faq.question}>
             <summary>{faq.question}</summary>
@@ -216,7 +223,7 @@ export default function HomePage() {
         ))}
       </section>
 
-      <section id="novedades" className="lead-section"><div className="shell lead-grid"><div><p className="eyebrow">LISTA DE NOVEDADES</p><h2>Conocé la apertura<br /><em>antes que nadie.</em></h2><p>Te contactaremos sólo con información concreta sobre la sede, la agenda y los próximos avances.</p></div><LeadForm /></div></section>
+      <section id="novedades" className="lead-section"><div className="shell lead-grid"><div><h2>Conocé la apertura antes que nadie.</h2><p>Te contactaremos sólo con información concreta sobre la sede, la agenda y los próximos avances.</p></div><LeadForm /></div></section>
 
       <SiteFooter />
     </main>
