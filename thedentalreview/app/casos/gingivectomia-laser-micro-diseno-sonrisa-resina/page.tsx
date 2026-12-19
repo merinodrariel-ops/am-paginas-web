@@ -117,17 +117,18 @@ export default function ArticuloGingivectomia() {
           {p(<>El láser de diodo se usa para cortar y remodelar tejido blando. En algunos estudios sobre pacientes con agrandamiento de la encía asociado a ortodoncia, se observó menos sangrado y menor dolor que con bisturí. La certeza de esos resultados es limitada y la población estudiada es distinta de la que consulta por estética. La evidencia específica para el sector anterior estético sigue siendo escasa. En cada caso importan la indicación, la anatomía y el control posterior del margen gingival. {a("https://pubmed.ncbi.nlm.nih.gov/34875012/", "Revisión sistemática en pacientes de ortodoncia")} · {a("https://pubmed.ncbi.nlm.nih.gov/42663240/", "Revisión clínica del sector anterior estético")}.</>)}
 
           <figure style={{ width: "100%", maxWidth: 340, margin: "24px auto" }}>
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/NIZ3UBiURIA"
-              title="El Dr. Ariel Merino explica cuándo se usa el láser de diodo en la encía"
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
+            <video
+              src="https://res.cloudinary.com/drctvgyqd/video/upload/w_720,c_limit,q_auto:good,vc_h264,ac_aac/v1797715328/editorial/gingivectomia-laser-ariel-merino-voz.mp4"
+              poster="https://res.cloudinary.com/drctvgyqd/video/upload/so_1,w_680,c_limit/v1797715328/editorial/gingivectomia-laser-ariel-merino-voz.jpg"
+              aria-label="El Dr. Ariel Merino explica cuándo se usa el láser de diodo en la encía"
+              controls
+              playsInline
+              preload="none"
               style={{ display: "block", width: "100%", height: "auto", aspectRatio: "9 / 16", border: 0, borderRadius: 8, background: "#141414" }}
             />
             <figcaption style={{ fontSize: 14, marginTop: 8 }}>
               El Dr. Ariel Merino muestra el láser de diodo y explica en qué casos se usa.{" "}
-              <a href="https://www.youtube.com/shorts/NIZ3UBiURIA" style={{ textDecoration: "underline" }}>
+              <a href="https://www.youtube.com/shorts/PWPWq2ZsY44" style={{ textDecoration: "underline" }}>
                 Ver en YouTube
               </a>
             </figcaption>
