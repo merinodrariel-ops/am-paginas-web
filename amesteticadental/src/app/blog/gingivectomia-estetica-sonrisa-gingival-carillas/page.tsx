@@ -185,6 +185,18 @@ export default function ArticuloGingivectomiaEstetica() {
                             </p>
                         </section>
 
+                        <section className="space-y-4">
+                            <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema">
+                                ¿En qué casos se puede remodelar la encía con láser?
+                            </h2>
+                            <p className="text-crema/65 font-manrope text-base leading-relaxed">
+                                Si al sonreír se ve mucha encía o algunos dientes parecen cortos, el primer paso es entender de dónde viene esa proporción. A veces el tejido cubre parte del diente. También pueden influir la posición de los dientes, el movimiento del labio o la forma del maxilar. La evaluación permite distinguir esas causas y saber si remodelar la encía tiene sentido.
+                            </p>
+                            <p className="text-crema/65 font-manrope text-base leading-relaxed">
+                                Cuando el cambio puede limitarse al tejido de la encía, el láser de diodo es una de las herramientas que podemos usar para ajustar su contorno. Antes de elegir la técnica revisamos la salud de la encía y su relación con el hueso. Si también hay carillas en el plan, primero controlamos cómo se estabiliza el margen de la encía. En AM solemos prever entre dos y cuatro semanas antes del escaneo definitivo o el cementado, según lo que veamos en el control.
+                            </p>
+                        </section>
+
                         <section>
                             <span className="text-oro font-manrope uppercase tracking-[0.3em] text-xs block mb-4">Dudas frecuentes</span>
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-8">

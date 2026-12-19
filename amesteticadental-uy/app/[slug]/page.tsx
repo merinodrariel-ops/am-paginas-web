@@ -193,6 +193,14 @@ export default async function TreatmentPage({ params }: Props) {
         ))}
       </section>
 
+      {slug === "diseno-de-sonrisa-montevideo" ? (
+        <section className="shell">
+          <Link href="/tratamiento-en-buenos-aires-desde-uruguay" className="text-link">
+            Cómo planificar un tratamiento en Buenos Aires desde Uruguay
+          </Link>
+        </section>
+      ) : null}
+
       {related.length > 0 ? (
         <section className="shell related-section">
           <p className="eyebrow">SEGUIR LEYENDO</p>

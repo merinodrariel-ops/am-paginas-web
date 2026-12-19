@@ -113,7 +113,8 @@ export default function ArticuloGingivectomia() {
 
           {h3("Primero la encía, después el diente")}
           {p(<>El tratamiento comenzó por donde muchos no miran: la línea de la encía. Mediante gingivectomía láser se recontornearon los márgenes gingivales de las diez piezas anteriores, nivelando y armonizando ese marco que, cuando está desparejo, le resta simetría a cualquier sonrisa por más perfectos que sean los dientes.</>)}
-          {p(<>La técnica con láser permite un recorte preciso del tejido con menor sangrado y una recuperación más predecible que los métodos convencionales. Es, en la práctica, la base invisible sobre la que se construye el resultado final: sin una línea gingival ordenada, cualquier trabajo posterior sobre los dientes parte en desventaja.</>)}
+          <h4 style={{ fontFamily: "var(--font-playfair, Georgia, serif)", fontSize: 18, fontWeight: 400, marginBottom: 12 }}>Qué aporta el láser y qué queda por estudiar</h4>
+          {p(<>El láser de diodo se usa para cortar y remodelar tejido blando. En algunos estudios sobre pacientes con agrandamiento de la encía asociado a ortodoncia, se observó menos sangrado y menor dolor que con bisturí. La certeza de esos resultados es limitada y la población estudiada es distinta de la que consulta por estética. La evidencia específica para el sector anterior estético sigue siendo escasa. En cada caso importan la indicación, la anatomía y el control posterior del margen gingival. {a("https://pubmed.ncbi.nlm.nih.gov/34875012/", "Revisión sistemática en pacientes de ortodoncia")} · {a("https://pubmed.ncbi.nlm.nih.gov/42663240/", "Revisión clínica del sector anterior estético")}.</>)}
 
           {/* Comparativa */}
           <div style={{ position: "relative", aspectRatio: "4/5", overflow: "hidden", borderRadius: 2, marginBottom: 12 }}>

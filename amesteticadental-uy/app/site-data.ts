@@ -425,6 +425,11 @@ export const treatmentPages: Record<string, TreatmentPage> = {
     ],
     faqs: [
       {
+        question: "Si viajo desde Uruguay y tengo que tratarme la encía, ¿cuándo se hacen las carillas?",
+        answer:
+          "Si la evaluación indica que conviene remodelar la encía antes de colocar carillas, organizamos el plan por etapas. Primero se trata la encía y se controla su evolución. En general, se prevén entre dos y cuatro semanas para revisar la estabilidad del nuevo contorno antes de avanzar con el escaneo definitivo o el cementado. Las fechas se ajustan a ese control. Si estás organizando un viaje a Buenos Aires, conviene confirmar con el equipo en qué etapa corresponde cada visita antes de reservar.",
+      },
+      {
         question: "¿El diseño digital garantiza el resultado final?",
         answer:
           "No, y ninguna clínica seria debería decir que sí. El diseño digital es una guía de trabajo y una herramienta de comunicación muy precisa, pero el resultado depende de variables clínicas reales: el tejido, la mordida, la respuesta de la encía y la biología de cada paciente.",

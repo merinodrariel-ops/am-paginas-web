@@ -152,6 +152,11 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
+            <p style={{ marginTop: 32 }}>
+              <Link href="/laser-de-encia" style={{ color: oro, textDecoration: "underline" }}>
+                Qué miro antes de indicar un láser de encía
+              </Link>
+            </p>
           </div>
         </section>
 
