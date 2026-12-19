@@ -197,6 +197,23 @@ export default function ArticuloGingivectomiaEstetica() {
                             </p>
                         </section>
 
+                        <figure style={{ width: "100%", maxWidth: 340, margin: "24px auto" }}>
+                          <iframe
+                            src="https://www.youtube-nocookie.com/embed/NIZ3UBiURIA"
+                            title="El Dr. Ariel Merino explica cuándo se usa el láser de diodo en la encía"
+                            loading="lazy"
+                            referrerPolicy="strict-origin-when-cross-origin"
+                            allowFullScreen
+                            style={{ display: "block", width: "100%", height: "auto", aspectRatio: "9 / 16", border: 0, borderRadius: 8, background: "#141414" }}
+                          />
+                          <figcaption style={{ fontSize: 14, marginTop: 8 }}>
+                            Video de 24 segundos sobre cuándo puede indicarse el láser.{" "}
+                            <a href="https://www.youtube.com/shorts/NIZ3UBiURIA" style={{ textDecoration: "underline" }}>
+                              Ver en YouTube
+                            </a>
+                          </figcaption>
+                        </figure>
+
                         <section>
                             <span className="text-oro font-manrope uppercase tracking-[0.3em] text-xs block mb-4">Dudas frecuentes</span>
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-8">

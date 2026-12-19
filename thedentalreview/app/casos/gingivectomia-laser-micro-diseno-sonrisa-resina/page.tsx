@@ -116,6 +116,23 @@ export default function ArticuloGingivectomia() {
           <h4 style={{ fontFamily: "var(--font-playfair, Georgia, serif)", fontSize: 18, fontWeight: 400, marginBottom: 12 }}>Qué aporta el láser y qué queda por estudiar</h4>
           {p(<>El láser de diodo se usa para cortar y remodelar tejido blando. En algunos estudios sobre pacientes con agrandamiento de la encía asociado a ortodoncia, se observó menos sangrado y menor dolor que con bisturí. La certeza de esos resultados es limitada y la población estudiada es distinta de la que consulta por estética. La evidencia específica para el sector anterior estético sigue siendo escasa. En cada caso importan la indicación, la anatomía y el control posterior del margen gingival. {a("https://pubmed.ncbi.nlm.nih.gov/34875012/", "Revisión sistemática en pacientes de ortodoncia")} · {a("https://pubmed.ncbi.nlm.nih.gov/42663240/", "Revisión clínica del sector anterior estético")}.</>)}
 
+          <figure style={{ width: "100%", maxWidth: 340, margin: "24px auto" }}>
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/NIZ3UBiURIA"
+              title="El Dr. Ariel Merino explica cuándo se usa el láser de diodo en la encía"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              style={{ display: "block", width: "100%", height: "auto", aspectRatio: "9 / 16", border: 0, borderRadius: 8, background: "#141414" }}
+            />
+            <figcaption style={{ fontSize: 14, marginTop: 8 }}>
+              El Dr. Ariel Merino muestra el láser de diodo y explica en qué casos se usa.{" "}
+              <a href="https://www.youtube.com/shorts/NIZ3UBiURIA" style={{ textDecoration: "underline" }}>
+                Ver en YouTube
+              </a>
+            </figcaption>
+          </figure>
+
           {/* Comparativa */}
           <div style={{ position: "relative", aspectRatio: "4/5", overflow: "hidden", borderRadius: 2, marginBottom: 12 }}>
             <Image src={FOTOS[2].src} alt={FOTOS[2].alt} fill sizes="(max-width: 768px) 100vw, 720px" style={{ objectFit: "cover" }} />
