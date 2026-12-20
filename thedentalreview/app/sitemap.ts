@@ -6,6 +6,10 @@ const SITE = "https://www.thedentalreview.com";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
+      url: `${SITE}/casos/incisivo-central-biocopia-3d`,
+      lastModified: new Date("2026-12-20"),
+    },
+    {
       url: SITE,
       lastModified: new Date("2026-07-17"),
       changeFrequency: "weekly",

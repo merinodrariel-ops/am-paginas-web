@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { Caso, Categoria } from "@/data/casos";
 
 const FILTROS_EN: Record<string, string> = {
@@ -60,7 +60,7 @@ const FILTROS: { label: string; value: Categoria | "Todos" }[] = [
     { label: "Rehabilitación", value: "Rehabilitación oral" },
 ];
 
-export default function CasosClient({ todos, fijos = [], lang = "es" }: { todos: Caso[]; fijos?: string[]; lang?: "es" | "en" }) {
+export default function CasosClient({ todos, fijos = [], lang = "es", destacado }: { todos: Caso[]; fijos?: string[]; lang?: "es" | "en"; destacado?: ReactNode }) {
     const t = UI[lang];
     const filterLabel = (label: string) => (lang === "en" ? FILTROS_EN[label] || label : label);
     const [filtro, setFiltro] = useState<Categoria | "Todos">("Todos");
@@ -87,6 +87,8 @@ export default function CasosClient({ todos, fijos = [], lang = "es" }: { todos:
                         </p>
                     </div>
                 </div>
+
+                {destacado}
 
                 {/* Filtros */}
                 <div className="flex flex-wrap gap-2 mb-12">

@@ -24,6 +24,16 @@ type Articulo = {
 
 const ARTICULOS: Articulo[] = [
   {
+    slug: "incisivo-central-biocopia-3d",
+    categoria: "Técnica clínica",
+    titulo: "Restauración de un incisivo central con biocopia 3D",
+    subtitulo: "El Dr. Ariel Merino usó la forma del incisivo central vecino como referencia 3D para diseñar y fresar una restauración unitaria.",
+    autor: "Dr. Ariel Merino · caso clínico",
+    fecha: "Diciembre 2026",
+    portada: "https://res.cloudinary.com/drctvgyqd/image/upload/v1797797293/casos/incisivo-central-biocopia-3d/comparativa-frontal.jpg",
+    portadaAlt: "Comparación frontal de la sonrisa antes y después de restaurar un incisivo central",
+  },
+  {
     slug: notaCarillas3D.slug,
     href: notaCarillas3D.href,
     categoria: "Tecnología clínica",

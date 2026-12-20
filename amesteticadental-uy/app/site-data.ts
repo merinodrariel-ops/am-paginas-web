@@ -226,7 +226,7 @@ export type TreatmentPage = {
   sections: { heading: string; body: string[]; image?: { src: string; alt: string; caption: string } }[];
   bullets?: { label: string; text: string }[];
   investment?: { label: string; value: string; note: string }[];
-  faqs: { question: string; answer: string }[];
+  faqs: { question: string; answer: string; id?: string; related?: { href: string; label: string } }[];
   /** Video en loop junto al hero. */
   video?: TreatmentVideo;
   /** Casos reales que ilustran el tratamiento. Enlazan al detalle en el sitio argentino. */
@@ -424,6 +424,16 @@ export const treatmentPages: Record<string, TreatmentPage> = {
       { label: "Etapa 4", text: "Ejecución con laboratorio propio y controles de seguimiento." },
     ],
     faqs: [
+      {
+        id: "un-solo-incisivo",
+        related: {
+          href: "https://www.thedentalreview.com/casos/incisivo-central-biocopia-3d",
+          label: "Ver el caso con fotos en The Dental Review",
+        },
+        question: "¿Qué se evalúa si quiero cambiar solo un diente de adelante?",
+        answer:
+          "Primero se evalúan el estado del diente, el color y el espacio disponible. La mordida también importa para decidir el diseño. Si el otro incisivo sirve como referencia, su forma puede copiarse digitalmente y usarse como punto de partida. El caso del Dr. Ariel Merino muestra cómo se aplicó esa técnica para diseñar una sola pieza.",
+      },
       {
         question: "Si viajo desde Uruguay y tengo que tratarme la encía, ¿cuándo se hacen las carillas?",
         answer:

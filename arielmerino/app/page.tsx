@@ -144,6 +144,11 @@ export default function HomePage() {
                 Qué miro antes de indicar un láser de encía
               </Link>
             </p>
+            <p style={{ marginTop: 12 }}>
+              <Link href="/incisivo-central-biocopia-3d" style={{ color: oro, textDecoration: "underline" }}>
+                La forma ya estaba en la boca
+              </Link>
+            </p>
           </div>
         </section>
 

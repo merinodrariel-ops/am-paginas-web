@@ -186,9 +186,12 @@ export default async function TreatmentPage({ params }: Props) {
       <section className="faq-section shell">
         <p className="eyebrow">PREGUNTAS FRECUENTES</p>
         {page.faqs.map((faq) => (
-          <details key={faq.question}>
+          <details key={faq.question} id={faq.id} open={faq.id ? true : undefined}>
             <summary>{faq.question}</summary>
             <p>{faq.answer}</p>
+            {faq.related ? (
+              <p><Link href={faq.related.href} className="text-link">{faq.related.label}</Link></p>
+            ) : null}
           </details>
         ))}
       </section>
