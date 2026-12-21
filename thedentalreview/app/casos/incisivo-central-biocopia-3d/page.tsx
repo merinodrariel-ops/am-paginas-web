@@ -26,12 +26,13 @@ export default function IncisivoCentralPage() {
           <p>Técnica clínica · Caso documentado en septiembre de 2021</p>
           <h1 style={{ fontFamily: "var(--font-playfair, Georgia, serif)", fontSize: "clamp(30px, 6vw, 46px)", lineHeight: 1.15, margin: "16px 0" }}>{title}</h1>
           <p>{description}</p>
-          <h2 style={{ marginTop: 32, fontSize: 24 }}>El diente de al lado como modelo</h2>
-          <p>En este caso, el Dr. Ariel Merino restauró un solo incisivo central. Para diseñarlo tomó como referencia el otro central, el diente que queda justo al lado, al otro lado de la línea media. La comparación del antes y el después permite concentrarse en lo que ocurre en esa unión, donde se encuentran las dos paletas.</p>
+          <p>¿Cómo se compara una sola paleta restaurada con la de al lado? En las fotos, mirá dónde se encuentran los dos dientes en el centro y cómo se acompañan sus bordes.</p>
           <figure style={{ maxWidth: 540, margin: "24px auto 32px" }}>
             <Image src="https://res.cloudinary.com/drctvgyqd/image/upload/v1797797293/casos/incisivo-central-biocopia-3d/comparativa-frontal.jpg" alt="Comparación frontal de la sonrisa antes y después de restaurar un incisivo central" width={1440} height={1797} sizes="(max-width: 720px) 94vw, 660px" style={{ width: "100%", height: "auto", display: "block" }} priority />
             <figcaption>Comparativa frontal de la sonrisa.</figcaption>
           </figure>
+          <h2 style={{ marginTop: 32, fontSize: 24 }}>El diente de al lado como modelo</h2>
+          <p>El Dr. Ariel Merino restauró un solo incisivo central. Para diseñarlo tomó la forma del otro incisivo central, ubicado justo al otro lado de la línea media.</p>
           <h2 style={{ marginTop: 32, fontSize: 24 }}>Qué se copió en 3D</h2>
           <p>La biocopia se hizo en Exocad. El equipo trasladó la forma tridimensional del incisivo vecino al diseño de la restauración. Esa referencia permite trabajar con detalles de un diente real, como la curva del borde, la transición hacia los dientes vecinos y el relieve de la cara visible. El uso del incisivo contralateral como referencia digital también se describe en un <Link href="https://pubmed.ncbi.nlm.nih.gov/23395331/" style={{ textDecoration: "underline" }}>caso clínico de The Journal of Prosthetic Dentistry</Link>.</p>
           <figure style={{ maxWidth: 540, margin: "24px auto 32px" }}>

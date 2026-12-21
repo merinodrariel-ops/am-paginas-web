@@ -430,9 +430,9 @@ export const treatmentPages: Record<string, TreatmentPage> = {
           href: "https://www.thedentalreview.com/casos/incisivo-central-biocopia-3d",
           label: "Ver el caso con fotos en The Dental Review",
         },
-        question: "¿Qué se evalúa si quiero cambiar solo un diente de adelante?",
+        question: "¿Y si solo quiero restaurar un diente de adelante?",
         answer:
-          "Primero se evalúan el estado del diente, el color y el espacio disponible. La mordida también importa para decidir el diseño. Si el otro incisivo sirve como referencia, su forma puede copiarse digitalmente y usarse como punto de partida. El caso del Dr. Ariel Merino muestra cómo se aplicó esa técnica para diseñar una sola pieza.",
+          "Si te preocupa una sola paleta, primero miramos su estado, cuánto espacio hay, cómo encaja al morder y qué color tiene la de al lado. En el caso de las fotos, la forma del otro incisivo sirvió de punto de partida para diseñar una sola pieza en 3D.",
       },
       {
         question: "Si viajo desde Uruguay y tengo que tratarme la encía, ¿cuándo se hacen las carillas?",

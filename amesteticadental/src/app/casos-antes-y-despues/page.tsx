@@ -61,8 +61,8 @@ export default async function CasosPage() {
             <CasosClient todos={casos} fijos={CASOS_FIJOS} destacado={
                 <section id="incisivo-central" className="mx-auto grid max-w-5xl scroll-mt-28 items-center gap-8 pb-12 text-crema md:grid-cols-2">
                 <div>
-                    <h2 className="mb-4 text-3xl">¿Se puede restaurar una sola paleta?</h2>
-                    <p className="mb-4 leading-relaxed">En este caso se restauró un solo incisivo central. Usamos la forma del otro incisivo como referencia en un modelo 3D para diseñar la pieza. En el antes y después, fijate en la línea donde se encuentran las dos paletas y en cómo acompañan sus bordes. Si te preocupa un solo diente, en la consulta podemos evaluar su estado y qué tipo de restauración conviene en tu caso.</p>
+                    <h2 className="mb-4 text-3xl">¿Se puede restaurar una sola paleta y que se parezca a la de al lado?</h2>
+                    <p className="mb-4 leading-relaxed">Mirá primero el antes y el después. Fijate dónde se juntan las dos paletas y cómo se acompañan sus bordes. Para diseñar esta restauración, usamos la forma 3D del diente de al lado como referencia. En la consulta se puede evaluar qué tipo de restauración conviene según el estado de tu diente.</p>
                     <Link href="https://www.thedentalreview.com/casos/incisivo-central-biocopia-3d" className="underline underline-offset-4">Ver cómo se hizo la biocopia 3D</Link>
                 </div>
                 <Image src="https://res.cloudinary.com/drctvgyqd/image/upload/v1797797293/casos/incisivo-central-biocopia-3d/comparativa-frontal.jpg" alt="Comparación frontal de la sonrisa antes y después de restaurar un incisivo central" width={1440} height={1797} sizes="(max-width: 720px) 94vw, 660px" style={{ width: "100%", height: "auto", display: "block" }} />
