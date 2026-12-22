@@ -6,14 +6,17 @@ import Navbar from "@/components/Navbar";
 const CANONICAL = "https://www.amesteticadental.com/placas-neuromiorrelajantes-bruxismo";
 const WA = "https://api.whatsapp.com/send?phone=5491170219298&text=Hola!%20Quisiera%20consultar%20por%20una%20placa%20neuromiorrelajante%20para%20bruxismo%20a%20medida.";
 
+const TITLE = "Placa de descanso para bruxismo en Buenos Aires | AM";
+const DESCRIPTION = "Conocé cuándo se indica una placa rígida para bruxismo, cómo se ajusta a tu mordida y qué revisar si ya usás una. AM Estética Dental, Puerto Madero.";
+
 export const metadata: Metadata = {
     metadataBase: new URL("https://www.amesteticadental.com"),
-    title: "Placas Neuromiorrelajantes Bruxismo Buenos Aires | AM",
-    description: "Placas neuromiorrelajantes rígidas de alta precisión calibradas en boca. Frena el desgaste dental y el dolor mandibular. Puerto Madero.",
+    title: TITLE,
+    description: DESCRIPTION,
     alternates: { canonical: CANONICAL },
     openGraph: {
-        title: "Placas Neuromiorrelajantes para Bruxismo | AM Estética Dental",
-        description: "Férulas oclusales de desprogramación neuromuscular diseñadas en 3D y calibradas individualmente. Dr. Ariel Merino, Puerto Madero.",
+        title: TITLE,
+        description: DESCRIPTION,
         url: CANONICAL,
         locale: "es_AR",
         type: "website",
@@ -24,24 +27,24 @@ export const metadata: Metadata = {
 
 const FAQS = [
     {
-        q: "¿Qué diferencia hay entre una placa neuromiorrelajante rígida y las placas blandas de farmacia?",
-        a: "La diferencia es radical: las placas blandas o de venta libre estimulan el reflejo de masticación y aumentan el apretamiento nocturno, además de alterar la mordida. En AM Estética Dental confeccionamos placas rígidas de polímero médico transparente de alta densidad con guías de desoclusión talladas. Esto desprograma los músculos masetero y temporal, distribuye la fuerza oclusal de forma homogénea y protege tanto el esmalte como la articulación temporomandibular (ATM).",
+        q: "¿Para qué sirve la placa rígida si aprieto al dormir?",
+        a: "La placa separa los dientes superiores de los inferiores y ayuda a protegerlos del desgaste por el contacto directo. El apretamiento puede continuar mientras la usás. Si la tensión o el dolor persisten, conviene revisar sus posibles causas en consulta.",
     },
     {
-        q: "¿Por qué es fundamental la calibración y el ajuste en boca?",
-        a: "Una placa sin calibrar puede causar más daño que no usar nada: si un solo diente hace contacto antes que el resto, se genera un punto de palanca que agrava el dolor articular. En nuestro protocolo, tras el escaneo digital 3D y el fresado de máxima precisión, el Dr. Ariel Merino calibra milimétricamente las guías canina y anterior en boca con papel de articular micrométrico para asegurar un contacto balanceado y libre de interferencias.",
+        q: "¿Cómo sé si necesito una placa?",
+        a: "La tensión al despertar, los bordes dentales gastados o que alguien te escuche rechinar son motivos para consultar. Revisamos los síntomas, los dientes y la mordida para decidir si corresponde indicar una placa.",
     },
     {
-        q: "¿Cómo saber si necesito una placa neuromiorrelajante?",
-        a: "Los signos clínicos más frecuentes son: despertarse con tensión o dolor en la mandíbula y sienes, dolores de cabeza matutinos, contracturas cervicales crónicas, bordes dentales desgastados o astillados, ruidos o chasquidos en la articulación al abrir la boca, o que tu pareja te escuche rechinar los dientes durante la noche.",
+        q: "¿Qué se ajusta cuando me pruebo la placa?",
+        a: "Comprobamos cómo asienta sobre los dientes y dónde toca al cerrar y mover la mandíbula. Ese control permite ajustar los contactos según tu mordida.",
     },
     {
-        q: "¿La placa cura el bruxismo o es un tratamiento de protección?",
-        a: "El bruxismo tiene un origen central/neurológico frecuentemente ligado al estrés. La placa neuromiorrelajante es el estándar de oro médico para desprogramar la musculatura hipertónica, frenar en seco la destrucción del esmalte dental y proteger la ATM. En casos de hiperactividad muscular severa, combinamos la placa con micro-dosis de toxina botulínica en maseteros para reducir el pico de fuerza involuntaria.",
+        q: "¿Qué hago si mi placa empieza a molestar o queda floja?",
+        a: "Traela a un control para revisar el ajuste y el desgaste. Contanos desde cuándo lo notás y si hubo algún cambio dental reciente, como una corona. El examen permite decidir si conviene ajustar la placa o hacer una nueva.",
     },
     {
-        q: "¿Cuánto dura una placa de descanso y cómo se cuida?",
-        a: "Confeccionada en polímero rígido de alta gama, una placa AM dura varios años según la intensidad del apretamiento del paciente. Se limpia diariamente con agua fría y jabón neutro (evitando pastas dentales abrasivas o agua caliente que puedan deformarla) y se guarda en su estuche ventilado exclusivo.",
+        q: "¿Cómo se limpia y guarda?",
+        a: "Seguí las indicaciones de limpieza para el material de tu placa. Para la placa rígida de AM, usá agua fría y jabón neutro. Guardala limpia en su estuche ventilado y llevala a los controles.",
     },
 ];
 
@@ -49,12 +52,12 @@ const schema = {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
     name: "Placas Neuromiorrelajantes para Bruxismo — AM Estética Dental Puerto Madero",
-    description: "Tratamiento de alta precisión para el bruxismo mediante placas neuromiorrelajantes rígidas calibradas en boca y protección articular por el Dr. Ariel Merino.",
+    description: DESCRIPTION,
     url: CANONICAL,
     about: {
         "@type": "MedicalCondition",
-        name: "Bruxismo y Trastornos Temporomandibulares",
-        alternateName: ["Rechinar nocturno", "Apretamiento dental", "Disfunción de la ATM"],
+        name: "Bruxismo",
+        alternateName: ["Rechinar los dientes", "Apretamiento dental"],
     },
     mainEntity: {
         "@type": "MedicalProcedure",
@@ -99,22 +102,22 @@ const PILARES = [
     {
         num: "01",
         titulo: "Escaneo Digital 3D",
-        desc: "Sin pastas incómodas ni náuseas. Tomamos una réplica microscópica de tu boca y registramos cómo cierra tu mandíbula en relación céntrica real.",
+        desc: "Registramos la forma de tus dientes y cómo cerrás la boca para diseñar una placa a medida.",
     },
     {
         num: "02",
         titulo: "Polímero Médico Rígido",
-        desc: "Fabricación de máxima densidad. No se deforma, no retiene olores y no estimula el apretamiento como las gomosas de farmacia.",
+        desc: "Confeccionamos la placa rígida a partir del registro de tu boca.",
     },
     {
         num: "03",
         titulo: "Guías de Desoclusión",
-        desc: "Rampas anteriores y caninas diseñadas para que al deslizar la mandíbula los molares se separen instantáneamente, apagando la contracción muscular.",
+        desc: "Diseñamos las zonas de contacto de la placa para los movimientos de tu mandíbula.",
     },
     {
         num: "04",
         titulo: "Calibración en Boca",
-        desc: "Ajuste microscópico realizado personalmente por el Dr. Ariel Merino. Contactos simétricos y cero puntos de dolor desde la primera noche.",
+        desc: "El Dr. Ariel Merino comprueba cómo asienta la placa y ajusta los contactos al cerrar y mover la mandíbula.",
     },
 ];
 
@@ -133,14 +136,13 @@ export default function PlacasBruxismoPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                         <div className="lg:col-span-7">
                             <span className="text-oro uppercase tracking-[0.35em] text-xs font-semibold block mb-6">
-                                Desprogramación Neuromuscular · Puerto Madero
+                                Bruxismo · Puerto Madero
                             </span>
                             <h1 className="text-4xl sm:text-5xl md:text-6xl font-light text-crema leading-[1.05] mb-8">
-                                Placas neuromiorrelajantes<br />
-                                <span className="font-cormorant italic text-oro">para bruxismo de alta precisión.</span>
+                                Placa de descanso <span className="font-cormorant italic text-oro">para bruxismo hecha a medida</span>
                             </h1>
                             <p className="text-crema/70 text-lg md:text-xl font-light leading-relaxed max-w-2xl mb-10">
-                                No es un simple protector: es un dispositivo de ingeniería oclusal diseñado a medida para relajar la musculatura mandibular, frenar el desgaste de tus dientes y devolverte el descanso profundo sin dolor.
+                                Si apretás o rechinás los dientes, una placa rígida hecha a medida puede ayudar a protegerlos del desgaste. En consulta evaluamos tu mordida y ajustamos en boca los puntos de contacto de la placa.
                             </p>
                             <div className="flex flex-col sm:flex-row gap-4 items-start">
                                 <a
@@ -217,41 +219,17 @@ export default function PlacasBruxismoPage() {
                     </div>
                 </section>
 
-                {/* ── LOS 4 PILARES DEL PROTOCOLO DE ALTA PRECISIÓN ── */}
-                <section id="protocolo" className="px-6 md:px-12 py-20 max-w-6xl mx-auto">
-                    <div className="text-center max-w-2xl mx-auto mb-16">
-                        <span className="text-oro uppercase tracking-[0.3em] text-xs block mb-3">Protocolo Clínico</span>
-                        <h2 className="text-3xl md:text-4xl font-light text-crema">
-                            Por qué una placa de precisión <span className="font-cormorant italic text-oro">no se parece a nada comercial.</span>
-                        </h2>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                        {PILARES.map((p) => (
-                            <div key={p.num} className="border border-oro/15 rounded-2xl p-7 bg-carbon/40 hover:border-oro/40 transition-[color,background-color,border-color,opacity,box-shadow,transform,filter]">
-                                <span className="text-oro font-cormorant italic text-3xl block mb-4">{p.num}</span>
-                                <h3 className="text-crema text-lg font-medium mb-3">{p.titulo}</h3>
-                                <p className="text-crema/65 text-sm leading-relaxed font-light">{p.desc}</p>
-                            </div>
-                        ))}
-                    </div>
-                </section>
-
-                {/* ── DIFERENCIA CRÍTICA: RÍGIDA VS. BLANDA ── */}
+                {/* ── INDICACIÓN DE LA PLACA ── */}
                 <section className="px-6 md:px-12 py-20 bg-carbon/70 border-t border-oro/10">
                     <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
                         <div className="md:col-span-6">
-                            <span className="text-oro uppercase tracking-[0.3em] text-xs block mb-3">Peligro de las Férulas Comerciales</span>
+                            <span className="text-oro uppercase tracking-[0.3em] text-xs block mb-3">Evaluación clínica</span>
                             <h2 className="text-3xl md:text-4xl font-light text-crema mb-6 leading-tight">
-                                El grave error de usar <span className="font-cormorant italic text-oro">placas blandas de farmacia.</span>
+                                ¿Cuándo se indica una placa para bruxismo?
                             </h2>
                             <div className="space-y-4 text-crema/70 text-sm md:text-base leading-relaxed font-light">
-                                <p>
-                                    Mucha gente compra férulas blandas o termoplásticas en farmacias pensando que amortiguan la mordida. El efecto biológico es exactamente el contrario: al ser elásticas, el sistema neuromuscular las interpreta como alimento, activando el reflejo de masticación y provocando que aprietes con hasta el doble de fuerza mientras dormís.
-                                </p>
-                                <p>
-                                    Una verdadera <strong className="text-crema font-medium">placa neuromiorrelajante debe ser rígida</strong>. Su función no es ser una almohadilla, sino desprogramar el arco reflejo mandibular, permitiendo que los cóndilos descansen en su posición articular más fisiológica y segura.
-                                </p>
+                                <p>La tensión al despertar, los bordes dentales gastados o que alguien te escuche rechinar son motivos para consultar. Revisamos los síntomas, los dientes y la mordida para decidir si corresponde indicar una placa.</p>
+                                <p>Una placa rígida hecha a medida puede ayudar a proteger tus dientes del desgaste por el contacto directo.</p>
                             </div>
                         </div>
 
@@ -271,6 +249,26 @@ export default function PlacasBruxismoPage() {
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </section>
+
+                {/* ── LOS 4 PILARES DEL PROTOCOLO DE ALTA PRECISIÓN ── */}
+                <section id="protocolo" className="px-6 md:px-12 py-20 max-w-6xl mx-auto">
+                    <div className="text-center max-w-2xl mx-auto mb-16">
+                        <span className="text-oro uppercase tracking-[0.3em] text-xs block mb-3">Protocolo Clínico</span>
+                        <h2 className="text-3xl md:text-4xl font-light text-crema">
+                            Del escaneo digital al ajuste de la mordida
+                        </h2>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        {PILARES.map((p) => (
+                            <div key={p.num} className="border border-oro/15 rounded-2xl p-7 bg-carbon/40 hover:border-oro/40 transition-[color,background-color,border-color,opacity,box-shadow,transform,filter]">
+                                <span className="text-oro font-cormorant italic text-3xl block mb-4">{p.num}</span>
+                                <h3 className="text-crema text-lg font-medium mb-3">{p.titulo}</h3>
+                                <p className="text-crema/65 text-sm leading-relaxed font-light">{p.desc}</p>
+                            </div>
+                        ))}
                     </div>
                 </section>
 
@@ -294,10 +292,10 @@ export default function PlacasBruxismoPage() {
                         </div>
                         <div className="space-y-6 text-crema/70 font-light text-sm md:text-base leading-relaxed">
                             <p>
-                                El esmalte desgastado no se regenera biológicamente. Con los años, el rechinar crónico acorta los dientes anteriores, borra las cúspides molares y colapsa la dimensión vertical del rostro, haciendo que los labios se afinen y se marquen líneas de envejecimiento prematuro.
+                                El esmalte perdido por desgaste no se regenera. Cuando el desgaste cambia la forma de los dientes o afecta la mordida, evaluamos si hace falta restaurarlos.
                             </p>
                             <p>
-                                En AM Estética Dental abordamos el bruxismo en dos fases coordinadas: primero devolvemos la anatomía, longitud y luminosidad de los dientes mediante carillas cerámicas ultrafinas o coronas estéticas de disilicato de litio, y luego protegemos esa inversión para toda la vida con una placa neuromiorrelajante personalizada.
+                                Si está indicada una restauración, el plan puede incluir una placa personalizada para ayudar a proteger los dientes y las restauraciones.
                             </p>
                             <div>
                                 <Link
@@ -311,13 +309,18 @@ export default function PlacasBruxismoPage() {
                     </div>
                 </section>
 
+                <section className="px-6 py-16 max-w-3xl mx-auto">
+                    <h2 className="text-2xl font-light text-crema mb-4">Cómo cuidar la placa y cuándo revisarla</h2>
+                    <p className="text-crema/70 leading-relaxed">Seguí las indicaciones de limpieza para el material de tu placa. Para la placa rígida de AM, usá agua fría y jabón neutro. Guardala limpia en su estuche ventilado y llevala a los controles. Si empieza a molestar o queda floja, traela a un control para revisar el ajuste.</p>
+                </section>
+
                 {/* ── FAQ ESTRUCTURADA GEO ── */}
                 <section className="px-6 md:px-12 py-20 bg-carbon/70 border-t border-oro/10">
                     <div className="max-w-4xl mx-auto">
                         <div className="text-center mb-14">
                             <span className="text-oro uppercase tracking-[0.3em] text-xs block mb-3">Preguntas Frecuentes</span>
                             <h2 className="text-3xl md:text-4xl font-light text-crema">
-                                Respuestas clínicas sobre <span className="font-cormorant italic text-oro">placas de descanso y bruxismo.</span>
+                                Preguntas frecuentes sobre la placa de descanso
                             </h2>
                         </div>
 
@@ -341,8 +344,7 @@ export default function PlacasBruxismoPage() {
                 <section className="px-6 md:px-12 py-24 max-w-4xl mx-auto text-center">
                     <span className="text-oro uppercase tracking-[0.35em] text-xs block mb-4">Puerto Madero · Buenos Aires</span>
                     <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-crema mb-6 leading-tight">
-                        Frená el desgaste de tus dientes y<br />
-                        <span className="font-cormorant italic text-oro">despertate sin tensión mandibular.</span>
+                        Consultá por bruxismo y desgaste dental
                     </h2>
                     <p className="text-crema/65 text-base md:text-lg font-light leading-relaxed max-w-2xl mx-auto mb-10">
                         Evaluación clínica y escaneo digital en Camila O&apos;Gorman 412, Oficina 101, Puerto Madero.
