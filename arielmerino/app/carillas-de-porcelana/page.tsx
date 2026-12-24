@@ -85,6 +85,23 @@ export default function CarillasPage() {
           bajada={`Hace ${ANIOS_TRAYECTORIA} años que trabajo casi exclusivamente con carillas y diseño de sonrisa, y una buena parte de ese tiempo la pasé enseñándoselo a otros odontólogos. Esta página no es un folleto: es el criterio con el que decido, incluidas las veces en que la respuesta correcta es no hacer carillas.`}
         />
 
+        <div id="duracion-carillas">
+          <Seccion eyebrow="Preguntas de consulta" titulo="¿Cuánto duran las carillas cerámicas?">
+            <figure style={{ width: "100%", maxWidth: 340, margin: "20px auto" }}>
+              <video
+                src="https://res.cloudinary.com/drctvgyqd/video/upload/w_720,c_limit,q_auto:good,vc_h264,ac_aac/editorial/duracion-carillas-ceramicas-ariel-merino.mp4"
+                poster="https://res.cloudinary.com/drctvgyqd/video/upload/so_1,w_680,c_limit/editorial/duracion-carillas-ceramicas-ariel-merino.jpg"
+                aria-label="¿Cuánto duran las carillas cerámicas? Respuesta en video del Dr. Ariel Merino"
+                controls
+                playsInline
+                preload="none"
+                style={{ display: "block", width: "100%", aspectRatio: "9 / 16", borderRadius: 8, background: "#141414" }}
+              />
+              <figcaption style={{ fontSize: 14, marginTop: 10 }}>En este video explico qué nos dice el seguimiento de las carillas cerámicas con el paso del tiempo.</figcaption>
+            </figure>
+          </Seccion>
+        </div>
+
         <Seccion eyebrow="Seis criterios" titulo="Cómo decido un caso">
           <div style={{ display: "grid", gap: 32 }}>
             {CRITERIOS.map((c, i) => (

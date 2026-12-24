@@ -183,6 +183,24 @@ export default async function TreatmentPage({ params }: Props) {
         </section>
       ) : null}
 
+      {slug === "carillas-dentales-montevideo" ? (
+        <section className="shell faq-section" id="duracion-carillas" aria-labelledby="titulo-duracion-carillas">
+          <h2 id="titulo-duracion-carillas">¿Cuánto duran las carillas cerámicas?</h2>
+          <figure style={{ width: "100%", maxWidth: 340, margin: "20px auto" }}>
+            <video
+              src="https://res.cloudinary.com/drctvgyqd/video/upload/w_720,c_limit,q_auto:good,vc_h264,ac_aac/editorial/duracion-carillas-ceramicas-ariel-merino.mp4"
+              poster="https://res.cloudinary.com/drctvgyqd/video/upload/so_1,w_680,c_limit/editorial/duracion-carillas-ceramicas-ariel-merino.jpg"
+              aria-label="¿Cuánto duran las carillas cerámicas? Respuesta en video del Dr. Ariel Merino"
+              controls
+              playsInline
+              preload="none"
+              style={{ display: "block", width: "100%", aspectRatio: "9 / 16", borderRadius: 8, background: "#141414" }}
+            />
+            <figcaption style={{ fontSize: 14, marginTop: 10 }}>El Dr. Ariel Merino responde una pregunta frecuente antes de decidir un tratamiento.</figcaption>
+          </figure>
+        </section>
+      ) : null}
+
       <section className="faq-section shell">
         <p className="eyebrow">PREGUNTAS FRECUENTES</p>
         {page.faqs.map((faq) => (

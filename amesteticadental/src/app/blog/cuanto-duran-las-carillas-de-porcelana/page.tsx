@@ -94,6 +94,22 @@ export default function ArticuloDuracionCarillas() {
                 <article className="px-6 md:px-12 pb-24">
                     <div className="max-w-3xl mx-auto space-y-12">
 
+                        <section id="duracion-carillas" aria-labelledby="titulo-duracion-carillas">
+                          <h2 id="titulo-duracion-carillas" className="text-2xl md:text-3xl font-manrope font-light text-crema">¿Cuánto duran las carillas cerámicas?</h2>
+                          <figure style={{ width: "100%", maxWidth: 340, margin: "20px auto" }}>
+                            <video
+                              src="https://res.cloudinary.com/drctvgyqd/video/upload/w_720,c_limit,q_auto:good,vc_h264,ac_aac/editorial/duracion-carillas-ceramicas-ariel-merino.mp4"
+                              poster="https://res.cloudinary.com/drctvgyqd/video/upload/so_1,w_680,c_limit/editorial/duracion-carillas-ceramicas-ariel-merino.jpg"
+                              aria-label="¿Cuánto duran las carillas cerámicas? Respuesta en video del Dr. Ariel Merino"
+                              controls
+                              playsInline
+                              preload="none"
+                              style={{ display: "block", width: "100%", aspectRatio: "9 / 16", borderRadius: 8, background: "#141414" }}
+                            />
+                            <figcaption style={{ fontSize: 14, marginTop: 10 }}>El Dr. Ariel Merino explica qué se observó al seguir carillas cerámicas durante años.</figcaption>
+                          </figure>
+                        </section>
+
                         {/* Intro */}
                         <div className="border-l-2 border-oro/30 pl-6">
                             <p className="text-crema/70 font-manrope text-base leading-relaxed">

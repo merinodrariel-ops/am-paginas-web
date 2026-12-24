@@ -93,6 +93,22 @@ export default function NotaCarillasUltrafinas() {
             La odontología aditiva y la resina impresa en 3D empujan el límite de lo conservador. La pregunta ya no es cuánto se puede modificar un diente, sino cuán poco es necesario tocarlo.
           </p>
 
+          <section id="duracion-carillas" aria-labelledby="titulo-duracion-carillas">
+            <h2 id="titulo-duracion-carillas" style={{ fontFamily: "var(--font-playfair, Georgia, serif)", fontSize: 26 }}>¿Cuánto duran las carillas cerámicas?</h2>
+            <figure style={{ width: "100%", maxWidth: 340, margin: "20px auto" }}>
+              <video
+                src="https://res.cloudinary.com/drctvgyqd/video/upload/w_720,c_limit,q_auto:good,vc_h264,ac_aac/editorial/duracion-carillas-ceramicas-ariel-merino.mp4"
+                poster="https://res.cloudinary.com/drctvgyqd/video/upload/so_1,w_680,c_limit/editorial/duracion-carillas-ceramicas-ariel-merino.jpg"
+                aria-label="¿Cuánto duran las carillas cerámicas? Respuesta en video del Dr. Ariel Merino"
+                controls
+                playsInline
+                preload="none"
+                style={{ display: "block", width: "100%", aspectRatio: "9 / 16", borderRadius: 8, background: "#141414" }}
+              />
+              <figcaption style={{ fontSize: 14, marginTop: 10 }}>En video, Ariel Merino comenta el seguimiento clínico de carillas cerámicas a largo plazo.</figcaption>
+            </figure>
+          </section>
+
           {/* Autoría */}
           <Firma seccion={"Actualidad · Estética dental mínimamente invasiva"} />
 
