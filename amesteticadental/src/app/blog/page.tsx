@@ -44,11 +44,11 @@ const ARTICULOS = [
     {
         slug: "se-manchan-las-carillas-de-porcelana-con-cafe-o-mate",
         imagen: "https://res.cloudinary.com/drctvgyqd/image/upload/v1796190477/blog/carillas-porcelana-brillo-vitreo-am-estetica-dental.png",
-        alt: "Set de carillas de porcelana de alta translucidez y brillo vítreo inalterable en AM Estética Dental",
-        titulo: "¿Se manchan las carillas de porcelana con mate, café o vino?",
-        descripcion: "La diferencia entre porcelana vitrificada y resina compuesta, el cuidado del margen de cementación y por qué evitar pastas abrasivas.",
+        alt: "Carillas de porcelana con brillo y translucidez en AM Estética Dental",
+        titulo: "¿El café o el mate manchan las carillas de porcelana?",
+        descripcion: "Las carillas de porcelana suelen conservar bien su color. Conocé qué puede mancharse en los bordes, cuándo consultar y cómo cuidar el brillo.",
         categoria: "Cuidados",
-        lectura: "6 min",
+        lectura: "3 min",
     },
     {
         slug: "implante-dental-sector-anterior-estetica-y-perfil-de-emergencia",

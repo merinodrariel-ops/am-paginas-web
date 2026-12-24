@@ -9,22 +9,26 @@ import SeoFaq from "@/components/seo/SeoFaq";
 const CANONICAL = "https://www.amesteticadental.com/blog/se-manchan-las-carillas-de-porcelana-con-cafe-o-mate";
 const IMG_PORTADA = "https://res.cloudinary.com/drctvgyqd/image/upload/v1796190477/blog/carillas-porcelana-brillo-vitreo-am-estetica-dental.png";
 
+const TITLE = "Carillas de porcelana: ¿se manchan con café o mate? | AM";
+const DESCRIPTION = "Las carillas de porcelana suelen conservar bien su color. Conocé qué puede mancharse en los bordes, cuándo consultar y cómo cuidar el brillo.";
+const HEADLINE = "¿El café o el mate manchan las carillas de porcelana?";
+
 export const metadata: Metadata = {
     metadataBase: new URL("https://www.amesteticadental.com"),
-    title: "¿Se Manchan las Carillas de Porcelana con Café o Mate? | AM",
-    description: "Por qué las carillas de porcelana no se tiñen con café, té ni mate gracias a su estructura vítrea, y cómo cuidar los márgenes para mantener el brillo.",
+    title: TITLE,
+    description: DESCRIPTION,
     alternates: {
         canonical: CANONICAL,
     },
     keywords: "se manchan las carillas de porcelana, carillas dentales mate cafe vino, como limpiar carillas de porcelana, manchas en carillas de ceramica",
     openGraph: {
-        title: "¿Se manchan las carillas de porcelana con el mate, café o vino tinto?",
-        description: "La diferencia física entre la cerámica vitrificada al horno y la resina compuesta, y qué pastas dentales evitar para no opacar el glaseado.",
+        title: TITLE,
+        description: DESCRIPTION,
         url: CANONICAL,
         locale: "es_AR",
         type: "article",
         publishedTime: "2026-12-02T00:00:00-03:00",
-        modifiedTime: "2026-12-02T00:00:00-03:00",
+        modifiedTime: "2026-12-24T00:00:00-03:00",
         images: [{ url: IMG_PORTADA, width: 1200, height: 675 }],
     },
 };
@@ -32,9 +36,9 @@ export const metadata: Metadata = {
 const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "¿Se manchan las carillas de porcelana con el mate, café o vino tinto? La física de la cerámica",
+    headline: HEADLINE,
     image: IMG_PORTADA,
-    description: "Por qué la porcelana glaseada es impermeable a los pigmentos de mate, café y vino, qué pasa en la línea de cementación y por qué las pastas abrasivas dañan el brillo.",
+    description: DESCRIPTION,
     author: {
         "@id": "https://www.arielmerino.com/#person",
         "@type": "Person",
@@ -48,26 +52,30 @@ const articleSchema = {
         url: "https://www.amesteticadental.com",
     },
     datePublished: "2026-12-02",
-    dateModified: "2026-12-02",
+    dateModified: "2026-12-24",
     mainEntityOfPage: CANONICAL,
 };
 
 const faqItems = [
     {
-        pregunta: "¿Tengo que lavarme los dientes inmediatamente después de tomar mate o café?",
-        respuesta: "No hace falta correr al baño tras cada mate. Un hábito simple y efectivo es tomar un sorbo de agua fresca para enjuagar la cavidad bucal y arrastrar el exceso de taninos. El cepillado regular dos a tres veces al día es suficiente.",
+        pregunta: "¿Tengo que cepillarme después de cada café o mate?",
+        respuesta: "Podés tomar un poco de agua después. Los hábitos más importantes son el cepillado diario con pasta fluorada y la higiene entre los dientes.",
     },
     {
-        pregunta: "¿Si fumo tabaco o habanos se manchan las carillas?",
-        respuesta: "La porcelana no se tiñe internamente con la nicotina ni el alquitrán. Sin embargo, el humo sí pigmenta los dientes naturales vecinos o inferiores y puede teñir placa acumulada en el borde gingival, además de perjudicar la salud de las encías.",
+        pregunta: "¿El tabaco puede cambiar el aspecto de mi sonrisa si tengo carillas?",
+        respuesta: "El tabaco puede pigmentar los dientes naturales y favorecer depósitos superficiales. Si ves una marca cerca de la encía, conviene revisar en qué parte se produjo el cambio.",
     },
     {
-        pregunta: "¿Qué pasa si mis dientes naturales de abajo se manchan y las carillas no?",
-        respuesta: "Es frecuente tener carillas de porcelana en el arco superior y dientes naturales abajo. Con los años, los inferiores pueden oscurecerse por mate o café; se resuelve con un blanqueamiento ambulatorio supervisado en la arcada inferior para mantener la armonía cromática.",
+        pregunta: "¿Puedo blanquear los dientes naturales si ya tengo carillas?",
+        respuesta: "Un blanqueamiento actúa sobre los dientes naturales y el tono de las carillas se mantiene durante ese tratamiento. El odontólogo puede evaluar si al aclarar los dientes naturales quedaría una diferencia de color visible.",
     },
     {
-        pregunta: "¿Se puede recuperar el brillo si se opacó por usar una pasta abrasiva?",
-        respuesta: "Si el desgaste del glaseado es leve, en el consultorio se realiza un pulido mecánico progresivo con copas y pastas diamantadas específicas para devolver la reflexión natural de la luz.",
+        pregunta: "¿Se puede recuperar el brillo si la porcelana se ve opaca?",
+        respuesta: "Depende de la causa. En el consultorio se revisa si hay depósitos, una superficie que pueda pulirse o un problema en la restauración que requiera otro tratamiento.",
+    },
+    {
+        pregunta: "¿Cuándo conviene revisar una mancha?",
+        respuesta: "Consultá si persiste, aumenta o aparece junto con sensibilidad, un borde áspero o una molestia al morder.",
     },
 ];
 
@@ -106,12 +114,9 @@ export default function ArticuloManchasCarillas() {
                             <span className="text-crema/20 text-xs">/</span>
                             <span className="inline-block border border-oro/20 rounded-full px-3 py-1 font-manrope text-[9px] uppercase tracking-[0.25em] text-oro/70">Cuidados y Mantenimiento</span>
                         </div>
-                        <h1 className="text-4xl md:text-5xl font-manrope font-light text-crema leading-tight mb-6">
-                            ¿Se manchan las carillas de porcelana{" "}
-                            <span className="font-cormorant italic text-oro">con mate, café o vino?</span>
-                        </h1>
+                        <h1 className="text-4xl md:text-5xl font-manrope font-light text-crema leading-tight mb-6">{HEADLINE}</h1>
                         <p className="text-crema/65 font-manrope text-lg font-light leading-relaxed mb-8">
-                            Qué ocurre a nivel molecular en una cerámica glaseada al horno, por qué suele confundirse con la resina compuesta y qué cuidados simples preservan el margen gingival impecable.
+                            La porcelana dental suele conservar bien el color. Si aparece una marca o una diferencia de tono, conviene revisar la superficie de la carilla, la unión con el diente y el color de los dientes vecinos.
                         </p>
                         <div className="flex items-center gap-6 text-crema/35 font-manrope text-xs">
                             <span className="flex flex-col gap-1">
@@ -123,7 +128,7 @@ export default function ArticuloManchasCarillas() {
                             <span>·</span>
                             <time dateTime="2026-12-02">2 dic 2026</time>
                             <span>·</span>
-                            <span>6 min de lectura</span>
+                            <span>3 min de lectura</span>
                         </div>
                     </div>
                 </section>
@@ -133,7 +138,7 @@ export default function ArticuloManchasCarillas() {
                         <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-oro/15">
                             <Image
                                 src={IMG_PORTADA}
-                                alt="Set de carillas de porcelana de alta translucidez y brillo vítreo inalterable en AM Estética Dental"
+                                alt="Carillas de porcelana con brillo y translucidez en AM Estética Dental"
                                 fill
                                 sizes="(max-width: 768px) 100vw, 768px"
                                 className="object-cover"
@@ -141,60 +146,44 @@ export default function ArticuloManchasCarillas() {
                             />
                         </div>
                         <figcaption className="mt-3 font-manrope text-xs leading-relaxed text-crema/35">
-                            El glaseado cerámico sella la porcelana en horno a más de 800 °C, logrando una superficie impermeable sin poros.
+                            Carillas de porcelana con acabado brillante antes de su colocación.
                         </figcaption>
                     </figure>
                 </section>
 
                 <article className="px-6 md:px-12 pb-24">
                     <div className="max-w-3xl mx-auto space-y-12">
-                        <div className="border-l-2 border-oro/30 pl-6">
-                            <p className="text-crema/70 font-manrope text-base leading-relaxed">
-                                En Argentina y Uruguay es una de las primeras dudas en la consulta: tomar mate a diario, café espresso o vino tinto el fin de semana, ¿tiñe las carillas? La respuesta clínica es directa: <strong className="text-crema">las carillas de porcelana no se manchan ni cambian de color</strong>. Mantienen su tono, brillo y translucidez intactos desde el primer día.
-                            </p>
-                        </div>
-
-                        <section className="border border-oro/20 rounded-2xl p-8 bg-carbon-soft space-y-5">
-                            <h2 className="text-2xl font-manrope font-light text-crema">
-                                Porcelana vs. resina: <span className="font-cormorant italic text-oro">vidrio impermeable frente a polímero</span>
-                            </h2>
-                            <p className="text-crema/65 font-manrope text-base leading-relaxed">
-                                Cuando alguien cuenta que &ldquo;a un conocido se le pusieron amarillas las carillas con el café&rdquo;, casi siempre se refiere a <Link href="/carillas-de-porcelana-vs-resina" className="text-oro hover:text-oro-light underline underline-offset-2">carillas de resina compuesta</Link>, no de porcelana.
-                            </p>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div className="border border-oro/15 rounded-xl p-5 bg-carbon">
-                                    <h3 className="text-crema font-medium text-sm mb-2">Porcelana dental glaseada</h3>
-                                    <p className="text-crema/60 text-xs leading-relaxed">Cocida a más de 800 °C, forma una capa vítrea continua sin poros. Los taninos del mate o del vino resbalan sobre la superficie sin penetrar.</p>
-                                </div>
-                                <div className="border border-oro/15 rounded-xl p-5 bg-carbon">
-                                    <h3 className="text-crema font-medium text-sm mb-2">Resina compuesta (composite)</h3>
-                                    <p className="text-crema/60 text-xs leading-relaxed">Es un polímero orgánico con sorción acuosa y microporosidad: con el paso de 2 o 3 años absorbe pigmentos oscuros si no se repule periódicamente.</p>
-                                </div>
-                            </div>
-                        </section>
-
                         <section className="space-y-4">
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema">
-                                Dónde sí puede aparecer sombra: <span className="font-cormorant italic text-oro">el margen de cementación</span>
+                                Cómo responden la porcelana y la resina al café y al vino
                             </h2>
                             <p className="text-crema/65 font-manrope text-base leading-relaxed">
-                                Aunque el cuerpo cerámico sea inalterable, existe una unión microscópica de pocas micras entre el diente y la carilla. Si el ajuste marginal es impreciso o se descuida el hilo dental diario, en esa línea puede acumularse placa pigmentada. En AM Estética Dental controlamos el sellado bajo magnificación óptica para evitar escalones que retengan pigmentos.
+                                En estudios de laboratorio, las cerámicas dentales evaluadas tendieron a conservar mejor su color que la resina compuesta. El tipo de cerámica y el acabado de la superficie también influyen. Por eso, la estabilidad del color es una ventaja de la porcelana, y la apariencia de una carilla puede variar con el tiempo.
                             </p>
                         </section>
 
                         <section className="space-y-4">
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema">
-                                El enemigo real del brillo: <span className="font-cormorant italic text-oro">las pastas &ldquo;blanqueadoras&rdquo;</span>
+                                Qué revisar si aparece una línea oscura cerca de la encía
                             </h2>
                             <p className="text-crema/65 font-manrope text-base leading-relaxed">
-                                Muchas personas intentan reforzar el blanco usando pastas blanqueadoras comerciales, bicarbonato o carbón activado. Esas fórmulas actúan por abrasión mecánica y <strong className="text-crema">rayan el glaseado vítreo</strong>, dejando la cerámica opaca y más propensa a retener placa. La indicación correcta es usar pastas tradicionales de baja abrasividad (RDA menor a 70), cepillo suave y profilaxis profesional semestral con pulido específico para cerámica.
+                                En la unión entre el diente y la carilla pueden acumularse placa y pigmentos. Si la línea persiste, una revisión clínica permite distinguir una mancha superficial de un cambio en el borde que necesite atención. Mirar la zona de cerca también ayuda a identificar si el color que cambió pertenece al diente vecino.
+                            </p>
+                        </section>
+
+                        <section className="space-y-4">
+                            <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema">
+                                Cómo cuidar el brillo de las carillas
+                            </h2>
+                            <p className="text-crema/65 font-manrope text-base leading-relaxed">
+                                Usá un cepillo suave y una pasta fluorada de baja abrasividad que te recomiende tu odontólogo. Mantené la higiene entre los dientes y consultá si notás un cambio de textura, brillo o color. En el control se puede evaluar si corresponde una limpieza, un pulido u otro tratamiento.
                             </p>
                         </section>
 
                         <section>
                             <span className="text-oro font-manrope uppercase tracking-[0.3em] text-xs block mb-4">Dudas frecuentes</span>
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-8">
-                                Preguntas sobre <span className="font-cormorant italic text-oro">cuidados cotidianos</span>
+                                Preguntas frecuentes sobre el color de las carillas
                             </h2>
                             <SeoFaq items={faqItems} />
                         </section>
@@ -222,7 +211,7 @@ export default function ArticuloManchasCarillas() {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {[
                                     { titulo: "Carillas de porcelana vs resina", href: "/carillas-de-porcelana-vs-resina", desc: "Comparativa de color, desgaste superficial, vida útil e inversión." },
-                                    { titulo: "¿Cuánto duran las carillas de porcelana?", href: "/blog/cuanto-duran-las-carillas-de-porcelana", desc: "Por qué superan los 15 años cuando se cuida la adhesión y la oclusión." },
+                                    { titulo: "¿Cuánto duran las carillas de porcelana?", href: "/blog/cuanto-duran-las-carillas-de-porcelana", desc: "Vida útil y factores que influyen en la duración." },
                                     { titulo: "Cómo blanquear los dientes sin dañar el esmalte", href: "/blog/como-blanquear-los-dientes-sin-danar-el-esmalte", desc: "Blanqueamiento ambulatorio seguro para dientes naturales vecinos." },
                                     { titulo: "Precio de carillas dentales en Buenos Aires", href: "/precio-carillas-dentales-buenos-aires", desc: "Tabla de valores y calculadora de financiación en cuotas." },
                                 ].map((l) => (

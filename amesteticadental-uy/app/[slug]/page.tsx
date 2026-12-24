@@ -202,7 +202,11 @@ export default async function TreatmentPage({ params }: Props) {
       ) : null}
 
       <section className="faq-section shell">
-        <p className="eyebrow">PREGUNTAS FRECUENTES</p>
+        {slug === "diseno-de-sonrisa-montevideo" ? (
+          <h2>Preguntas frecuentes sobre el diseño de sonrisa</h2>
+        ) : (
+          <p className="eyebrow">PREGUNTAS FRECUENTES</p>
+        )}
         {page.faqs.map((faq) => (
           <details key={faq.question} id={faq.id} open={faq.id ? true : undefined}>
             <summary>{faq.question}</summary>
@@ -216,8 +220,8 @@ export default async function TreatmentPage({ params }: Props) {
 
       {slug === "diseno-de-sonrisa-montevideo" ? (
         <section className="shell">
-          <Link href="/tratamiento-en-buenos-aires-desde-uruguay" className="text-link">
-            Cómo planificar un tratamiento en Buenos Aires desde Uruguay
+          <Link href="/clinica-dental-carrasco" className="text-link">
+            Estado de la sede de Carrasco
           </Link>
           <figure style={{ width: "100%", maxWidth: 340, margin: "24px auto" }}>
             <video

@@ -386,34 +386,31 @@ export const treatmentPages: Record<string, TreatmentPage> = {
   },
 
   "diseno-de-sonrisa-montevideo": {
-    title: "Diseño de sonrisa en Montevideo",
-    metaTitle: "Diseño de sonrisa en Montevideo | AM Estética Dental",
+    title: "Diseño de sonrisa en Montevideo: evaluación y prueba en boca",
+    metaTitle: "Diseño de sonrisa en Montevideo: cómo se planifica | AM",
     metaDescription:
-      "Diseño de sonrisa con planificación digital y criterio clínico. AM Estética Dental prepara su sede en zona Carrasco, Montevideo.",
+      "Conocé cómo se planifica un diseño de sonrisa y cómo organizar tus visitas a Puerto Madero desde Uruguay. La sede AM de Carrasco está en preparación.",
     eyebrow: "Estética dental en Carrasco",
-    lead: "Una sonrisa natural no se resuelve con una fórmula. Se estudian proporciones, color, textura, función y la manera en que cada persona se expresa.",
+    lead: "El diseño empieza con una evaluación de los dientes, la encía y la mordida. La sede de Carrasco está en preparación. Si querés iniciar el tratamiento ahora, el equipo puede ayudarte a organizar la evaluación en Puerto Madero, Buenos Aires.",
     intro:
       "Proporciones, color, textura y función estudiados en conjunto para que el resultado se lea natural.",
     sections: [
       {
-        heading: "Diseñar antes de tratar",
+        heading: "Qué se evalúa antes de elegir el tratamiento",
         body: [
-          "El diseño de sonrisa no es un tratamiento: es la etapa en la que se decide qué tratamiento corresponde. Se estudian las proporciones del rostro, la línea de los labios al hablar y al sonreír, la posición del borde incisal, el corredor bucal y la relación entre dientes y encía.",
-          "Recién con eso sobre la mesa se define si el caso se resuelve con cerámicas, con resinas, con una corrección de la encía, con ortodoncia previa o con una combinación. Empezar por el material y no por el diagnóstico es lo que produce esas sonrisas que se notan desde lejos.",
+          "Revisamos cómo encajan los dientes al morder, cuánto se ven al hablar y sonreír, y cómo se relacionan con el labio y la encía. Con esa información definimos qué cambios tienen sentido y si conviene plantear ortodoncia, un tratamiento de encías o una restauración mínimamente invasiva.",
         ],
       },
       {
-        heading: "Planificación visible, decisiones conversadas",
+        heading: "Cómo se prueba el diseño en boca",
         body: [
-          "El diseño digital permite ver una propuesta antes de iniciar el tratamiento. No es una promesa de resultado exacto: es una herramienta para discutir forma, largo y proporción con el paciente y llegar a un acuerdo sobre qué se busca.",
-          "Esa conversación previa es la que evita el escenario más frustrante de la estética dental: un trabajo técnicamente correcto que no era el que la persona tenía en la cabeza.",
+          "El diseño digital permite conversar sobre proporciones, forma y largo. Si está indicado, hacemos una prueba temporal en boca, que también se llama mock-up. Sirve para evaluar cómo se ve y cómo funciona la propuesta antes de preparar el esmalte.",
         ],
       },
       {
-        heading: "Natural no es un filtro",
+        heading: "Cómo planificar las visitas desde Uruguay",
         body: [
-          "Una sonrisa natural tiene asimetrías, textura superficial, translucidez variable en los bordes y un color que dialoga con la piel y los ojos. Una sonrisa artificial es la que borra todo eso: dientes iguales, planos, opacos y de un blanco que no existe en la naturaleza.",
-          "El objetivo del método AM es que el resultado no se lea como un trabajo dental. Que se lea como la sonrisa de esa persona, mejor resuelta.",
+          "En casos indicados de carillas de porcelana, y con dientes y encías listos para empezar, el protocolo habitual en Puerto Madero prevé dos visitas separadas por 7 a 10 días de trabajo de laboratorio. En la primera se realiza la prueba en boca y se toman los registros para confeccionar las carillas. En la segunda se prueba el ajuste y se cementan si cumplen los criterios clínicos. El equipo confirma la secuencia según la evaluación.",
         ],
       },
     ],
@@ -440,19 +437,21 @@ export const treatmentPages: Record<string, TreatmentPage> = {
           "Si la evaluación indica que conviene remodelar la encía antes de colocar carillas, organizamos el plan por etapas. Primero se trata la encía y se controla su evolución. En general, se prevén entre dos y cuatro semanas para revisar la estabilidad del nuevo contorno antes de avanzar con el escaneo definitivo o el cementado. Las fechas se ajustan a ese control. Si estás organizando un viaje a Buenos Aires, conviene confirmar con el equipo en qué etapa corresponde cada visita antes de reservar.",
       },
       {
-        question: "¿El diseño digital garantiza el resultado final?",
-        answer:
-          "No, y ninguna clínica seria debería decir que sí. El diseño digital es una guía de trabajo y una herramienta de comunicación muy precisa, pero el resultado depende de variables clínicas reales: el tejido, la mordida, la respuesta de la encía y la biología de cada paciente.",
+        question: "¿Dónde me atiendo si quiero empezar ahora?",
+        answer: "La atención se coordina en Puerto Madero, Buenos Aires. La sede de Carrasco está en preparación y la fecha de apertura se comunicará en su página oficial.",
+        related: { href: "/clinica-dental-carrasco", label: "Estado de la sede de Carrasco" },
       },
       {
-        question: "¿Cuánto tiempo lleva un diseño de sonrisa completo?",
-        answer:
-          "El diagnóstico y el diseño llevan lo suyo porque se hacen bien. La ejecución clínica, en cambio, se concentra: el laboratorio propio permite resolver en pocos días lo que en un circuito con laboratorio externo se estira semanas o meses.",
+        question: "¿El diseño digital muestra exactamente cómo va a quedar mi sonrisa?",
+        answer: "Es una guía para conversar sobre la propuesta. La prueba en boca, cuando corresponde, permite valorar cómo se ve al sonreír y hablar y revisar cómo encaja con la mordida.",
       },
       {
-        question: "¿Se puede hacer sin ortodoncia previa?",
-        answer:
-          "En muchos casos sí, y AM tiene casos documentados de apiñamientos resueltos con cerámicas. En otros, la posición dentaria excede lo que la cerámica puede compensar sin desgastar de más, y entonces corresponde ortodoncia primero. Es una decisión de diagnóstico, no de preferencia.",
+        question: "¿Tengo que hacerme ortodoncia antes?",
+        answer: "Depende de la posición de los dientes y de cómo encajan al morder. Si moverlos permite conservar más esmalte o mejorar la función, se puede indicar ortodoncia como primera etapa.",
+      },
+      {
+        question: "¿Cuándo se confirma la inversión?",
+        answer: "Después de evaluar qué dientes necesitan tratamiento, qué material conviene y si hace falta una etapa previa de ortodoncia o encía. Con el plan definido, el equipo puede detallar la inversión y la secuencia de visitas.",
       },
     ],
     cases: [
