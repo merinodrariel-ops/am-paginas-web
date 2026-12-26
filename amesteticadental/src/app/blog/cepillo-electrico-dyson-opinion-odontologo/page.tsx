@@ -5,7 +5,8 @@ import Navbar from "@/components/Navbar";
 import { ENTREVISTA_RADIO_MITRE } from "@/lib/prensa";
 
 const CANONICAL = "https://www.amesteticadental.com/blog/cepillo-electrico-dyson-opinion-odontologo";
-const FICHA_DYSON = "https://discover.dyson.com/en-us";
+const FICHA_DYSON = "https://www.dyson.com/oral-care/electric-toothbrush/camerajet/ceramic-pink-set";
+const GUIA_ADA = "https://www.mouthhealthy.org/all-topics-a-z/brushing-your-teeth";
 const WA_LINK = "https://api.whatsapp.com/send?phone=5491170219298&text=Hola!%20Le%C3%AD%20el%20art%C3%ADculo%20sobre%20el%20cepillo%20Dyson%20y%20quiero%20consultar%20por%20mi%20higiene%20y%20mi%20caso.";
 
 // El video vive en YouTube: es la fuente canónica y la que acumula señales.
@@ -22,19 +23,19 @@ const VIDEO = {
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://www.amesteticadental.com"),
-    title: "Cepillo Dyson de US$500: opinión de un odontólogo | AM",
-    description: "Cámara intraoral, IA e irrigador en un cepillo de US$500. Qué aporta de verdad y si vale la pena, según el Dr. Ariel Merino.",
+    title: "Cepillo eléctrico Dyson CameraJet: opinión y precio | AM",
+    description: "Qué hace la cámara del Dyson CameraJet, cuánto cuesta en EE. UU. y qué conviene evaluar antes de elegir este cepillo eléctrico.",
     alternates: {
         canonical: CANONICAL,
     },
     openGraph: {
-        title: "Cepillo eléctrico Dyson de US$500: la opinión de un odontólogo",
-        description: "Qué hace de verdad el cepillo con cámara e IA de Dyson, qué respalda la evidencia científica y para quién tiene sentido a ese precio.",
+        title: "Cepillo eléctrico Dyson CameraJet: qué aporta a tu higiene diaria",
+        description: "Qué hace la cámara del Dyson CameraJet, cuánto cuesta en EE. UU. y qué conviene evaluar antes de elegir este cepillo eléctrico.",
         url: CANONICAL,
         locale: "es_AR",
         type: "article",
         publishedTime: "2026-09-06T00:00:00-03:00",
-        modifiedTime: "2026-12-12T00:00:00-03:00",
+        modifiedTime: "2026-12-26T00:00:00-03:00",
         images: [`https://i.ytimg.com/vi/${VIDEO.id}/maxresdefault.jpg`],
     },
 };
@@ -42,9 +43,9 @@ export const metadata: Metadata = {
 const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "Cepillo eléctrico Dyson de US$500: opinión de un odontólogo",
+    headline: "Cepillo eléctrico Dyson CameraJet: qué aporta a tu higiene diaria",
     image: `https://i.ytimg.com/vi/${VIDEO.id}/maxresdefault.jpg`,
-    description: "Análisis clínico del cepillo de dientes de Dyson con cámara intraoral, detección asistida por IA e irrigador integrado: qué aporta a la higiene diaria y qué respalda la evidencia.",
+    description: "Qué hace la cámara del Dyson CameraJet, cuánto cuesta en EE. UU. y qué conviene evaluar antes de elegir este cepillo eléctrico.",
     author: {
         "@type": "Person",
         name: "Dr. Ariel Merino",
@@ -57,9 +58,9 @@ const articleSchema = {
         url: "https://www.amesteticadental.com",
     },
     datePublished: "2026-09-06",
-    dateModified: "2026-12-12",
+    dateModified: "2026-12-26",
     mainEntityOfPage: CANONICAL,
-    citation: [ENTREVISTA_RADIO_MITRE.href, FICHA_DYSON],
+    citation: [FICHA_DYSON, GUIA_ADA, ENTREVISTA_RADIO_MITRE.href],
 };
 
 const videoSchema = {
@@ -102,7 +103,7 @@ const FUNCIONES = [
     },
     {
         titulo: "Irrigador integrado",
-        descripcion: "El cabezal lanza un chorro de enjuague desde un depósito en el cepillo que se recarga en la base.",
+        descripcion: "El cabezal lanza un chorro de enjuague desde un depósito desmontable que se retira para rellenarlo y limpiarlo.",
         detalle: "El chorro se puede activar en forma automática o manual.",
     },
     {
@@ -112,36 +113,22 @@ const FUNCIONES = [
     },
 ];
 
-const SI_RESPALDA = [
-    "El cepillo eléctrico reduce más placa y gingivitis que el manual",
-    "El irrigador oral ayuda como complemento de la limpieza interdental",
-    "Cepillarse despacio y con técnica rinde más que cepillarse fuerte",
-    "La retroalimentación visual mejora la adherencia a la higiene",
-];
-
-const NO_RESPALDA = [
-    "Que el guiado por cámara mejore el control de la placa a mediano plazo",
-    "Que un irrigador reemplace el hilo o los cepillos interdentales",
-    "Que un dispositivo compense una técnica deficiente sostenida",
-    "Que exista un cepillo que vuelva innecesario el control profesional",
-];
-
 const FAQ = [
     {
-        q: "¿Vale la pena el cepillo eléctrico Dyson?",
-        a: "Para quien pueda afrontar el gasto y quiera la retroalimentación visual de la cámara, es un dispositivo interesante y bien resuelto. Para la mayoría de los pacientes, un cepillo eléctrico de gama media usado con buena técnica y acompañado de limpieza interdental logra la mayor parte del beneficio a una fracción del costo.",
+        q: "¿Cuánto cuesta el cepillo Dyson CameraJet?",
+        a: "Al 26 de diciembre de 2026, la ficha estadounidense de Dyson mostraba USD 499,99 para el modelo Ceramic Pink. Es una referencia de ese mercado. La disponibilidad, el envío y el importe final dependen del país y del vendedor.",
     },
     {
-        q: "¿Un cepillo con cámara reemplaza al control con el odontólogo?",
-        a: "No. La cámara muestra superficies visibles y ayuda a mejorar el hábito, pero no detecta caries interproximales, pérdida ósea ni lesiones bajo restauraciones. Eso requiere examen clínico y radiografías.",
+        q: "¿La cámara del CameraJet detecta placa o caries?",
+        a: "Dyson describe un sistema que usa la cámara para ubicar espacios entre dientes y dirigir el chorro. Para evaluar placa, caries o el estado de las encías hace falta una revisión profesional.",
     },
     {
-        q: "¿El irrigador reemplaza al hilo dental?",
-        a: "No lo reemplaza. La evidencia lo respalda como complemento: ayuda especialmente en pacientes con ortodoncia, implantes o puentes, pero la limpieza mecánica del espacio interdental sigue siendo necesaria.",
+        q: "¿El chorro integrado reemplaza al hilo dental?",
+        a: "Depende de cómo se pueda limpiar cada espacio. El hilo, los cepillos interdentales y los irrigadores son herramientas que se eligen según la boca y la facilidad de uso. Si usás ortodoncia o tenés un puente o implantes, pedí que te indiquen cuál conviene en cada zona.",
     },
     {
         q: "¿Qué cepillo conviene si tengo carillas o coronas?",
-        a: "Un cepillo eléctrico con cerdas suaves y presión controlada, más limpieza interdental diaria. Lo determinante para la duración de una restauración no es la marca del cepillo, sino la salud del margen gingival y el mantenimiento periódico.",
+        a: "Podés usar uno manual o eléctrico de cerdas suaves con presión ligera. En el control, pedí que te muestren cómo cepillar el borde junto a la encía y limpiar entre las restauraciones.",
     },
 ];
 
@@ -173,12 +160,12 @@ export default function BlogCepilloDyson() {
                         </div>
 
                         <h1 className="text-4xl md:text-5xl font-manrope font-light text-crema leading-tight mb-6">
-                            Cepillo eléctrico Dyson de US$500:{" "}
-                            <span className="font-cormorant italic text-oro">la opinión de un odontólogo</span>
+                            Cepillo eléctrico Dyson CameraJet:{" "}
+                            <span className="font-cormorant italic text-oro">qué aporta a tu higiene diaria</span>
                         </h1>
 
                         <p className="text-crema/65 font-manrope text-lg font-light leading-relaxed mb-8">
-                            Cámara adentro de la boca, detección asistida por inteligencia artificial y chorro de enjuague, todo en un mismo cepillo. Es el más caro que se haya lanzado. Lo analizo función por función: qué aporta de verdad a tu higiene y qué todavía no está demostrado.
+                            El CameraJet combina cepillado eléctrico, cámara y un chorro dirigido a los espacios entre los dientes. La cámara permite ver zonas difíciles de mirar y el sistema la usa para orientar el chorro. Si estás evaluando la inversión, pensá qué parte de tu rutina querés mejorar y qué ayuda concreta te daría el dispositivo.
                         </p>
 
                         <div className="flex items-center gap-6 text-crema/35 font-manrope text-xs">
@@ -216,6 +203,9 @@ export default function BlogCepilloDyson() {
                                 Ver en YouTube →
                             </a>
                         </p>
+                        <p className="mt-3 text-crema/65 text-sm leading-relaxed">
+                            Aclaración sobre el video: la cámara localiza espacios entre dientes para dirigir el chorro. Dyson describe el depósito como desmontable.
+                        </p>
                     </div>
                 </section>
 
@@ -223,7 +213,7 @@ export default function BlogCepilloDyson() {
                     <div className="max-w-3xl mx-auto space-y-12">
                         <div className="border-l-2 border-oro/30 pl-6">
                             <p className="text-crema/70 font-manrope text-base leading-relaxed">
-                                Dyson fabrica aspiradoras, secadores y purificadores de aire. Que entre en odontología no era esperable, y que lo haga con un dispositivo de este precio lo convirtió en noticia de tecnología antes que de salud. Pero hay una función acá que sí merece atención clínica, y no es la que más se comentó.
+                                La cámara tiene dos usos: mostrar una imagen en vivo y ayudar a dirigir el chorro. Esa distinción importa al evaluar qué puede aportar el cepillo a tu rutina.
                             </p>
                             <p className="mt-3 text-crema/65 font-manrope text-sm leading-relaxed">
                                 En la <a href={ENTREVISTA_RADIO_MITRE.href} className="text-oro underline underline-offset-4">entrevista con Radio Mitre</a> también hablamos de cómo usar esta tecnología como complemento de la higiene diaria.
@@ -250,51 +240,19 @@ export default function BlogCepilloDyson() {
 
                         <section>
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-5">
-                                Lo más útil no es la inteligencia artificial: es poder ver
+                                Qué detecta la cámara del Dyson CameraJet
                             </h2>
-                            <p className="text-crema/70 font-manrope text-base leading-relaxed mb-4">
-                                En el consultorio veo el mismo patrón todos los días. El paciente controla frente al espejo los dientes de adelante, los que se ven al sonreír. Los molares de atrás, las últimas dos o tres piezas de cada lado, prácticamente nunca se miran. Y es justamente ahí donde la higiene falla, donde aparece la caries que nadie vio venir y donde se instala la inflamación de la encía.
+                            <p className="text-crema/70 font-manrope text-base leading-relaxed">
+                                Según Dyson, la cámara y su sistema de reconocimiento localizan los espacios entre los dientes para dirigir el chorro. La aplicación también permite ver imágenes de la boca en directo. Esa función sirve para observar zonas visibles y tiene un alcance distinto al de una evaluación odontológica.
                             </p>
-                            <p className="text-crema/70 font-manrope text-base leading-relaxed mb-4">
-                                La imagen en vivo te permite ver por dónde pasa el cabezal, incluso en zonas que cuesta mirar en el espejo. Las pastillas reveladoras, por su parte, tiñen la placa para hacerla visible.
-                            </p>
-                            <div className="border border-oro/15 rounded-xl p-5 bg-carbon-soft">
-                                <p className="text-crema/65 font-manrope text-sm leading-relaxed">
-                                    La imagen puede servirte para practicar la técnica y revisar si el cabezal pasa por los dientes de atrás.
-                                </p>
-                            </div>
                         </section>
 
                         <section>
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-8">
-                                Qué respalda la evidencia y qué todavía no
+                                Qué se sabe sobre su limpieza
                             </h2>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                <div className="border border-oro/12 rounded-2xl p-6 bg-carbon-soft">
-                                    <span className="text-oro/60 font-manrope uppercase tracking-[0.25em] text-[10px] block mb-4">Con respaldo</span>
-                                    <div className="space-y-3">
-                                        {SI_RESPALDA.map((item) => (
-                                            <div key={item} className="flex items-start gap-3">
-                                                <span className="text-oro/35">—</span>
-                                                <p className="text-crema/60 font-manrope text-sm leading-relaxed">{item}</p>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                                <div className="border border-oro/12 rounded-2xl p-6">
-                                    <span className="text-oro/60 font-manrope uppercase tracking-[0.25em] text-[10px] block mb-4">Todavía sin demostrar</span>
-                                    <div className="space-y-3">
-                                        {NO_RESPALDA.map((item) => (
-                                            <div key={item} className="flex items-start gap-3">
-                                                <span className="text-oro/35">—</span>
-                                                <p className="text-crema/60 font-manrope text-sm leading-relaxed">{item}</p>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            </div>
-                            <p className="text-crema/70 font-manrope text-base leading-relaxed mt-6">
-                                Dyson informa resultados de laboratorio y de un estudio clínico de seis semanas que comparó el cepillo con chorro automático frente a un cepillo manual. Esa comparación evaluó el equipo completo. Para medir cuánto aporta la cámara por sí sola haría falta comparar el mismo cepillo con y sin guiado, con un seguimiento más largo.
+                            <p className="text-crema/70 font-manrope text-base leading-relaxed">
+                                Dyson publica resultados de pruebas del dispositivo completo. Esos datos corresponden a los modos de uso y a los cepillos que se compararon en cada prueba. La contribución específica de la cámara a la salud de las encías sigue siendo una pregunta aparte. Para la rutina diaria, la <a href={GUIA_ADA} className="text-oro underline underline-offset-4">Asociación Dental Americana</a> recomienda cepillarse dos veces por día con cerdas suaves y pasta con flúor, además de limpiar entre los dientes.
                             </p>
                         </section>
 
@@ -303,30 +261,27 @@ export default function BlogCepilloDyson() {
                                 Si tenés carillas, coronas o implantes
                             </h2>
                             <p className="text-crema/70 font-manrope text-base leading-relaxed mb-4">
-                                Acá el tema cambia de escala. La duración de una restauración estética depende mucho menos del cepillo que elijas que de la salud del tejido que la rodea. Un margen gingival inflamado compromete el resultado de unas{" "}
-                                <Link href="/carillas-dentales" className="text-oro hover:text-oro-light transition-colors">carillas dentales</Link> tanto como una cerámica mal indicada.
+                                Si tenés{" "}
+                                <Link href="/carillas-dentales" className="text-oro hover:text-oro-light transition-colors">carillas dentales</Link>, pedí que te muestren cómo limpiar el borde junto a la encía y entre los dientes.
                             </p>
                             <p className="text-crema/70 font-manrope text-base leading-relaxed mb-6">
-                                Lo mismo vale para{" "}
+                                La técnica también se adapta cuando tenés{" "}
                                 <Link href="/coronas-y-fundas-dentales" className="text-oro hover:text-oro-light transition-colors">coronas</Link> y para{" "}
-                                <Link href="/implantes-dentales-buenos-aires" className="text-oro hover:text-oro-light transition-colors">implantes dentales</Link>: alrededor de un implante no hay ligamento periodontal, y la respuesta del tejido a la acumulación de placa es más rápida y menos indulgente que en un diente natural. En esos casos el irrigador sí suma como complemento, y el control profesional periódico deja de ser opcional.
+                                <Link href="/implantes-dentales-buenos-aires" className="text-oro hover:text-oro-light transition-colors">implantes dentales</Link>. En el control, el equipo puede orientarte sobre qué herramienta usar en cada espacio.
                             </p>
                             <div className="border border-oro/15 rounded-xl p-5 bg-carbon-soft">
                                 <p className="text-crema/65 font-manrope text-sm leading-relaxed">
-                                    Cerdas suaves, presión controlada y limpieza interdental diaria. Ese trío protege una restauración mucho más que cualquier función adicional del dispositivo.
+                                    Para el cepillado diario, usá cerdas suaves y presión ligera.
                                 </p>
                             </div>
                         </section>
 
                         <section>
                             <h2 className="text-2xl md:text-3xl font-manrope font-light text-crema mb-5">
-                                Entonces, ¿hay que gastar US$500?
+                                Qué conviene evaluar antes de comprarlo
                             </h2>
-                            <p className="text-crema/70 font-manrope text-base leading-relaxed mb-4">
-                                Honestamente, no hace falta. Un cepillo eléctrico de gama media, usado con buena técnica y acompañado de hilo o cepillos interdentales, te da la mayor parte del beneficio a una fracción del costo. Nadie desarrolla enfermedad periodontal por no tener cámara en el cepillo.
-                            </p>
                             <p className="text-crema/70 font-manrope text-base leading-relaxed">
-                                Dicho eso: si el dinero no es tu limitación y la salud bucal es una prioridad, es un producto que tiene sentido y que yo mismo probaría. La función de la cámara resuelve un problema real de la higiene doméstica, y eso no es poco en una categoría que llevaba años sin novedades de fondo.
+                                Si tu prioridad es ver mejor las zonas que solés pasar por alto, la cámara puede interesarte. Si te cuesta limpiar entre los dientes, consultá qué alternativa se adapta a tu boca y a tu habilidad para usarla todos los días. Si tenés carillas, coronas o implantes, pedí que te muestren cómo limpiar alrededor de cada restauración.
                             </p>
                         </section>
 
@@ -347,10 +302,10 @@ export default function BlogCepilloDyson() {
                         <section className="border-t border-oro/15 pt-10">
                             <h2 className="text-2xl font-manrope font-light text-crema mb-4">La conclusión</h2>
                             <p className="text-crema/70 font-manrope text-base leading-relaxed mb-4">
-                                El cepillo de Dyson marca algo más interesante que su propio precio: la higiene doméstica empieza a incorporar instrumentación que hasta ahora era exclusiva del consultorio. Esa frontera es la noticia.
+                                El CameraJet puede ayudarte a ver por dónde pasa el cabezal y a dirigir el chorro entre los dientes. Si evaluás la inversión, pensá qué parte de tu rutina querés mejorar.
                             </p>
                             <p className="text-crema/70 font-manrope text-base leading-relaxed">
-                                Lo que no cambia es el fondo. El mejor cepillo sigue siendo el que usás bien, dos veces por día, con limpieza interdental y controles periódicos. Ningún dispositivo, por sofisticado que sea, sustituye eso.
+                                La base sigue siendo el cepillado con pasta con flúor dos veces por día, la limpieza entre los dientes y los controles periódicos.
                             </p>
                         </section>
 

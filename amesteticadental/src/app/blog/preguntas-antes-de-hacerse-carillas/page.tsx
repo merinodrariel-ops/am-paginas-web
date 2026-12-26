@@ -269,7 +269,7 @@ export default function ArticuloPreguntas() {
                                     { titulo: "¿Las carillas dañan los dientes?", href: "/blog/las-carillas-danan-los-dientes", desc: "Mitos y realidades sobre el desgaste de esmalte." },
                                     { titulo: "¿Cuánto duran las carillas de porcelana?", href: "/blog/cuanto-duran-las-carillas-de-porcelana", desc: "10 a 20 años con el cuidado correcto." },
                                     { titulo: "Diseño de sonrisa digital: cómo funciona", href: "/blog/diseno-de-sonrisa-digital-como-funciona", desc: "El proceso paso a paso desde la foto hasta el resultado." },
-                                    { titulo: "¿Cuántas sesiones se necesitan para las carillas?", href: "/blog/cuantas-sesiones-se-necesitan-para-las-carillas", desc: "Todo el proceso en 2 a 3 consultas en 10 a 14 días." },
+                                    { titulo: "¿Cuántas sesiones se necesitan para las carillas?", href: "/blog/cuantas-sesiones-se-necesitan-para-las-carillas", desc: "Qué pasa en las dos visitas habituales y cuándo cambia el plazo." },
                                 ].map((l) => (
                                     <Link key={l.href} href={l.href} className="border border-oro/12 rounded-xl p-5 bg-carbon-soft hover:border-oro/30 transition-colors group">
                                         <h4 className="text-crema font-manrope font-medium text-sm mb-1 group-hover:text-oro transition-colors">{l.titulo}</h4>
